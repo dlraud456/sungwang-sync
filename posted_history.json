@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T14:58:00+09:00",
+  "updated_at": "2026-12-03T09:02:00+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1104,9 +1104,15 @@
       "board": "🎉 동네 축제·영화·신규오픈",
       "posted_at": "2026-12-02T14:58:00+09:00",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-예울마루-브런치콘서트-123연극-쉬어매드니스-121520-j8aKr8zA"
-    }
+    },
+    "2026-12-03-159",
+    "2026-12-03-160",
+    "2026-12-03-161",
+    "2026-12-03-164",
+    "2026-12-03-165",
+    "2026-12-03-166"
   ],
-  "total_count": 5,
+  "total_count": 11,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1142,7 +1148,49 @@
       "board": "💼 공공일자리·교육",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-2027-노인일자리-1955명-모집-1216-마감-PVprvMaj",
       "posted_at": "2026-12-03T06:09:00+09:00"
+    },
+    {
+      "id": "2026-12-03-159",
+      "title": "[여수] 혼밥식당 체험비 최대 1만 원 (12/24까지·예산 소진 시)",
+      "board": "💰 지원금·복지",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-혼밥식당-체험비-최대-1만-원-1224까지예산-소진-시-d9aKzJnd",
+      "posted_at": "2026-12-03T09:00:00+09:00"
+    },
+    {
+      "id": "2026-12-03-160",
+      "title": "[여수] 산림휴양시설 관리원 5명·일 94,080원 (12/10 마감)",
+      "board": "💼 공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-산림휴양시설-관리원-5명일-94080원-1210-마감-dzrM3GMd",
+      "posted_at": "2026-12-03T09:00:00+09:00"
+    },
+    {
+      "id": "2026-12-03-161",
+      "title": "[여수] 숲길등산지도사 1명·일 85,600원 (12/10 마감)",
+      "board": "💼 공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-숲길등산지도사-1명일-85600원-1210-마감-dpYwN70j",
+      "posted_at": "2026-12-03T09:00:00+09:00"
+    },
+    {
+      "id": "2026-12-03-164",
+      "title": "[광양] 대형폐기물 신청, 12/1부터 MY광양 앱으로",
+      "board": "💬 동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-대형폐기물-신청-121부터-MY광양-앱으로-PW7g6b8P",
+      "posted_at": "2026-12-03T09:00:00+09:00"
+    },
+    {
+      "id": "2026-12-03-165",
+      "title": "[순천 영화관] 오늘 16편 상영, 폭설 8회 최다",
+      "board": "🎉 동네 축제·영화·신규오픈",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-영화관-오늘-16편-상영-폭설-8회-최다-dXneBNaA",
+      "posted_at": "2026-12-03T09:00:00+09:00"
+    },
+    {
+      "id": "2026-12-03-166",
+      "title": "[여수 영화관] 오늘 16편 상영, 짱구 10회 최다",
+      "board": "🎉 동네 축제·영화·신규오픈",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-영화관-오늘-16편-상영-짱구-10회-최다-AeeMZONA",
+      "posted_at": "2026-12-03T09:00:00+09:00"
     }
   ],
-  "last_posted_at": "2026-12-03T06:09:00+09:00"
+  "last_posted_at": "2026-12-03T09:00:00+09:00"
 }
