@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T10:00:00+09:00",
+  "updated_at": "2026-12-03T11:45:11+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1116,7 +1116,7 @@
     "2026-12-03-170",
     "2026-12-03-job-suncheon-bike"
   ],
-  "total_count": 15,
+  "total_count": 18,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1222,6 +1222,30 @@
       "board": "💼 공공일자리·교육",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-공영자전거-정비재배치-2명일-101008원-128-마감-d9aKMq9d",
       "posted_at": "2026-12-03T10:00:00+09:00"
+    },
+    {
+      "id": "2026-12-03-171",
+      "title": "[여수] 산단 석탄더미 붕괴, 1명 사망·1명 중상",
+      "city": "여수",
+      "board": "동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-산단-석탄더미-붕괴-1명-사망1명-중상-dE3xnMeA",
+      "posted_at": "2026-12-03T11:45:00+09:00"
+    },
+    {
+      "id": "2026-12-03-172",
+      "title": "[광양] 불법 오물분쇄기 단속, 사용자 과태료 100만 원",
+      "city": "광양",
+      "board": "동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-불법-오물분쇄기-단속-사용자-과태료-100만-원-dJ3k4q7j",
+      "posted_at": "2026-12-03T11:45:00+09:00"
+    },
+    {
+      "id": "2026-12-03-173",
+      "title": "[동네 수다방] 코스피 5,458.32·달러 1,319.30원 (12/3)",
+      "city": "광양",
+      "board": "동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/동네-수다방-코스피-545832달러-131930원-123-Pxqpok6d",
+      "posted_at": "2026-12-03T11:45:00+09:00"
     }
   ],
   "last_posted_at": "2026-12-03T10:00:00+09:00"
