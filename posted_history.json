@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:23:00+09:00",
+  "updated_at": "2026-12-03T17:16:00+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1116,7 +1116,7 @@
     "2026-12-03-170",
     "2026-12-03-job-suncheon-bike"
   ],
-  "total_count": 20,
+  "total_count": 25,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1262,6 +1262,46 @@
       "board": "동네 축제·영화·신규오픈",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-인동로터리-크리스마스트리-점등식-오늘-1730-dE3e3z9A",
       "posted_at": "2026-12-03T16:22:00+09:00"
+    },
+    {
+      "id": "2026-12-03-178",
+      "title": "[광양] 포스코리튬솔루션 경력직 채용, 공정·인사 (12/13 마감)",
+      "city": "광양",
+      "board": "대기업·공기업",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/jvOmwKoA",
+      "posted_at": "2026-12-03T17:16:00+09:00"
+    },
+    {
+      "id": "2026-12-03-179",
+      "title": "[광양] 포스코휴먼스 장애인 체험형인턴, 하루 4시간 6주 (12/14 마감)",
+      "city": "광양",
+      "board": "대기업·공기업",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/PN25YEvP",
+      "posted_at": "2026-12-03T17:16:00+09:00"
+    },
+    {
+      "id": "2026-12-03-180",
+      "title": "[광양] 포스코GYS테크 보건관리자 계약직 채용 (12/8 마감)",
+      "city": "광양",
+      "board": "대기업·공기업",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/Pk9QZEBj",
+      "posted_at": "2026-12-03T17:16:00+09:00"
+    },
+    {
+      "id": "2026-12-03-181",
+      "title": "[광양] 포스코GYS테크 크레인운전원 계약직 채용 (12/8 마감)",
+      "city": "광양",
+      "board": "대기업·공기업",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/PmvJo3ld",
+      "posted_at": "2026-12-03T17:16:00+09:00"
+    },
+    {
+      "id": "2026-12-03-182",
+      "title": "[광양] 포스코 조업지원 계약직 채용, 오늘부터 접수 (12/11 마감)",
+      "city": "광양",
+      "board": "대기업·공기업",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/dZ743V5j",
+      "posted_at": "2026-12-03T17:16:00+09:00"
     }
   ],
   "last_posted_at": "2026-12-03T10:00:00+09:00"
