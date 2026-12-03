@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T09:23:00+09:00",
+  "updated_at": "2026-12-03T10:00:00+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1113,9 +1113,10 @@
     "2026-12-03-166",
     "2026-12-03-167",
     "2026-12-03-168",
-    "2026-12-03-170"
+    "2026-12-03-170",
+    "2026-12-03-job-suncheon-bike"
   ],
-  "total_count": 14,
+  "total_count": 15,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1214,7 +1215,14 @@
       "board": "🛒 마트·할인·생활혜택",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-목요장터-소고기돼지고기-990원-오늘-PnnZQZ9P",
       "posted_at": "2026-12-03T09:23:00+09:00"
+    },
+    {
+      "id": "2026-12-03-job-suncheon-bike",
+      "title": "[순천] 공영자전거 정비·재배치 2명·일 101,008원 (12/8 마감)",
+      "board": "💼 공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-공영자전거-정비재배치-2명일-101008원-128-마감-d9aKMq9d",
+      "posted_at": "2026-12-03T10:00:00+09:00"
     }
   ],
-  "last_posted_at": "2026-12-03T09:23:00+09:00"
+  "last_posted_at": "2026-12-03T10:00:00+09:00"
 }
