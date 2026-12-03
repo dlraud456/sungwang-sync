@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T11:45:11+09:00",
+  "updated_at": "2026-12-03T16:23:00+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1116,7 +1116,7 @@
     "2026-12-03-170",
     "2026-12-03-job-suncheon-bike"
   ],
-  "total_count": 18,
+  "total_count": 20,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1246,6 +1246,22 @@
       "board": "동네 수다방",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/동네-수다방-코스피-545832달러-131930원-123-Pxqpok6d",
       "posted_at": "2026-12-03T11:45:00+09:00"
+    },
+    {
+      "id": "2026-12-03-174",
+      "title": "[광양] 고향사랑기부 10만 원 이상, 200명 추첨 1만 원 (12/20까지)",
+      "city": "광양",
+      "board": "지원금·복지",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-고향사랑기부-10만-원-이상-200명-추첨-1만-원-1220까지-jKa9aa8P",
+      "posted_at": "2026-12-03T16:22:00+09:00"
+    },
+    {
+      "id": "2026-12-03-175",
+      "title": "[광양] 인동로터리 크리스마스트리 점등식, 오늘 17:30",
+      "city": "광양",
+      "board": "동네 축제·영화·신규오픈",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-인동로터리-크리스마스트리-점등식-오늘-1730-dE3e3z9A",
+      "posted_at": "2026-12-03T16:22:00+09:00"
     }
   ],
   "last_posted_at": "2026-12-03T10:00:00+09:00"
