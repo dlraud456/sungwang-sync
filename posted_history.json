@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T17:16:00+09:00",
+  "updated_at": "2026-12-03T20:20:42+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1114,9 +1114,10 @@
     "2026-12-03-167",
     "2026-12-03-168",
     "2026-12-03-170",
-    "2026-12-03-job-suncheon-bike"
+    "2026-12-03-job-suncheon-bike",
+    "2026-12-03-185"
   ],
-  "total_count": 25,
+  "total_count": 26,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1302,7 +1303,15 @@
       "board": "대기업·공기업",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/dZ743V5j",
       "posted_at": "2026-12-03T17:16:00+09:00"
+    },
+    {
+      "id": "2026-12-03-185",
+      "title": "[순천·광양·여수] 내일 대체로 맑음, 낮 14~15도·아침 4~8도 (12/4)",
+      "city": "순천·광양·여수",
+      "board": "동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천광양여수-내일-대체로-맑음-낮-1415도아침-48도-124-dGBxQaBP",
+      "posted_at": "2026-12-03T20:04:00+09:00"
     }
   ],
-  "last_posted_at": "2026-12-03T10:00:00+09:00"
+  "last_posted_at": "2026-12-03T20:04:00+09:00"
 }
