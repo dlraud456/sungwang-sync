@@ -1433,12 +1433,54 @@
       "board": "대기업·산단 채용",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-포스코필바라리튬솔루션-시설관리-경력-1218-마감-P5a0rxrP",
       "posted_at": "2026-12-04T15:15:00+09:00"
+    },
+    {
+      "id": "2026-12-04-207",
+      "title": "[순천] 하나로마트 한우·장날 할인 (12/4~12/7)",
+      "city": "순천",
+      "board": "마트·장보기 할인",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-하나로마트-한우장날-할인-124127-dzrOYNMd",
+      "posted_at": "2026-12-04T17:02:00+09:00"
+    },
+    {
+      "id": "2026-12-04-208",
+      "title": "[여수] 하나로마트 와인·한우 할인 (12/4~12/6)",
+      "city": "여수",
+      "board": "마트·장보기 할인",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-하나로마트-와인한우-할인-124126-P5a0WVzP",
+      "posted_at": "2026-12-04T17:02:00+09:00"
+    },
+    {
+      "id": "2026-12-04-209",
+      "title": "[광양] 하나로마트 한우·생필품 할인 (12/4~12/6)",
+      "city": "광양",
+      "board": "마트·장보기 할인",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-하나로마트-한우생필품-할인-124126-Pk9q53Mj",
+      "posted_at": "2026-12-04T17:02:00+09:00"
+    },
+    {
+      "id": "2026-12-04-news-pwnknova",
+      "title": "[순천] 완주고속도로 폐기물차 화재, 전면 통제 1시간 만에 풀려",
+      "city": "순천",
+      "board": "동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-완주고속도로-폐기물차-화재-전면-통제-1시간-만에-풀려-PwnknovA",
+      "posted_at": "2026-12-04T20:29:00+09:00"
+    },
+    {
+      "id": "2026-12-04-news-pbzezr1p",
+      "title": "[여수] 정부, 여수·대산·울산 석화산단 특별지역 지정 추진",
+      "city": "여수",
+      "board": "동네 수다방",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-정부-여수대산울산-석화산단-특별지역-지정-추진-PBzezR1P",
+      "posted_at": "2026-12-04T20:29:00+09:00"
     }
   ],
-  "last_posted_at": "2026-12-04T15:15:00+09:00",
+  "last_posted_at": "2026-12-04T20:29:00+09:00",
   "posted_ids": [
     "2026-12-04-207",
     "2026-12-04-208",
-    "2026-12-04-209"
+    "2026-12-04-209",
+    "2026-12-04-news-pwnknova",
+    "2026-12-04-news-pbzezr1p"
   ]
 }
