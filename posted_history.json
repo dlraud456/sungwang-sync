@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T11:47:00+09:00",
+  "updated_at": "2026-12-05T12:12:00+09:00",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1135,7 +1135,7 @@
     "2026-12-05-222",
     "2026-12-05-224"
   ],
-  "total_count": 270,
+  "total_count": 271,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1545,9 +1545,17 @@
       "board": "동네 수다방",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/여수-해경-연안사고-주의보-125-오후-풍랑특보-ArnxK8DA",
       "posted_at": "2026-12-05T11:46:00+09:00"
+    },
+    {
+      "id": "2026-12-05-deadline-summary",
+      "title": "[12/5 마감] 순천·진주 축제·행사 모음",
+      "city": "순천·진주",
+      "board": "공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/125-마감-순천진주-축제행사-모음-PmvqRGxd",
+      "posted_at": "2026-12-05T12:11:00+09:00"
     }
   ],
-  "last_posted_at": "2026-12-05T11:46:00+09:00",
+  "last_posted_at": "2026-12-05T12:11:00+09:00",
   "posted_ids": [
     "2026-12-04-207",
     "2026-12-04-208",
