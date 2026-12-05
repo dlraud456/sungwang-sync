@@ -1593,9 +1593,17 @@
       "city": "광양",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-125-밤-호우-예비특보-시간당-20-안팎-강한-비-A0n6GLyd",
       "posted_at": "2026-12-05 18:47"
+    },
+    {
+      "id": "2026-12-05-weather-arn0okza",
+      "title": "[광양] 호우주의보 발효, 밤사이 시간당 10~20㎜ 강한 비",
+      "board": "동네 수다방",
+      "city": "광양",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-호우주의보-발효-밤사이-시간당-1020-강한-비-Arn0okzA",
+      "posted_at": "2026-12-05 22:15"
     }
   ],
-  "last_posted_at": "2026-12-05T15:16:00+09:00",
+  "last_posted_at": "2026-12-05T22:15:00+09:00",
   "posted_ids": [
     "2026-12-04-207",
     "2026-12-04-208",
@@ -1614,6 +1622,7 @@
     "2026-12-05-226",
     "2026-12-05-nationwide-mpva",
     "2026-12-05-231",
-    "2026-12-05-232"
+    "2026-12-05-232",
+    "2026-12-05-weather-arn0okza"
   ]
 }
