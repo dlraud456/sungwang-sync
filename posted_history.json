@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 12:10",
+  "updated_at": "2026-12-06 14:17",
   "posted": [
     {
       "date": "2026-11-27",
@@ -1135,7 +1135,7 @@
     "2026-12-05-222",
     "2026-12-05-224"
   ],
-  "total_count": 276,
+  "total_count": 278,
   "posts": [
     {
       "id": "2026-12-02-nationwide-giveaway-1",
@@ -1692,9 +1692,23 @@
       "title": "[12/6 마감] 순천·광양·여수 일자리·혜택 모음",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/126-마감-순천광양여수-일자리혜택-모음-P1Xqnx5A",
       "posted_at": "2026-12-06T12:09:00+09:00"
+    },
+    {
+      "id": "2026-12-06-suncheon-cook",
+      "board": "💼 공공일자리·교육",
+      "title": "[순천] 순천시청 구내식당 조리원 1명, 일급 10만 원 (12/10 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천-순천시청-구내식당-조리원-1명-일급-10만-원-1210-마감-jKaxvM8P",
+      "posted_at": "2026-12-06T14:16:00+09:00"
+    },
+    {
+      "id": "2026-12-06-gwangyang-taekwondo",
+      "board": "💼 공공일자리·교육",
+      "title": "[광양] 학교운동부 태권도 지도자 1명, 월 250만 원 (12/11 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-학교운동부-태권도-지도자-1명-월-250만-원-1211-마감-dQzVv2gj",
+      "posted_at": "2026-12-06T14:16:00+09:00"
     }
   ],
-  "last_posted_at": "2026-12-06T12:09:00+09:00",
+  "last_posted_at": "2026-12-06T14:16:00+09:00",
   "posted_ids": [
     "2026-12-04-207",
     "2026-12-04-208",
@@ -1726,6 +1740,8 @@
     "2026-12-06-243",
     "2026-12-06-244",
     "2026-12-06-245",
-    "2026-12-06-deadline-roundup"
+    "2026-12-06-deadline-roundup",
+    "2026-12-06-suncheon-cook",
+    "2026-12-06-gwangyang-taekwondo"
   ]
 }
