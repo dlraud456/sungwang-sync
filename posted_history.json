@@ -1601,9 +1601,25 @@
       "city": "광양",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-호우주의보-발효-밤사이-시간당-1020-강한-비-Arn0okzA",
       "posted_at": "2026-12-05 22:15"
+    },
+    {
+      "id": "2026-12-06-234",
+      "title": "[순천·광양] LH 매입임대 예비 400명·시세 30% (12/11까지)",
+      "board": "지원금·복지",
+      "city": "순천·광양",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/순천광양-LH-매입임대-예비-400명시세-30-1211까지-jbE21bkd",
+      "posted_at": "2026-12-06 09:14"
+    },
+    {
+      "id": "2026-12-06-236",
+      "title": "[광양] 포스코DX 안전관리자 계약직, 12/7 11시 마감",
+      "board": "대기업·공기업",
+      "city": "광양",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/광양-포스코DX-안전관리자-계약직-127-11시-마감-d7aqKz4A",
+      "posted_at": "2026-12-06 09:14"
     }
   ],
-  "last_posted_at": "2026-12-05T22:15:00+09:00",
+  "last_posted_at": "2026-12-06T09:14:00+09:00",
   "posted_ids": [
     "2026-12-04-207",
     "2026-12-04-208",
@@ -1623,6 +1639,8 @@
     "2026-12-05-nationwide-mpva",
     "2026-12-05-231",
     "2026-12-05-232",
-    "2026-12-05-weather-arn0okza"
+    "2026-12-05-weather-arn0okza",
+    "2026-12-06-234",
+    "2026-12-06-236"
   ]
 }
