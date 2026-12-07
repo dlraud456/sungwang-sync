@@ -1,6 +1,6 @@
 {
  "cafe": "순광 소식통 | 지원금·일자리·생활혜택",
- "count": 281,
+ "count": 280,
  "date": "2026-12-07",
  "posts": [
   {
@@ -3359,27 +3359,19 @@
   },
   {
    "board": "동네 축제·영화·신규오픈",
-   "body": "📅 기간: 2026.12.10(목) 19:30\n겨울밤 고흥문화회관에서 발레 호두까기 인형을 만나요. 만 4세 이상 관람할 수 있어요.\n📍 장소: 고흥문화회관 김연수실\n👉 신청: 놀티켓 예매, 군민 3,000원·일반 10,000원. 문의 061-830-6716\n출처: 고흥군청 공식 인스타그램\n공식 링크: https://www.instagram.com/p/DgoPUlegl7o/",
+   "body": "📅 기간: 2026.12.10(목) 19:30 / 2026.12.17(목) 17:00\n고흥문화회관에서 두 공연을 만나요. 12/10 발레 호두까기 인형(군민 3,000원·일반 10,000원, 만 4세 이상), 12/17 고흥 판21 축제(무료, 박애리·팝핀현준 특별출연)예요.\n📍 장소: 고흥문화회관 김연수실\n👉 신청: 발레는 놀티켓 예매, 문의 061-830-6716. 판21은 무료, 문의 061-830-6715\n출처: 고흥군청 공식 인스타그램\n공식 링크: https://www.instagram.com/p/DgoPUlegl7o/",
    "city": "고흥",
-   "id": "2026-12-07-291",
+   "id": "2026-12-07-293",
+   "images": [
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/goheung-nutcracker-20261210.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/goheung-pan21-20261217.jpg"
+   ],
    "menu_path": "고흥군청 공식 인스타그램",
    "official_link": "https://www.instagram.com/p/DgoPUlegl7o/",
    "published": "2026-12-07",
    "source": "고흥군청 공식 인스타그램",
    "source_title": "고흥군청 공식 인스타그램 게시글",
-   "title": "[고흥] 발레 호두까기 인형 12/10, 군민 3,000원"
-  },
-  {
-   "board": "동네 축제·영화·신규오픈",
-   "body": "📅 기간: 2026.12.17(목) 17:00\n고흥군 전속예술단 정기공연 고흥 판21 축제예요. 박애리와 팝핀현준이 특별출연해요.\n📍 장소: 고흥문화회관 김연수실\n👉 신청: 무료 공연. 문의 061-830-6715\n출처: 고흥군청 공식 인스타그램\n공식 링크: https://www.instagram.com/p/DgoPUlegl7o/",
-   "city": "고흥",
-   "id": "2026-12-07-292",
-   "menu_path": "고흥군청 공식 인스타그램",
-   "official_link": "https://www.instagram.com/p/DgoPUlegl7o/",
-   "published": "2026-12-07",
-   "source": "고흥군청 공식 인스타그램",
-   "source_title": "고흥군청 공식 인스타그램 게시글",
-   "title": "[고흥] 판21 축제 12/17, 무료·박애리 출연"
+   "title": "[고흥] 호두까기 인형·판21 축제 (12/10·17)"
   }
  ],
  "updated_at": "2026-12-07T14:49:07+09:00",
