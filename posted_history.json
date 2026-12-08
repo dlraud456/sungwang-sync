@@ -1,5 +1,5 @@
 {
- "last_posted_at": "2026-12-07T10:46:00+09:00",
+ "last_posted_at": "2026-12-08T09:01:00+09:00",
  "posted": [
   {
    "board": "지원금·복지",
@@ -1141,7 +1141,9 @@
   "2026-12-07-PovDYyJA",
   "2026-12-07-Pwnqyl6A",
   "2026-12-07-275",
-  "2026-12-07-276"
+  "2026-12-07-276",
+  "2026-12-08-302",
+  "2026-12-07-299"
  ],
  "posted_ids": [
   "2026-12-04-207",
@@ -1186,7 +1188,9 @@
   "2026-12-07-Pmv7yBRd",
   "2026-12-07-dpY77Vgj",
   "2026-12-07-jvO77kYA",
-  "2026-12-07-296"
+  "2026-12-07-296",
+  "2026-12-08-302",
+  "2026-12-07-299"
  ],
  "posts": [
   {
@@ -1914,8 +1918,20 @@
    "date": "2026-12-07",
    "title": "[광양] 대기오염 방지시설 지원 사칭 보이스피싱 주의",
    "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EB%8C%80%EA%B8%B0%EC%97%BC-%EB%B0%A9%EC%A7%80%EC%8B%9C%EC%84%A4-%EC%A7%80%EC%9B%90-%EC%82%AC%EC%B9%AD-%EB%B3%B4%EC%9D%B4%EC%8A%A4%ED%94%BC%EC%8B%B1-%EC%A3%BC%EC%9D%98-dJ38eQ9j"
+  },
+  {
+   "board": "지원금·복지",
+   "date": "2026-12-08",
+   "title": "[여수] 시민안전보험 진단비 10만 원 신규 보장 (3/5까지)",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%8B%9C%EB%AF%BC%EC%95%88%EC%A0%84%EB%B3%B4%ED%97%98-%EC%A7%84%EB%8B%A8%EB%B9%84-10%EB%A7%8C-%EC%9B%90-%EC%8B%A0%EA%B7%9C-%EB%B3%B4%EC%9E%A5-35%EA%B9%8C%EC%A7%80-dzrDMv2d"
+  },
+  {
+   "board": "공공일자리·교육",
+   "date": "2026-12-08",
+   "title": "[12/08 마감] 순천·광양·여수 일자리·혜택 모음",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1208-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-AeemMxLA"
   }
  ],
- "total_count": 83,
- "updated_at": "2026-12-07T19:57:31+09:00"
+ "total_count": 100,
+ "updated_at": "2026-12-08T09:01:00+09:00"
 }

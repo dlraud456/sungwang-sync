@@ -3443,7 +3443,7 @@
    "id": "2026-12-07-299",
    "menu_path": "채용 게시판",
    "official_link": "",
-   "published": null,
+   "published": "2026-12-08",
    "source": "순천시청·광양시청·여수시청·포스코 채용 홈페이지·고용24",
    "source_title": "12/8 마감 일자리·혜택 모음",
    "title": "[12/08 마감] 순천·광양·여수 일자리·혜택 모음"
@@ -3479,7 +3479,7 @@
    "id": "2026-12-08-302",
    "menu_path": "여수시청 → 열린시정 → 여수소식 → 공지사항",
    "official_link": "https://www.yeosu.go.kr/www/govt/news/notice?idx=585727&mode=view",
-   "published": null,
+   "published": "2026-12-08",
    "source": "여수시청",
    "source_title": "여수시민안전보험 보장(온열·한랭질환 진단비 추가) 안내",
    "title": "[여수] 시민안전보험 진단비 10만 원 신규 보장 (3/5까지)"
@@ -3533,6 +3533,6 @@
    "title": "[광양] 도로공사서비스 수납원 35명, 월 220만 원 (12/16 마감)"
   }
  ],
- "updated_at": "2026-12-08T08:51:37+09:00",
+ "updated_at": "2026-12-08T09:01:00+09:00",
  "version": "final"
 }
