@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-08T12:12:00+09:00",
+  "last_posted_at": "2026-12-08T13:08:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1197,7 +1197,8 @@
     "2026-12-07-297",
     "2026-12-08-301",
     "2026-12-08-307",
-    "2026-12-08-308"
+    "2026-12-08-308",
+    "2026-12-08-309"
   ],
   "posts": [
     {
@@ -1929,16 +1930,16 @@
     {
       "board": "지원금·복지",
       "date": "2026-12-08",
+      "published_at": "2026-12-08T09:01:00+09:00",
       "title": "[여수] 시민안전보험 진단비 10만 원 신규 보장 (3/5까지)",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%8B%9C%EB%AF%BC%EC%95%88%EC%A0%84%EB%B3%B4%ED%97%98-%EC%A7%84%EB%8B%A8%EB%B9%84-10%EB%A7%8C-%EC%9B%90-%EC%8B%A0%EA%B7%9C-%EB%B3%B4%EC%9E%A5-35%EA%B9%8C%EC%A7%80-dzrDMv2d",
-      "published_at": "2026-12-08T09:01:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%8B%9C%EB%AF%BC%EC%95%88%EC%A0%84%EB%B3%B4%ED%97%98-%EC%A7%84%EB%8B%A8%EB%B9%84-10%EB%A7%8C-%EC%9B%90-%EC%8B%A0%EA%B7%9C-%EB%B3%B4%EC%9E%A5-35%EA%B9%8C%EC%A7%80-dzrDMv2d"
     },
     {
       "board": "공공일자리·교육",
       "date": "2026-12-08",
+      "published_at": "2026-12-08T09:01:00+09:00",
       "title": "[12/08 마감] 순천·광양·여수 일자리·혜택 모음",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1208-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-AeemMxLA",
-      "published_at": "2026-12-08T09:01:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1208-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-AeemMxLA"
     },
     {
       "board": "공공일자리·교육",
@@ -1967,8 +1968,15 @@
       "published_at": "2026-12-08T12:12:00+09:00",
       "title": "[순천·여수] 조류독감·토마토 바이러스 방역 비상 (12/8)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EC%97%AC%EC%88%98-%EC%A1%B0%EB%A5%98%EB%8F%85%EA%B0%90%ED%86%A0%EB%A7%88%ED%86%A0-%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4-%EB%B0%A9%EC%97%AD-%EB%B9%84%EC%83%81-128-dXnbNQGA"
+    },
+    {
+      "board": "🧑‍💼 동네 알바·단기",
+      "id": "2026-12-08-309",
+      "published_at": "2026-12-08T13:08:00+09:00",
+      "title": "[순천] 12/8 동네 알바 모음, 편의점·주말 주방 4곳",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-128-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%ED%8E%B8%EC%9D%98%EC%A0%90%EC%A3%BC%EB%A7%90-%EC%A3%BC%EB%B0%A9-4%EA%B3%B3-dpYn490j"
     }
   ],
-  "total_count": 104,
-  "updated_at": "2026-12-08T12:22:00+09:00"
+  "total_count": 105,
+  "updated_at": "2026-12-08T13:08:53+09:00"
 }
