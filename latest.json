@@ -3419,7 +3419,7 @@
       "id": "2026-12-07-297",
       "menu_path": "광양시청 → 뉴스/소식 → 공지사항",
       "official_link": "https://gwangyang.go.kr/board.es?mid=a11001010000&bid=0001&act=view&list_no=311479&tag=&nPage=1",
-      "published": null,
+      "published": "2026-12-08",
       "source": "광양시청",
       "source_title": "광양시가족센터 직원 공개채용 공고",
       "title": "[광양] 가족센터 공동육아나눔터 2명 모집 (12/15 마감)"
@@ -3443,7 +3443,7 @@
       "id": "2026-12-07-299",
       "menu_path": "채용 게시판",
       "official_link": "",
-      "published": null,
+      "published": "2026-12-08",
       "source": "순천시청·광양시청·여수시청·포스코 채용 홈페이지·고용24",
       "source_title": "12/8 마감 일자리·혜택 모음",
       "title": "[12/08 마감] 순천·광양·여수 일자리·혜택 모음"
@@ -3467,7 +3467,7 @@
       "id": "2026-12-08-301",
       "menu_path": "여수시청 → 열린시정 → 여수소식 → 공지사항",
       "official_link": "https://www.yeosu.go.kr/www/govt/news/notice?idx=585723&mode=view",
-      "published": null,
+      "published": "2026-12-08",
       "source": "여수시청",
       "source_title": "현 고2(예비 고3) 맞춤형 1대1 진학 컨설팅 운영 참여자 모집",
       "title": "[여수] 고2 맞춤형 1대1 진학 컨설팅 (12/8 접수)"
@@ -3479,7 +3479,7 @@
       "id": "2026-12-08-302",
       "menu_path": "여수시청 → 열린시정 → 여수소식 → 공지사항",
       "official_link": "https://www.yeosu.go.kr/www/govt/news/notice?idx=585727&mode=view",
-      "published": null,
+      "published": "2026-12-08",
       "source": "여수시청",
       "source_title": "여수시민안전보험 보장(온열·한랭질환 진단비 추가) 안내",
       "title": "[여수] 시민안전보험 진단비 10만 원 신규 보장 (3/5까지)"
@@ -3557,6 +3557,6 @@
       "title": "[순천·여수] 조류독감·토마토 바이러스 방역 비상 (12/8)"
     }
   ],
-  "updated_at": "2026-12-08T11:04:12+09:00",
+  "updated_at": "2026-12-08T11:14:03+09:00",
   "version": "final"
 }
