@@ -182,10 +182,12 @@
       "id": "2026-12-09-352",
       "menu_path": "여수시청 → 분야별정보 → 일자리정보 → 공공일자리 채용정보",
       "official_link": "https://www.yeosu.go.kr/www/sphere/job/recruit_info?idx=81570&mode=view",
-      "published": null,
+      "published": "2026-12-09",
       "source": "여수시청",
       "source_title": "2027년 산림재난대응단 채용 재공고",
-      "title": "[여수] 산림재난대응단 53명, 일 90,560원 (12/14 마감)"
+      "title": "[여수] 산림재난대응단 53명, 일 90,560원 (12/14 마감)",
+      "published_at": "2026-12-09T14:01:00+09:00",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%82%B0%EB%A6%BC%EC%9E%AC%EB%82%9C%EB%8C%80%EC%9D%91%EB%8B%A8-53%EB%AA%85-%EC%9D%BC-90560%EC%9B%90-1214-%EB%A7%88%EA%B0%90-ARO340eP"
     },
     {
       "board": "공공일자리·교육",
@@ -206,10 +208,11 @@
       "id": "2026-12-09-354",
       "menu_path": "고용24 모바일 → 채용정보 상세검색(공채속보)",
       "official_link": "https://m.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=188131&infoTypeCd=OEW&infoTypeGroup=tb_workinfoopen",
-      "published": null,
+      "published": "2026-12-09",
       "source": "고용24",
       "source_title": "롯데케미칼 여수공장 계약직 채용",
-      "title": "[여수] 롯데케미칼 여수공장 계약직, 고졸 이상 (12/10 마감)"
+      "title": "[여수] 롯데케미칼 여수공장 계약직, 고졸 이상 (12/10 마감)",
+      "published_at": "2026-12-09T11:55:00+09:00"
     },
     {
       "board": "마트·할인·생활혜택",
