@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T16:34:00+09:00",
+  "last_posted_at": "2026-12-09T16:41:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1283,7 +1283,11 @@
     "2026-12-08-313",
     "2026-12-09-373",
     "2026-12-09-374",
-    "2026-12-09-375"
+    "2026-12-09-375",
+    "2026-12-09-376",
+    "2026-12-09-377",
+    "2026-12-09-378",
+    "2026-12-09-379"
   ],
   "posts": [
     {
@@ -2372,8 +2376,36 @@
       "published_at": "2026-12-09T16:34:00+09:00",
       "title": "[여수/하나로마트] 로컬푸드 50%·포기김치 23,900원 (~12/15)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%EB%A1%9C%EC%BB%AC%ED%91%B8%EB%93%9C-50%ED%8F%AC%EA%B8%B0%EA%B9%80%EC%B9%98-23900%EC%9B%90-1215-dE3orlJA"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-09-376",
+      "published_at": "2026-12-09T16:41:00+09:00",
+      "title": "[순천] 고향사랑기부 이벤트, 경품 200명 추첨 (12/30까지)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EA%B3%A0%ED%96%A5%EC%82%AC%EB%9E%91%EA%B8%B0%EB%B6%80-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B2%BD%ED%92%88-200%EB%AA%85-%EC%B6%94%EC%B2%A8-1230%EA%B9%8C%EC%A7%80-PBz9nRLP"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-09-377",
+      "published_at": "2026-12-09T16:41:00+09:00",
+      "title": "[순천] SNS 만족도 조사, 네이버페이 1만 원 250명 (12/22까지)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-SNS-%EB%A7%8C%EC%A1%B1%EB%8F%84-%EC%A1%B0%EC%82%AC-%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4-1%EB%A7%8C-%EC%9B%90-250%EB%AA%85-1222%EA%B9%8C%EC%A7%80-dyJkZe3j"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-09-378",
+      "published_at": "2026-12-09T16:41:00+09:00",
+      "title": "[여수] 12월 자동차세 납부, 미납 시 3% 가산세 (12/31까지)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-12%EC%9B%94-%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8-%EB%82%A9%EB%B6%80-%EB%AF%B8%EB%82%A9-%EC%8B%9C-3-%EA%B0%80%EC%82%B0%EC%84%B8-1231%EA%B9%8C%EC%A7%80-dQz4Rwpj"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-09-379",
+      "published_at": "2026-12-09T16:41:00+09:00",
+      "title": "[여수] 한려 골목답사 워크숍 '한려매력도감' (12/11~12)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%ED%95%9C%EB%A0%A4-%EA%B3%A8%EB%AA%A9%EB%8B%B5%EC%82%AC-%EC%9B%8C%ED%81%AC%EC%88%8D-%ED%95%9C%EB%A0%A4%EB%A7%A4%EB%A0%A5%EB%8F%84%EA%B0%90-121112-Pxq9egkd"
     }
   ],
-  "total_count": 150,
+  "total_count": 154,
   "updated_at": "2026-12-09T14:54:24+09:00"
 }
