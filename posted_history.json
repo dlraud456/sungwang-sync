@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T14:54:00+09:00",
+  "last_posted_at": "2026-12-09T16:34:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1280,7 +1280,10 @@
     "2026-12-09-355",
     "2026-12-08-317",
     "2026-12-08-318",
-    "2026-12-08-313"
+    "2026-12-08-313",
+    "2026-12-09-373",
+    "2026-12-09-374",
+    "2026-12-09-375"
   ],
   "posts": [
     {
@@ -2348,8 +2351,29 @@
       "published_at": "2026-12-09T14:54:00+09:00",
       "title": "[여수] 공공근로·지역공동체일자리 335명, 월 최대 238만 원 (12/18 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EA%B3%B5%EA%B3%B5%EA%B7%BC%EB%A1%9C%EC%A7%80%EC%97%AD%EA%B3%B5%EB%8F%99%EC%B2%B4%EC%9D%BC%EC%9E%90%EB%A6%AC-335%EB%AA%85-%EC%9B%94-%EC%B5%9C%EB%8C%80-238%EB%A7%8C-%EC%9B%90-1218-%EB%A7%88%EA%B0%90-dyJkpv0j"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-09-373",
+      "published_at": "2026-12-09T16:34:00+09:00",
+      "title": "[순천/파머스마켓] 훈제오리 14,000원·도시락김 2,300원 (12/10까지)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%ED%8C%8C%EB%A8%B8%EC%8A%A4%EB%A7%88%EC%BC%93-%ED%9B%88%EC%A0%9C%EC%98%A4%EB%A6%AC-14000%EC%9B%90%EB%8F%84%EC%8B%9C%EB%9D%BD%EA%B9%80-2300%EC%9B%90-1210%EA%B9%8C%EC%A7%80-A3obZO3A"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-09-374",
+      "published_at": "2026-12-09T16:34:00+09:00",
+      "title": "[광양/하나로마트] 바디로션 9,900원·민어 9,900원 (12/9 당일)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%EB%B0%94%EB%94%94%EB%A1%9C%EC%85%98-9900%EC%9B%90%EB%AF%BC%EC%96%B4-9900%EC%9B%90-129-%EB%8B%B9%EC%9D%BC-PBz9nr1P"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-09-375",
+      "published_at": "2026-12-09T16:34:00+09:00",
+      "title": "[여수/하나로마트] 로컬푸드 50%·포기김치 23,900원 (~12/15)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%EB%A1%9C%EC%BB%AC%ED%91%B8%EB%93%9C-50%ED%8F%AC%EA%B8%B0%EA%B9%80%EC%B9%98-23900%EC%9B%90-1215-dE3orlJA"
     }
   ],
-  "total_count": 91,
+  "total_count": 150,
   "updated_at": "2026-12-09T14:54:24+09:00"
 }
