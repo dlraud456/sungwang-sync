@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T18:01:00+09:00",
+  "last_posted_at": "2026-12-09T18:22:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1299,7 +1299,8 @@
     "2026-12-09-370",
     "2026-12-09-371",
     "2026-12-09-372",
-    "2026-12-09-380"
+    "2026-12-09-380",
+    "2026-12-09-381"
   ],
   "posts": [
     {
@@ -2458,8 +2459,15 @@
       "published_at": "2026-12-09T18:01:00+09:00",
       "title": "[순천] 320억 갯벌치유사업 백지화, 매몰 14억 (12/9)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-320%EC%96%B5-%EA%B0%AF%EB%B2%8C%EC%B9%98%EC%9C%A0%EC%82%AC%EC%97%85-%EB%B0%B1%EC%A7%80%ED%99%94-%EB%A7%A4%EB%AA%B0-14%EC%96%B5-129-PVpYRkOj"
+    },
+    {
+      "board": "동네 수다방",
+      "id": "2026-12-09-381",
+      "published_at": "2026-12-09T18:22:00+09:00",
+      "title": "[순천·여수] 여수~순천 고속도로 신설 촉구 (12/9)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EC%97%AC%EC%88%98-%EC%97%AC%EC%88%9C%EC%88%9C%EC%B2%9C-%EA%B3%A0%EC%86%8D%EB%8F%84%EB%A1%9C-%EC%8B%A0%EC%84%A4-%EC%B4%89%EA%B5%AC-129-d9aBMqed"
     }
   ],
-  "total_count": 160,
-  "updated_at": "2026-12-09T18:01:33+09:00"
+  "total_count": 161,
+  "updated_at": "2026-12-09T18:22:33+09:00"
 }
