@@ -1,5 +1,5 @@
 {
- "last_posted_at": "2026-12-09T11:55:00+09:00",
+ "last_posted_at": "2026-12-09T12:12:00+09:00",
  "posted": [
   {
    "board": "지원금·복지",
@@ -1179,7 +1179,8 @@
    "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EB%94%94%EC%A7%80%ED%84%B8-%EC%98%A8%EB%88%84%EB%A6%AC%EC%83%81%ED%92%88%EA%B6%8C-10-%ED%8A%B9%EB%B3%84%ED%95%A0%EC%9D%B8-1231%EA%B9%8C%EC%A7%80-AO3rOXyA"
   },
   "2026-12-09-338",
-  "2026-12-09-339"
+  "2026-12-09-339",
+  "2026-12-09-340"
  ],
  "posted_ids": [
   "2026-12-04-207",
@@ -1261,7 +1262,8 @@
   "2026-12-09-onnuri",
   "2026-12-09-338",
   "2026-12-09-339",
-  "2026-12-09-354"
+  "2026-12-09-354",
+  "2026-12-09-340"
  ],
  "posts": [
   {
@@ -2250,13 +2252,20 @@
    "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-1%EC%A1%B02%EC%B2%9C%EC%96%B5-%EB%8F%94%EA%B5%AC%EC%9E%A5-%EC%9C%A0%EC%B9%98-%EC%8B%A0%EC%B2%AD-12%EC%9B%94-%EB%A7%90-%ED%9B%84%EB%B3%B4%EC%A7%80-%EA%B2%B0%EC%A0%95-dyJkQRaj"
   },
   {
-   "id": "2026-12-09-354",
-   "title": "[여수] 롯데케미칼 여수공장 계약직, 고졸 이상 (12/10 마감)",
    "board": "대기업·공기업",
-   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EB%A1%AF%EB%8D%B0%EC%BC%80%EB%AF%B8%EC%B9%BC-%EC%97%AC%EC%88%98%EA%B3%B5%EC%9E%A5-%EA%B3%84%EC%95%BD%EC%A7%81-%EA%B3%A0%EC%A1%B8-%EC%9D%B4%EC%83%81-1210-%EB%A7%88%EA%B0%90-PBz9NrkP",
-   "published_at": "2026-12-09T11:55:00+09:00"
+   "id": "2026-12-09-354",
+   "published_at": "2026-12-09T11:55:00+09:00",
+   "title": "[여수] 롯데케미칼 여수공장 계약직, 고졸 이상 (12/10 마감)",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EB%A1%AF%EB%8D%B0%EC%BC%80%EB%AF%B8%EC%B9%BC-%EC%97%AC%EC%88%98%EA%B3%B5%EC%9E%A5-%EA%B3%84%EC%95%BD%EC%A7%81-%EA%B3%A0%EC%A1%B8-%EC%9D%B4%EC%83%81-1210-%EB%A7%88%EA%B0%90-PBz9NrkP"
+  },
+  {
+   "board": "동네 수다방",
+   "id": "2026-12-09-340",
+   "published_at": "2026-12-09T12:12:00+09:00",
+   "title": "[여수] 화학연구소 화재, 인명피해 없이 1시간 만에 진화 (12/8)",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%ED%99%94%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C-%ED%99%94%EC%9E%AC-%EC%9D%B8%EB%AA%85%ED%94%BC%ED%95%B4-%EC%97%86%EC%9D%B4-1%EC%8B%9C%EA%B0%84-%EB%A7%8C%EC%97%90-%EC%A7%84%ED%99%94-128-AO3r56xA"
   }
  ],
- "total_count": 136,
- "updated_at": "2026-12-09T11:16:44+09:00"
+ "total_count": 137,
+ "updated_at": "2026-12-09T12:12:00+09:00"
 }

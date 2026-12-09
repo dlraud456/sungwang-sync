@@ -36,10 +36,12 @@
    "id": "2026-12-09-340",
    "menu_path": "연합뉴스 기사 원문",
    "official_link": "https://www.yna.co.kr/view/AKR20261208188851054",
-   "published": null,
+   "published": "2026-12-09",
+   "published_at": "2026-12-09T12:12:00+09:00",
    "source": "연합뉴스",
    "source_title": "여수 화학연구소 화재, 인명피해 없이 1시간 만에 완진(종합)",
-   "title": "[여수] 화학연구소 화재, 인명피해 없이 1시간 만에 진화 (12/8)"
+   "title": "[여수] 화학연구소 화재, 인명피해 없이 1시간 만에 진화 (12/8)",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%ED%99%94%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C-%ED%99%94%EC%9E%AC-%EC%9D%B8%EB%AA%85%ED%94%BC%ED%95%B4-%EC%97%86%EC%9D%B4-1%EC%8B%9C%EA%B0%84-%EB%A7%8C%EC%97%90-%EC%A7%84%ED%99%94-128-AO3r56xA"
   },
   {
    "board": "공공일자리·교육",
@@ -222,6 +224,6 @@
    "title": "[순천·광양·여수] 통신사 멤버십 12월 할인 모음 (12/31까지)"
   }
  ],
- "updated_at": "2026-12-09T11:45:08+09:00",
+ "updated_at": "2026-12-09T12:12:00+09:00",
  "version": "final"
 }
