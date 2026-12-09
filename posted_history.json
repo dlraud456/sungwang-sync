@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T14:01:00+09:00",
+  "last_posted_at": "2026-12-09T14:17:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1270,7 +1270,9 @@
     "2026-12-09-356",
     "2026-12-09-357",
     "2026-12-09-358",
-    "2026-12-09-352"
+    "2026-12-09-352",
+    "2026-12-09-346",
+    "2026-12-09-345"
   ],
   "posts": [
     {
@@ -2298,8 +2300,20 @@
       "title": "[여수] 산림재난대응단 53명, 일 90,560원 (12/14 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%82%B0%EB%A6%BC%EC%9E%AC%EB%82%9C%EB%8C%80%EC%9D%91%EB%8B%A8-53%EB%AA%85-%EC%9D%BC-90560%EC%9B%90-1214-%EB%A7%88%EA%B0%90-ARO340eP",
       "published_at": "2026-12-09T14:01:00+09:00"
+    },
+    {
+      "id": "2026-12-09-346",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%A4%91%EB%A7%88%EB%8F%84%EC%84%9C%EA%B4%80-%EC%B1%85%EB%86%80%EC%9D%B4-%EA%B0%95%EC%82%AC-3%EB%AA%85-%EC%8B%9C%EA%B0%84%EB%8B%B9-5%EB%A7%8C-%EC%9B%90-1215-%EB%A7%88%EA%B0%90-PBz9mNzP",
+      "published_at": "2026-12-09T14:16:00+09:00",
+      "board": "공공일자리·교육"
+    },
+    {
+      "id": "2026-12-09-345",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%9C%A1%EC%95%84%EC%A2%85%ED%95%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0-%EA%B8%B0%EA%B0%84%EC%A0%9C-2%EB%AA%85-%EC%8B%9C%EA%B0%84%EB%8B%B9-43970%EC%9B%90-1216-%EB%A7%88%EA%B0%90-AeeGOR1A",
+      "published_at": "2026-12-09T14:17:00+09:00",
+      "board": "공공일자리·교육"
     }
   ],
-  "total_count": 85,
+  "total_count": 87,
   "updated_at": "2026-12-09T12:54:54+09:00"
 }
