@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T10:11:00+09:00",
+  "last_posted_at": "2026-12-09T10:28:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1171,6 +1171,12 @@
       "date": "2026-12-09",
       "title": "[광양] 실버주택복지관 노인문화대학 강사 10명, 시간당 6만 원 (12/16 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%8B%A4%EB%B2%84%EC%A3%80%ED%83%9D%EB%B3%B5%EC%A7%80%EA%B4%80-%EB%85%B8%EC%9D%B8%EB%AC%B8%ED%99%94%EB%8C%80%ED%95%99-%EA%B0%95%EC%82%AC-10%EB%AA%85-%EC%8B%9C%EA%B0%84%EB%8B%B9-6%EB%A7%8C-%EC%9B%90-1216-%EB%A7%88%EA%B0%90-PBz9Km0P"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "date": "2026-12-09",
+      "title": "[순천·광양·여수] 디지털 온누리상품권 10% 특별할인 (12/31까지)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EB%94%94%EC%A7%80%ED%84%B8-%EC%98%A8%EB%88%84%EB%A6%AC%EC%83%81%ED%92%88%EA%B6%8C-10-%ED%8A%B9%EB%B3%84%ED%95%A0%EC%9D%B8-1231%EA%B9%8C%EC%A7%80-AO3rOXyA"
     }
   ],
   "posted_ids": [
@@ -1249,7 +1255,8 @@
     "2026-12-08-337",
     "2026-12-08-312",
     "2026-12-08-319",
-    "2026-12-08-324"
+    "2026-12-08-324",
+    "2026-12-09-onnuri"
   ],
   "posts": [
     {
@@ -2215,8 +2222,15 @@
       "published_at": "2026-12-09T10:11:00+09:00",
       "title": "[광양] 실버주택복지관 노인문화대학 강사 10명, 시간당 6만 원 (12/16 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%8B%A4%EB%B2%84%EC%A3%80%ED%83%9D%EB%B3%B5%EC%A7%80%EA%B4%80-%EB%85%B8%EC%9D%B8%EB%AC%B8%ED%99%94%EB%8C%80%ED%95%99-%EA%B0%95%EC%82%AC-10%EB%AA%85-%EC%8B%9C%EA%B0%84%EB%8B%B9-6%EB%A7%8C-%EC%9B%90-1216-%EB%A7%88%EA%B0%90-PBz9Km0P"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-09-onnuri",
+      "published_at": "2026-12-09T10:28:00+09:00",
+      "title": "[순천·광양·여수] 디지털 온누리상품권 10% 특별할인 (12/31까지)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EB%94%94%EC%A7%80%ED%84%B8-%EC%98%A8%EB%88%84%EB%A6%AC%EC%83%81%ED%92%88%EA%B6%8C-10-%ED%8A%B9%EB%B3%84%ED%95%A0%EC%9D%B8-1231%EA%B9%8C%EC%A7%80-AO3rOXyA"
     }
   ],
-  "total_count": 132,
-  "updated_at": "2026-12-09T10:11:00+09:00"
+  "total_count": 133,
+  "updated_at": "2026-12-09T10:28:00+09:00"
 }
