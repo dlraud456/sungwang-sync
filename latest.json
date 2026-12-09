@@ -4143,10 +4143,11 @@
    "id": "2026-12-09-354",
    "menu_path": "고용24 모바일 → 채용정보 상세검색(공채속보)",
    "official_link": "https://m.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=188131&infoTypeCd=OEW&infoTypeGroup=tb_workinfoopen",
-   "published": null,
+   "published": "2026-12-09",
    "source": "고용24",
    "source_title": "롯데케미칼 여수공장 계약직 채용",
-   "title": "[여수] 롯데케미칼 여수공장 계약직, 고졸 이상 (12/10 마감)"
+   "title": "[여수] 롯데케미칼 여수공장 계약직, 고졸 이상 (12/10 마감)",
+   "published_at": "2026-12-09T11:55:00+09:00"
   },
   {
    "board": "마트·할인·생활혜택",
