@@ -568,10 +568,12 @@
       "id": "2026-12-09-380",
       "menu_path": "한국NGO신문 기사 원문",
       "official_link": "https://www.ngonews.kr/news/articleView.html?idxno=245508",
-      "published": null,
+      "published": "2026-12-09",
       "source": "한국NGO신문",
       "source_title": "'설계 80%' 320억 순천시 갯벌치유사업 백지화 \"매몰 14억·국도비 35억 반납\"",
-      "title": "[순천] 320억 갯벌치유사업 백지화, 매몰 14억 (12/9)"
+      "title": "[순천] 320억 갯벌치유사업 백지화, 매몰 14억 (12/9)",
+      "published_at": "2026-12-09T18:01:00+09:00",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-320%EC%96%B5-%EA%B0%AF%EB%B2%8C%EC%B9%98%EC%9C%A0%EC%82%AC%EC%97%85-%EB%B0%B1%EC%A7%80%ED%99%94-%EB%A7%A4%EB%AA%B0-14%EC%96%B5-129-PVpYRkOj"
     },
     {
       "board": "동네 수다방",
@@ -598,6 +600,6 @@
       "title": "[광양] 섬진강환경청 유치전, 곡성·구례와 경쟁 (12/9)"
     }
   ],
-  "updated_at": "2026-12-09T17:52:05+09:00",
+  "updated_at": "2026-12-09T18:01:33+09:00",
   "version": "final"
 }
