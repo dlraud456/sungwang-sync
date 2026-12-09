@@ -3600,10 +3600,10 @@
    "menu_path": "여수시청 → 공공일자리 채용정보",
    "official_link": "https://www.yeosu.go.kr/www/sphere/job/recruit_info?idx=81577&mode=view",
    "published": "2026-12-09",
+   "published_at": "2026-12-09T10:07:00+09:00",
    "source": "여수시청",
    "source_title": "2027년도 공공산림가꾸기 사업(산림자원조사단) 기간제근로자 채용 공고",
-   "title": "[여수] 공공산림가꾸기 산림자원조사단 1명, 일 85,600원 (12/15 마감)",
-   "published_at": "2026-12-09T10:07:00+09:00"
+   "title": "[여수] 공공산림가꾸기 산림자원조사단 1명, 일 85,600원 (12/15 마감)"
   },
   {
    "board": "공공일자리·교육",
@@ -3637,10 +3637,10 @@
    "menu_path": "여수시청 → 열린시정 → 여수소식 → 공지사항",
    "official_link": "https://www.yeosu.go.kr/www/govt/news/notice?idx=585759&mode=view",
    "published": "2026-12-09",
+   "published_at": "2026-12-09T08:38:00+09:00",
    "source": "여수시청",
    "source_title": "선천성 소아심장질환 무료 진료 안내",
-   "title": "[여수] 소아심장질환 무료 진료, 심장초음파 검사 (12/19)",
-   "published_at": "2026-12-09T08:38:00+09:00"
+   "title": "[여수] 소아심장질환 무료 진료, 심장초음파 검사 (12/19)"
   },
   {
    "board": "동네 수다방",
@@ -3686,10 +3686,10 @@
    "menu_path": "광양시청 → 고시/공고",
    "official_link": "https://gwangyang.go.kr/saeol/gosi.es?mid=a11005020000&act=view&type_code=&seq=62957&nPage=1",
    "published": "2026-12-09",
+   "published_at": "2026-12-09T10:09:00+09:00",
    "source": "광양시청",
    "source_title": "2027년 재활보건사업 프로그램 강사 모집 공고",
-   "title": "[광양] 재활보건 프로그램 강사, 시간당 8만 원 (12/15 마감)",
-   "published_at": "2026-12-09T10:09:00+09:00"
+   "title": "[광양] 재활보건 프로그램 강사, 시간당 8만 원 (12/15 마감)"
   },
   {
    "board": "대기업·공기업",
@@ -3747,10 +3747,10 @@
    "menu_path": "광양시청 → 고시/공고",
    "official_link": "https://gwangyang.go.kr/saeol/gosi.es?mid=a11005020000&act=view&type_code=&seq=63026&nPage=1",
    "published": "2026-12-09",
+   "published_at": "2026-12-09T10:11:00+09:00",
    "source": "광양시청",
    "source_title": "2027년도 광양실버주택복지관 노인문화대학 강사모집 공고",
-   "title": "[광양] 실버주택복지관 노인문화대학 강사 10명, 기본 6만 원 (12/16 마감)",
-   "published_at": "2026-12-09T10:11:00+09:00"
+   "title": "[광양] 실버주택복지관 노인문화대학 강사 10명, 기본 6만 원 (12/16 마감)"
   },
   {
    "board": "마트·할인·생활혜택",
@@ -3950,10 +3950,10 @@
    "menu_path": "독서·문화마당 → 문화행사안내",
    "official_link": "https://lib.gwangyang.go.kr/board/LIB_BOARD_0004/boardView.do?menuCd=L003002&bdId=BD_00000000000008895",
    "published": "2026-12-09",
+   "published_at": "2026-12-09T10:46:00+09:00",
    "source": "광양시립도서관",
    "source_title": "희망도서관 어린이 동극 공연 [크리스마스와 늑대아저씨]",
-   "title": "[광양] 희망도서관 어린이 동극 100명 선착순 (12/19)",
-   "published_at": "2026-12-09T10:46:00+09:00"
+   "title": "[광양] 희망도서관 어린이 동극 100명 선착순 (12/19)"
   },
   {
    "board": "동네 수다방",
@@ -3963,6 +3963,7 @@
    "menu_path": "연합뉴스 기사 원문",
    "official_link": "https://www.yna.co.kr/view/AKR20261209054000054",
    "published": "2026-12-09",
+   "published_at": "2026-12-09T11:16:00+09:00",
    "source": "연합뉴스",
    "source_title": "'1조2천억' 여수 돔구장 유치 신청…연말 후보지 결정",
    "title": "[여수] 1조2천억 돔구장 유치 신청, 12월 말 후보지 결정"
@@ -3974,12 +3975,12 @@
    "id": "2026-12-09-340",
    "menu_path": "연합뉴스 기사 원문",
    "official_link": "https://www.yna.co.kr/view/AKR20261208188851054",
-   "published": "2026-12-09",
+   "published": null,
    "source": "연합뉴스",
    "source_title": "여수 화학연구소 화재, 인명피해 없이 1시간 만에 완진(종합)",
    "title": "[여수] 화학연구소 화재, 인명피해 없이 1시간 만에 진화 (12/8)"
   }
  ],
- "updated_at": "2026-12-09T11:00:15+09:00",
+ "updated_at": "2026-12-09T11:16:44+09:00",
  "version": "final"
 }

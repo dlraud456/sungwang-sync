@@ -10,10 +10,11 @@
       "id": "2026-12-09-338",
       "menu_path": "독서·문화마당 → 문화행사안내",
       "official_link": "https://lib.gwangyang.go.kr/board/LIB_BOARD_0004/boardView.do?menuCd=L003002&bdId=BD_00000000000008895",
-      "published": null,
+      "published": "2026-12-09",
+      "published_at": "2026-12-09T10:46:00+09:00",
       "source": "광양시립도서관",
       "source_title": "희망도서관 어린이 동극 공연 [크리스마스와 늑대아저씨]",
-      "title": "[광양] 희망도서관 어린이 동극 100명 무료 (12/19)"
+      "title": "[광양] 희망도서관 어린이 동극 100명 선착순 (12/19)"
     },
     {
       "board": "동네 수다방",
@@ -23,6 +24,7 @@
       "menu_path": "연합뉴스 기사 원문",
       "official_link": "https://www.yna.co.kr/view/AKR20261209054000054",
       "published": "2026-12-09",
+      "published_at": "2026-12-09T11:16:00+09:00",
       "source": "연합뉴스",
       "source_title": "'1조2천억' 여수 돔구장 유치 신청…연말 후보지 결정",
       "title": "[여수] 1조2천억 돔구장 유치 신청, 12월 말 후보지 결정"
@@ -34,12 +36,12 @@
       "id": "2026-12-09-340",
       "menu_path": "연합뉴스 기사 원문",
       "official_link": "https://www.yna.co.kr/view/AKR20261208188851054",
-      "published": "2026-12-09",
+      "published": null,
       "source": "연합뉴스",
       "source_title": "여수 화학연구소 화재, 인명피해 없이 1시간 만에 완진(종합)",
       "title": "[여수] 화학연구소 화재, 인명피해 없이 1시간 만에 진화 (12/8)"
     }
   ],
-  "updated_at": "2026-12-09T11:00:15+09:00",
+  "updated_at": "2026-12-09T11:16:44+09:00",
   "version": "final"
 }

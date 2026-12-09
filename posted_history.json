@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T10:46:00+09:00",
+  "last_posted_at": "2026-12-09T11:16:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1178,7 +1178,8 @@
       "title": "[순천·광양·여수] 디지털 온누리상품권 10% 특별할인 (12/31까지)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EB%94%94%EC%A7%80%ED%84%B8-%EC%98%A8%EB%88%84%EB%A6%AC%EC%83%81%ED%92%88%EA%B6%8C-10-%ED%8A%B9%EB%B3%84%ED%95%A0%EC%9D%B8-1231%EA%B9%8C%EC%A7%80-AO3rOXyA"
     },
-    "2026-12-09-338"
+    "2026-12-09-338",
+    "2026-12-09-339"
   ],
   "posted_ids": [
     "2026-12-04-207",
@@ -1258,7 +1259,8 @@
     "2026-12-08-319",
     "2026-12-08-324",
     "2026-12-09-onnuri",
-    "2026-12-09-338"
+    "2026-12-09-338",
+    "2026-12-09-339"
   ],
   "posts": [
     {
@@ -2238,8 +2240,15 @@
       "published_at": "2026-12-09T10:46:00+09:00",
       "title": "[광양] 희망도서관 어린이 동극 100명 선착순 (12/19)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%9D%AC%EB%A7%9D%EB%8F%84%EC%84%9C%EA%B4%80-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EB%8F%99%EA%B7%B9-100%EB%AA%85-%EC%84%A0%EC%B0%A9%EC%88%9C-1219-d9aB0LYd"
+    },
+    {
+      "board": "동네 수다방",
+      "id": "2026-12-09-339",
+      "published_at": "2026-12-09T11:16:00+09:00",
+      "title": "[여수] 1조2천억 돔구장 유치 신청, 12월 말 후보지 결정",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-1%EC%A1%B02%EC%B2%9C%EC%96%B5-%EB%8F%94%EA%B5%AC%EC%9E%A5-%EC%9C%A0%EC%B9%98-%EC%8B%A0%EC%B2%AD-12%EC%9B%94-%EB%A7%90-%ED%9B%84%EB%B3%B4%EC%A7%80-%EA%B2%B0%EC%A0%95-dyJkQRaj"
     }
   ],
-  "total_count": 134,
-  "updated_at": "2026-12-09T10:46:32+09:00"
+  "total_count": 135,
+  "updated_at": "2026-12-09T11:16:44+09:00"
 }
