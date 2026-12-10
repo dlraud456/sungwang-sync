@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-09T19:13:00+09:00",
+  "last_posted_at": "2026-12-10T09:18:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1302,7 +1302,8 @@
     "2026-12-09-372",
     "2026-12-09-380",
     "2026-12-09-381",
-    "2026-12-09-382"
+    "2026-12-09-382",
+    "2026-12-09-383"
   ],
   "posts": [
     {
@@ -2482,8 +2483,15 @@
       "board": "마트·할인·생활혜택",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/jbE3oaDd",
       "published_at": "2026-12-10T08:41:55+09:00"
+    },
+    {
+      "id": "2026-12-09-383",
+      "title": "[12/10 마감] 순천·광양·여수 일자리·혜택 모음",
+      "board": "💼 공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1210-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9wv2qj",
+      "published_at": "2026-12-10T09:18:00+09:00"
     }
   ],
-  "total_count": 162,
-  "updated_at": "2026-12-09T19:13:52+09:00"
+  "total_count": 164,
+  "updated_at": "2026-12-10T09:18:00+09:00"
 }
