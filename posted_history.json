@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-10T12:16:00+09:00",
+  "last_posted_at": "2026-12-10T12:55:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1308,7 +1308,10 @@
     "2026-12-10-402",
     "2026-12-08-314",
     "2026-12-08-323",
-    "2026-12-10-400"
+    "2026-12-10-400",
+    "2026-12-10-406",
+    "2026-12-10-407",
+    "2026-12-10-408"
   ],
   "posts": [
     {
@@ -2483,83 +2486,104 @@
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%84%AC%EC%A7%84%EA%B0%95%ED%99%98%EA%B2%BD%EC%B2%AD-%EC%9C%A0%EC%B9%98%EC%A0%84-%EA%B3%A1%EC%84%B1%EA%B5%AC%EB%A1%80%EC%99%80-%EA%B2%BD%EC%9F%81-129-AeeGEv1A"
     },
     {
-      "id": "2026-12-10-385",
-      "title": "[순천/하나로마트] 굴소스 5,980원·눈꽃특가 (~12/23)",
       "board": "마트·할인·생활혜택",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/jbE3oaDd",
-      "published_at": "2026-12-10T08:41:55+09:00"
+      "id": "2026-12-10-385",
+      "published_at": "2026-12-10T08:41:55+09:00",
+      "title": "[순천/하나로마트] 굴소스 5,980원·눈꽃특가 (~12/23)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/jbE3oaDd"
     },
     {
+      "board": "💼 공공일자리·교육",
       "id": "2026-12-09-383",
+      "published_at": "2026-12-10T09:18:00+09:00",
       "title": "[12/10 마감] 순천·광양·여수 일자리·혜택 모음",
-      "board": "💼 공공일자리·교육",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1210-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9wv2qj",
-      "published_at": "2026-12-10T09:18:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1210-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9wv2qj"
     },
     {
+      "board": "대기업·공기업",
       "id": "2026-12-10-401",
+      "published_at": "2026-12-10T09:19:00+09:00",
       "title": "[광양] 포스코GYR테크 경력직 수시 채용 (12/31 마감)",
-      "board": "대기업·공기업",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%AC%EC%8A%A4%EC%BD%94GYR%ED%85%8C%ED%81%AC-%EA%B2%BD%EB%A0%A5%EC%A7%81-%EC%88%98%EC%8B%9C-%EC%B1%84%EC%9A%A9-1231-%EB%A7%88%EA%B0%90-A0nvW1wd",
-      "published_at": "2026-12-10T09:19:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%AC%EC%8A%A4%EC%BD%94GYR%ED%85%8C%ED%81%AC-%EA%B2%BD%EB%A0%A5%EC%A7%81-%EC%88%98%EC%8B%9C-%EC%B1%84%EC%9A%A9-1231-%EB%A7%88%EA%B0%90-A0nvW1wd"
     },
     {
+      "board": "대기업·공기업",
       "id": "2026-12-10-402",
+      "published_at": "2026-12-10T09:21:00+09:00",
       "title": "[순천] 근로복지공단 순천병원 임상심리사 1명 (12/15 마감)",
-      "board": "대기업·공기업",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EA%B7%BC%EB%A1%9C%EB%B3%B5%EC%A7%80%EA%B3%B5%EB%8B%A8-%EC%88%9C%EC%B2%9C%EB%B3%91%EC%9B%90-%EC%9E%84%EC%83%81%EC%8B%AC%EB%A6%AC%EC%82%AC-1%EB%AA%85-1215-%EB%A7%88%EA%B0%90-Pk9wv3Dj",
-      "published_at": "2026-12-10T09:21:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EA%B7%BC%EB%A1%9C%EB%B3%B5%EC%A7%80%EA%B3%B5%EB%8B%A8-%EC%88%9C%EC%B2%9C%EB%B3%91%EC%9B%90-%EC%9E%84%EC%83%81%EC%8B%AC%EB%A6%AC%EC%82%AC-1%EB%AA%85-1215-%EB%A7%88%EA%B0%90-Pk9wv3Dj"
     },
     {
+      "board": "💼 공공일자리·교육",
       "id": "2026-12-08-314",
+      "published_at": "2026-12-10T10:08:00+09:00",
       "title": "[여수] 청소년상담복지센터 상담원 등 3명 (12/18 마감)",
-      "board": "💼 공공일자리·교육",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0-%EC%83%81%EB%8B%B4%EC%9B%90-%EB%93%B1-3%EB%AA%85-1218-%EB%A7%88%EA%B0%90-d9aRnK6d",
-      "published_at": "2026-12-10T10:08:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0-%EC%83%81%EB%8B%B4%EC%9B%90-%EB%93%B1-3%EB%AA%85-1218-%EB%A7%88%EA%B0%90-d9aRnK6d"
     },
     {
+      "board": "📰 동네 뉴스·수다방",
       "id": "2026-12-10-404",
+      "published_at": "2026-12-10T11:16:00+09:00",
       "title": "[여수] 거문도 해역 규모 2.4 지진, 피해 없어 (12/9)",
-      "board": "📰 동네 뉴스·수다방",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/AO3w12bA",
-      "published_at": "2026-12-10T11:16:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/AO3w12bA"
     },
     {
+      "board": "📰 동네 뉴스·수다방",
       "id": "2026-12-10-405",
+      "published_at": "2026-12-10T11:29:00+09:00",
       "title": "[광양] 위반건축물 양성화 신고, 12/17부터 18개월",
-      "board": "📰 동네 뉴스·수다방",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%9C%84%EB%B0%98%EA%B1%B4%EC%B6%95%EB%AC%BC-%EC%96%91%EC%84%B1%ED%99%94-%EC%8B%A0%EA%B3%A0-1217%EB%B6%80%ED%84%B0-18%EA%B0%9C%EC%9B%94-dlk8g3qP",
-      "published_at": "2026-12-10T11:29:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%9C%84%EB%B0%98%EA%B1%B4%EC%B6%95%EB%AC%BC-%EC%96%91%EC%84%B1%ED%99%94-%EC%8B%A0%EA%B3%A0-1217%EB%B6%80%ED%84%B0-18%EA%B0%9C%EC%9B%94-dlk8g3qP"
     },
     {
+      "board": "💼 공공일자리·교육",
       "id": "2026-12-09-361",
+      "published_at": "2026-12-10T11:38:00+09:00",
       "title": "[광양] 건강생활지원센터 강사 9개 과목, 시간당 6만 원 (12/15 마감)",
-      "board": "💼 공공일자리·교육",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/dE3RxRGA",
-      "published_at": "2026-12-10T11:38:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/dE3RxRGA"
     },
     {
+      "board": "💼 공공일자리·교육",
       "id": "2026-12-09-348",
+      "published_at": "2026-12-10T11:39:00+09:00",
       "title": "[광양] 상수도 민간검침원 1명, 월 113만 원 (12/16 마감)",
-      "board": "💼 공공일자리·교육",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/PN2xpkKP",
-      "published_at": "2026-12-10T11:39:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/PN2xpkKP"
     },
     {
+      "board": "💼 공공일자리·교육",
       "id": "2026-12-10-386",
+      "published_at": "2026-12-10T12:11:00+09:00",
       "title": "[광양] 여성경력온센터 취업상담사 재공고, 월 218만 원 (12/17 마감)",
-      "board": "💼 공공일자리·교육",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/PxqnkOLd",
-      "published_at": "2026-12-10T12:11:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/PxqnkOLd"
     },
     {
-      "id": "2026-12-09-343",
-      "title": "[순천] 순천의료원 공무직 조리보조원 1명 (12/18 마감)",
       "board": "💼 공공일자리·교육",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/A0nvZ12d",
-      "published_at": "2026-12-10T12:12:00+09:00"
+      "id": "2026-12-09-343",
+      "published_at": "2026-12-10T12:12:00+09:00",
+      "title": "[순천] 순천의료원 공무직 조리보조원 1명 (12/18 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/A0nvZ12d"
+    },
+    {
+      "board": "🧑‍💼 동네 알바·단기",
+      "id": "2026-12-10-406",
+      "published_at": "2026-12-10T12:51:00+09:00",
+      "title": "[순천] 12/10 동네 알바 모음, 오전·단기·학원 4곳",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-1210-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EC%98%A4%EC%A0%84%EB%8B%A8%EA%B8%B0%ED%95%99%EC%9B%90-4%EA%B3%B3-d7aRqb1A"
+    },
+    {
+      "board": "🧑‍💼 동네 알바·단기",
+      "id": "2026-12-10-407",
+      "published_at": "2026-12-10T12:53:00+09:00",
+      "title": "[광양] 12/10 동네 알바 모음, 단기·주말·돌봄 4곳",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-1210-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EB%8B%A8%EA%B8%B0%EC%A3%BC%EB%A7%90%EB%8F%8C%EB%B4%84-4%EA%B3%B3-dzrbQg7d"
+    },
+    {
+      "board": "🧑‍💼 동네 알바·단기",
+      "id": "2026-12-10-408",
+      "published_at": "2026-12-10T12:55:00+09:00",
+      "title": "[여수] 12/10 동네 알바 모음, 단기·주방·저녁 4곳",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-1210-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EB%8B%A8%EA%B8%B0%EC%A3%BC%EB%B0%A9%EC%A0%80%EB%85%81-4%EA%B3%B3-j8aRqnqA"
     }
   ],
-  "total_count": 168,
-  "updated_at": "2026-12-10T12:16:00+09:00"
+  "total_count": 176,
+  "updated_at": "2026-12-10T12:55:00+09:00"
 }

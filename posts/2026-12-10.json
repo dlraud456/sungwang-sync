@@ -42,7 +42,8 @@
       "id": "2026-12-10-386",
       "menu_path": "광양시청 누리집 → 고시/공고",
       "official_link": "https://gwangyang.go.kr/saeol/gosi.es?mid=a11005020000&act=view&type_code=02,04&seq=63046&nPage=1",
-      "published": null,
+      "published": "https://cafe.daangn.com/sungwang-sosigt/posts/PxqnkOLd",
+      "published_at": "2026-12-10T12:11:00+09:00",
       "source": "광양시 공고 제2026-2676호",
       "source_title": "2027년도 광양여성경력온센터 기간제근로자(취업상담사) 대체인력 채용 재공고",
       "title": "[광양] 여성경력온센터 취업상담사 재공고, 월 218만 원 (12/17 마감)"
@@ -211,10 +212,10 @@
       "menu_path": "대한민국 정책브리핑 > 경찰청 보도자료",
       "official_link": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792173",
       "published": "deleted-excluded",
+      "published_at": null,
       "source": "경찰청 보도자료",
       "source_title": "경찰청, 농어촌 어르신 40만 명께 「우리집 피싱 예방 편지」 보낸다",
-      "title": "[전국] 경찰 피싱 예방 편지, 70대 어르신 40만 명에 발송",
-      "published_at": null
+      "title": "[전국] 경찰 피싱 예방 편지, 70대 어르신 40만 명에 발송"
     },
     {
       "board": "대기업·공기업",
@@ -285,7 +286,8 @@
       "id": "2026-12-10-406",
       "menu_path": "당근알바 > 순천 지역 목록",
       "official_link": "https://jobs.daangn.com/s?regionId=6707",
-      "published": null,
+      "published": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-1210-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EC%98%A4%EC%A0%84%EB%8B%A8%EA%B8%B0%ED%95%99%EC%9B%90-4%EA%B3%B3-d7aRqb1A",
+      "published_at": "2026-12-10T12:51:00+09:00",
       "source": "당근알바",
       "source_title": "순천 동네 알바 4건 (행복한도시락·유성비앤제이·원키영어학원·미라클학원)",
       "title": "[순천] 12/10 동네 알바 모음, 오전·단기·학원 4곳"
@@ -297,7 +299,8 @@
       "id": "2026-12-10-407",
       "menu_path": "당근알바 > 광양 지역 목록",
       "official_link": "https://jobs.daangn.com/s?regionId=2860",
-      "published": null,
+      "published": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-1210-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EB%8B%A8%EA%B8%B0%EC%A3%BC%EB%A7%90%EB%8F%8C%EB%B4%84-4%EA%B3%B3-dzrbQg7d",
+      "published_at": "2026-12-10T12:53:00+09:00",
       "source": "당근알바",
       "source_title": "광양 동네 알바 4건 (브라더스코어프·클린체크·노인복지센터·더 케이텍)",
       "title": "[광양] 12/10 동네 알바 모음, 단기·주말·돌봄 4곳"
@@ -309,12 +312,13 @@
       "id": "2026-12-10-408",
       "menu_path": "당근알바 > 여수 지역 목록",
       "official_link": "https://jobs.daangn.com/s?regionId=2786",
-      "published": null,
+      "published": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-1210-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EB%8B%A8%EA%B8%B0%EC%A3%BC%EB%B0%A9%EC%A0%80%EB%85%81-4%EA%B3%B3-j8aRqnqA",
+      "published_at": "2026-12-10T12:55:00+09:00",
       "source": "당근알바",
       "source_title": "여수 동네 알바 4건 (엘에스조명·고향민속식당·주식회사 호국·호주에서온수시)",
       "title": "[여수] 12/10 동네 알바 모음, 단기·주방·저녁 4곳"
     }
   ],
-  "updated_at": "2026-12-10T12:34:55+09:00",
+  "updated_at": "2026-12-10T12:55:00+09:00",
   "version": "final"
 }
