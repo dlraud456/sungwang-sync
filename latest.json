@@ -5145,10 +5145,11 @@
       "id": "2026-12-10-422",
       "menu_path": "KBC광주방송 기사 원문",
       "official_link": "https://news.ikbc.co.kr/article/view/kbc202612100022",
-      "published": null,
+      "published": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%97%AC%EC%88%98%EC%A7%84%EB%8F%84-%EC%83%9D%ED%83%90%EB%B0%A9%EC%9B%90-%EC%A1%B0%EC%84%B1-%EA%B5%AD%EB%B9%84-390%EC%96%B5-2030%EB%85%84-%EA%B0%9C%EC%9B%90-Pwnl3EkA",
       "source": "KBC광주방송",
       "source_title": "여수·진도, 생태탐방원 동시 유치…2030년 개원 예정",
-      "title": "[여수] 여수·진도 생태탐방원 조성, 국비 390억 (2030년 개원)"
+      "title": "[여수] 여수·진도 생태탐방원 조성, 국비 390억 (2030년 개원)",
+      "published_at": "2026-12-10T17:52:00+09:00"
     },
     {
       "board": "동네 뉴스·수다방",
@@ -5175,6 +5176,6 @@
       "title": "[순천] 순천평화병원, 어린이재활기관 전남 유일 지정"
     }
   ],
-  "updated_at": "2026-12-10T17:25:24+09:00",
+  "updated_at": "2026-12-10T17:52:00+09:00",
   "version": "final"
 }
