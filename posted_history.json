@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-10T09:21:00+09:00",
+  "last_posted_at": "2026-12-10T10:09:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1305,7 +1305,9 @@
     "2026-12-09-382",
     "2026-12-09-383",
     "2026-12-10-401",
-    "2026-12-10-402"
+    "2026-12-10-402",
+    "2026-12-08-314",
+    "2026-12-08-323"
   ],
   "posts": [
     {
@@ -2506,8 +2508,22 @@
       "board": "대기업·공기업",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EA%B7%BC%EB%A1%9C%EB%B3%B5%EC%A7%80%EA%B3%B5%EB%8B%A8-%EC%88%9C%EC%B2%9C%EB%B3%91%EC%9B%90-%EC%9E%84%EC%83%81%EC%8B%AC%EB%A6%AC%EC%82%AC-1%EB%AA%85-1215-%EB%A7%88%EA%B0%90-Pk9wv3Dj",
       "published_at": "2026-12-10T09:21:00+09:00"
+    },
+    {
+      "id": "2026-12-08-314",
+      "title": "[여수] 청소년상담복지센터 상담원 등 3명 (12/18 마감)",
+      "board": "💼 공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0-%EC%83%81%EB%8B%B4%EC%9B%90-%EB%93%B1-3%EB%AA%85-1218-%EB%A7%88%EA%B0%90-d9aRnK6d",
+      "published_at": "2026-12-10T10:08:00+09:00"
+    },
+    {
+      "id": "2026-12-08-323",
+      "title": "[순천] 수자인어린이집 조리사 1명, 월 223만 원 (12/23 마감)",
+      "board": "💼 공공일자리·교육",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EC%88%9C%EC%9E%90%EC%9D%B8%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91-%EC%A1%B0%EB%A6%AC%EC%82%82-1%EB%AA%85-%EC%9B%94-223%EB%A7%8C-%EC%9B%90-1223-%EB%A7%88%EA%B0%90-d7aREqWA",
+      "published_at": "2026-12-10T10:09:00+09:00"
     }
   ],
-  "total_count": 166,
-  "updated_at": "2026-12-10T09:21:00+09:00"
+  "total_count": 168,
+  "updated_at": "2026-12-10T10:09:00+09:00"
 }
