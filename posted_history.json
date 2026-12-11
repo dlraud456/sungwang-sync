@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-11T14:31:00+09:00",
+  "last_posted_at": "2026-12-11T15:09:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1354,7 +1354,9 @@
     "2026-12-10-414",
     "2026-12-10-415",
     "2026-12-09-362",
-    "2026-12-10-384"
+    "2026-12-10-384",
+    "2026-12-09-363",
+    "2026-12-10-410"
   ],
   "posts": [
     {
@@ -2832,8 +2834,22 @@
       "published_at": "2026-12-11T14:31:00+09:00",
       "title": "[광양/하나로마트] 홍어회 10,900원·키친타올 8,800원 (12/11~12/12)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%ED%99%8D%EC%96%B4%ED%9A%8C-10900%EC%9B%90%ED%82%A4%EC%B9%9C%ED%83%80%EC%98%AC-8800%EC%9B%90-12111212-Pk92Q23j"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-09-363",
+      "posted_at": "2026-12-11T15:07:00+09:00",
+      "title": "[여수] 남면 공공화장실 청소관리 16명, 일 23,520원 (12/16 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EB%82%A8%EB%A9%B4-%EA%B3%B5%EA%B3%B5%ED%99%94%EC%9E%A5%EC%8B%A4-%EC%B2%AD%EC%86%8C%EA%B4%80%EB%A6%AC-16%EB%AA%85-%EC%9D%BC-23520%EC%9B%90-1216-%EB%A7%88%EA%B0%90-dQzOlYpj"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-10-410",
+      "posted_at": "2026-12-11T15:09:00+09:00",
+      "title": "[여수] 공익활동가 역량강화 교육 (12/15)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EA%B3%B5%EC%9D%B5%ED%99%9C%EB%8F%99%EA%B0%80-%EC%97%AD%EB%9F%89%EA%B0%95%ED%99%94-%EA%B5%90%EC%9C%A1-1215-PBzBewVP"
     }
   ],
-  "total_count": 205,
-  "updated_at": "2026-12-11T14:05:00+09:00"
+  "total_count": 207,
+  "updated_at": "2026-12-11T15:11:00+09:00"
 }
