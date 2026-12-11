@@ -143,10 +143,12 @@
    "id": "2026-12-11-436",
    "menu_path": "전남진 → 순천만 흑두루미 탐조",
    "official_link": "https://jeonnamzine.com/9053",
-   "published": null,
+   "published": "2026-12-11",
+   "published_at": "2026-12-11T16:29:00+09:00",
    "source": "전남진 2026-12-09 보도",
    "source_title": "새벽을 여는 흑두루미",
-   "title": "[순천] 흑두루미 탐조 3회, 45명 사전예약 (12/18~20)"
+   "title": "[순천] 흑두루미 탐조 3회, 45명 사전예약 (12/18~20)",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%ED%9D%91%EB%91%90%EB%A3%A8%EB%AF%B8-%ED%83%90%EC%A1%B0-3%ED%9A%8C-45%EB%AA%85-%EC%82%AC%EC%A0%84%EC%98%88%EC%95%BD-121820-PVpln6bj"
   },
   {
    "board": "동네 축제·영화·신규오픈",
@@ -155,25 +157,29 @@
    "id": "2026-12-11-437",
    "menu_path": "전남진 → 순천시립합창단 송년음악회",
    "official_link": "https://jeonnamzine.com/9060",
-   "published": null,
+   "published": "2026-12-11",
+   "published_at": "2026-12-11T16:31:00+09:00",
    "source": "전남진 2026-12-10 보도",
    "source_title": "순천 채울 송년 하모니",
-   "title": "[순천] 시립합창단 송년음악회, R석 1만 원 (12/19)"
+   "title": "[순천] 시립합창단 송년음악회, R석 1만 원 (12/19)",
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EC%8B%9C%EB%A6%BD%ED%95%A9%EC%B0%BD%EB%8B%A8-%EC%86%A1%EB%85%84%EC%9D%8C%EC%95%85%ED%9A%8C-R%EC%84%9D-1%EB%A7%8C-%EC%9B%90-1219-dXnLbV7A"
   },
   {
    "board": "동네 축제·영화·신규오픈",
    "body": "📅 기간: 2026.12.13(일) 16:00 (약 1시간)\n\n중마도서관 크리스마스 특집 가족공연 '미키의 산타 크리스마스'가 열려요. 어린이와 가족이 함께 즐기는 무료 공연이에요.\n\n✅ 대상: 어린이와 가족 100명 (선착순, 시립도서관 정회원만 누리집 신청 가능)\n\n💰 혜택: 가족공연 무료 관람\n\n📍 장소: 중마도서관 1층 어린이자료실\n\n👉 신청: 광양시립도서관 누리집 수강신청(선착순), 문의 061)797-3889\n\n출처: 광양시립도서관\n\n아이와 함께 크리스마스 공연 보러 가실래요? 도움이 되셨다면 좋아요 공감 부탁드려요!",
    "city": "광양",
    "id": "2026-12-11-438",
+   "images": [
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/2026-12-11-438-poster.jpg"
+   ],
    "menu_path": "광양시립도서관 누리집 → 독서·문화마당 → 문화행사안내",
    "official_link": "https://lib.gwangyang.go.kr/board/LIB_BOARD_0004/boardView.do?menuCd=L003002&bdId=BD_00000000000008882",
-   "published": null,
+   "published": "2026-12-11",
+   "published_at": "2026-12-11T16:33:00+09:00",
    "source": "광양시립도서관",
    "source_title": "중마도서관 크리스마스 특집 가족공연 [미키의 산타 크리스마스]",
    "title": "[광양] 중마도서관 산타 가족공연 100명 (12/13)",
-   "images": [
-    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/2026-12-11-438-poster.jpg"
-   ]
+   "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%A4%91%EB%A7%88%EB%8F%84%EC%84%9C%EA%B4%80-%EC%82%B0%ED%83%80-%EA%B0%80%EC%A1%B1%EA%B3%B5%EC%97%B0-100%EB%AA%85-1213-dZ7rgkNj"
   }
  ],
  "updated_at": "2026-12-11T15:32:43+09:00",
