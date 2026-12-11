@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-11T17:55:00+09:00",
+  "last_posted_at": "2026-12-12T08:47:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1368,7 +1368,8 @@
     "2026-12-11-438",
     "2026-12-11-441",
     "2026-12-11-439",
-    "2026-12-11-440"
+    "2026-12-11-440",
+    "2026-12-11-444"
   ],
   "posts": [
     {
@@ -2895,8 +2896,15 @@
       "published_at": "2026-12-11T17:55:00+09:00",
       "title": "[광양] 광양항 배후단지 안전관리 강화, 분기별 점검 (12/11)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EA%B4%91%EC%96%91%ED%95%AD-%EB%B0%B0%ED%9B%84%EB%8B%A8%EC%A7%80-%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC-%EA%B0%95%ED%99%94-%EB%B6%84%EA%B8%B0%EB%B3%84-%EC%A0%90%EA%B2%80-1211-PMl999GA"
+    },
+    {
+      "board": "대기업·공기업",
+      "id": "2026-12-11-444",
+      "published_at": "2026-12-12T08:47:00+09:00",
+      "title": "[광양] 포스코DX 현장 관리감독 전문경력 (12/24 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%AC%EC%8A%A4%EC%BD%94DX-%ED%98%84%EC%9E%A5-%EA%B4%80%EB%A6%AC%EA%B0%90%EB%8F%85-%EC%A0%84%EB%AC%B8%EA%B2%BD%EB%A0%A5-1224-%EB%A7%88%EA%B0%90-A6a62b3j"
     }
   ],
-  "total_count": 212,
-  "updated_at": "2026-12-11T18:04:00+09:00"
+  "total_count": 213,
+  "updated_at": "2026-12-12T08:47:00+09:00"
 }
