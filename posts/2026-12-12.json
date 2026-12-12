@@ -1,155 +1,171 @@
 {
-  "cafe": "순광 소식통 | 지원금·일자리·생활혜택",
-  "count": 11,
-  "date": "2026-12-12",
-  "posts": [
-    {
-      "board": "마트·할인·생활혜택",
-      "body": "📅 기간: 2026.12.12(토) 당일, 토요도깨비장터 오전 10시부터 소진 시까지\n\n광양 하나로마트 새 전단이에요. 동광양농협 토요도깨비장터와 광양농협 수육용 목살 단 하루 특가예요.\n\n✅ 대상: 동광양농협·광양농협 하나로마트 방문 고객\n\n💰 혜택:\n\n[동광양농협 하나로마트 · 토요도깨비장터, 토요일 오전 10시부터 소진 시까지]\n- 조생감귤 3kg/박스 12,800원 → 8,980원\n- 삼겹살 100g 2,580원 → 1,880원\n- 활전복 8미/팩 13,900원 → 10,900원\n- 풀무원 국산콩 투컵두부 600g 5,980원 → 2,980원\n- 모나리자 자연이좋은 3겹 화장지 30m×30롤 31,900원 → 15,900원(2개 구매 시 개당 13,900원)\n\n[광양농협 하나로마트 · 본점·용강점, 오늘 단 하루]\n- 김장철 맞이 수육용 목살 100g 2,690원 → 1,840원, 1인 5팩 한정, 오전 10시 본점 200팩·용강점 100팩 / 오후 5시 본점 200팩·용강점 100팩, 현장판매\n\n👉 신청: 토요도깨비장터와 수육용 목살 모두 매장에서 직접 구매해요. 예약이 아니라 현장판매예요. 문의: 광양농협 061)760-2282\n\n출처: 광양농협·동광양농협 하나로마트 공식 채널\n\n감귤이랑 목살, 어떤 특가 먼저 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!",
-      "city": "광양",
-      "id": "2026-12-12-448",
-      "images": [
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-header.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-gamgyul.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-samgyeopsal.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-jeonbok.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-dubu.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-tissue.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-gwangyang-moksal-flyer.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-gwangyang-moksal-pack.jpg"
-      ],
-      "menu_path": "네이버 밴드 하나로마트 밴드 게시글",
-      "official_link": "https://www.band.us/band/70799447",
-      "published": "2026-12-12",
-      "source": "네이버 밴드",
-      "source_title": "토요도깨비장터·물가안정 프로젝트 수육용 목살",
-      "title": "[광양/하나로마트] 감귤 8,980원·목살 1,840원 (12/12 당일)"
-    },
-    {
-      "board": "마트·할인·생활혜택",
-      "body": "📅 기간: 2026.12.12(토) 당일\n\n여수 하나로마트 새 전단이에요. 여수농협 달걀 단 하루 특가와 여수원예농협 삼겹살 현장할인 특가예요.\n\n✅ 대상: 여수농협·여수원예농협 하나로마트 방문 고객\n\n💰 혜택:\n\n[여수농협 하나로마트 · 오늘 단 하루, 현장판매]\n- 영광햇달걀 초란 8,590원 → 5,900원, 한정 500판 선착순, 조기 품절 시 종료, 판매 위치 고객센터 앞\n\n[여수원예농협 하나로마트 · 오늘 단 하루, 현장판매]\n- 삼겹살·오겹삼겹살(수육용, 김장철 수육용) 100g 3,180원 → 2,280원, 현장판매\n\n👉 신청: 달걀·삼겹살 모두 매장에서 직접 구매해요. 예약이 아니라 현장판매예요. 문의: 여수농협 061)653-5800·여수원예농협 061)684-6410·061)684-6400\n\n\n달걀이랑 삼겹살, 어떤 특가 먼저 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n",
-      "city": "여수",
-      "id": "2026-12-12-449",
-      "images": [
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-yeosunonghyup-egg.jpg",
-        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-yeosuwonye-samgyeopsal.jpg"
-      ],
-      "menu_path": "네이버 밴드 하나로마트 밴드 게시글",
-      "official_link": "https://www.band.us/band/88358980",
-      "published": "2026-12-12",
-      "source": "네이버 밴드",
-      "source_title": "영광햇달걀 초란·삼겹살 현장할인특가",
-      "title": "[여수/하나로마트] 달걀 5,900원·삼겹살 2,280원 (12/12 당일)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2026.12.14(월)부터 사전 접수\n\n순천시가 2027년 통합돌봄사업 사전 접수를 12월 14일부터 시작해요. 노쇠·장애·질병으로 일상생활에 도움이 필요한 시민이 살던 집에서 의료·요양·건강·일상생활·주거 서비스를 한꺼번에 연계받을 수 있는 사업이에요.\n\n✅ 대상: 퇴원환자, 장기요양 재가급여자, 장기요양 등급 외 판정자 등 일상생활에 돌봄이 필요한 시민 누구나 신청할 수 있어요\n\n💰 혜택: 건강관리·약물지도, 단기돌봄·식사·병원동행, 운동 지원 등을 받을 수 있고, 2027년에는 건강영양식, 재가돌봄, 방역·청소까지 확대돼요. 신청하면 전담인력이 건강 상태와 돌봄 욕구를 조사해 개인별 맞춤 지원계획을 세워요\n\n👉 신청: 주소지 읍·면·동 행정복지센터나 입원 병상이 있는 협약 의료기관(관내 27개소)에서 신청하면 돼요\n\n집에서 돌봄 서비스 받아본 적 있으세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 광양만투데이 (기사 원문, 보도 2026-12-11)\n공식 링크: https://www.gymtoday.net/news/articleView.html?idxno=29354",
-      "city": "순천",
-      "id": "2026-12-12-450",
-      "menu_path": "광양만투데이 기사 원문",
-      "official_link": "https://www.gymtoday.net/news/articleView.html?idxno=29354",
-      "published": "2026-12-12",
-      "source": "광양만투데이",
-      "source_title": "순천시, ‘2027년 통합돌봄사업’ 사전 접수…퇴원환자 등 일상생활 지원 강화",
-      "title": "[순천] 2027 통합돌봄 사전접수 12/14부터, 퇴원환자 등 (12/11)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2026.12.10(목) 4사 이사회 의결\n\n여수산단 석유화학 4개사(롯데케미칼·한화솔루션·DL케미칼·여천NCC)가 공동 사업재편 총괄계약을 체결하기로 각사 이사회에서 결의했어요. 지난 7월 정부 승인 이후 5개월 만으로, 석유화학 업계 1호 구조재편이 본격화돼요.\n\n✅ 내용: 한화솔루션과 DL케미칼이 여수 사업을 여천NCC에 현물출자(9,017억 원)하고, 롯데케미칼 여수사업 분할 법인을 여천NCC가 흡수합병해 통합법인을 만들어요. 지분은 3사가 각각 3분의 1씩 나눠 공동 운영해요\n\n💰 규모: 여천NCC 부채 상환을 위해 한화솔루션과 DL케미칼이 각각 2,725억 원씩 총 5,450억 원을 현금출자해요. 재편안에는 여천NCC 2공장 추가 폐쇄와 1공장·롯데케미칼 여수 공장 통합이 담겼어요\n\n👉 안내: 법원 인가와 기업결합 심사 등 후속 절차를 거쳐 통합법인이 출범할 예정이에요. 여수산단 일자리와 지역 경제에 영향이 큰 만큼 진행 상황을 지켜봐 주세요\n\n여수산단 구조재편 소식, 어떻게 보세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 연합뉴스 (기사 원문, 보도 2026-12-10)\n공식 링크: https://www.yna.co.kr/view/AKR20261210183500003",
-      "city": "여수",
-      "id": "2026-12-12-451",
-      "menu_path": "연합뉴스 기사 원문",
-      "official_link": "https://www.yna.co.kr/view/AKR20261210183500003",
-      "published": null,
-      "source": "연합뉴스",
-      "source_title": "여수 석유화학 재편안 각사 이사회 의결…1호 구조재편 본격화",
-      "title": "[여수] 석화 4사 통합법인 본격화, 여천NCC 2공장 폐쇄 (12/10)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2027.01.04(월)부터 평일 오전 7시 진료 개시\n\n여수시가 이른 아침 소아진료 공백을 메우는 '새벽별어린이병원' 운영기관으로 여수문화병원을 선정했어요. 내년 1월 4일부터 평일 오전 7시부터 소아청소년과 진료를 시작해요.\n\n✅ 대상: 이른 아침 진료가 필요한 어린이와 보호자 누구나 이용할 수 있어요\n\n💰 혜택: 출근·등교 전에 자녀가 아파도 병원 문 여는 시간까지 기다리지 않아도 돼요. 소화온누리약국과 협력해 이른 아침에도 처방·조제까지 가능하게 준비하고 있어요\n\n👉 안내: 야간·주말·공휴일은 달빛어린이병원 2곳(참조은연합의원, 참조은소아청소년과의원)이 맡고 있어, 아침부터 야간까지 진료 공백이 줄어들 전망이에요\n\n아침 일찍 아이 병원 가본 적 있으세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 남도방송 (기사 원문, 보도 2026-12-11)\n공식 링크: https://www.nbn-news.co.kr/news/articleView.html?idxno=88707",
-      "city": "여수",
-      "id": "2026-12-12-452",
-      "menu_path": "남도방송 기사 원문",
-      "official_link": "https://www.nbn-news.co.kr/news/articleView.html?idxno=88707",
-      "published": null,
-      "source": "남도방송",
-      "source_title": "여수시, 내년부터 오전 7시 소아진료… ‘새벽별어린이병원’ 운영",
-      "title": "[여수] 새벽별어린이병원 1/4부터 평일 오전 7시 진료 (12/11)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2027.01.01(금)부터 시행\n\n여수시가 내년 1월 1일부터 의무관리 공동주택 129개 단지를 대상으로 종이팩 별도 분리배출을 의무화해요. 기후부 지침 개정에 따른 조치예요.\n\n✅ 대상: 300세대 이상 공동주택과 150세대 이상으로 승강기가 있는 공동주택 등 129개 단지예요\n\n💰 내용: 지금까지 종이류와 섞어 버리던 우유팩(일반팩)과 주스팩·두유팩(멸균팩)을 앞으로는 종이팩만 따로 배출해야 해요\n\n👉 안내: 여수시는 시민들의 적극적인 협조를 당부하며, 올바른 분리배출 문화 정착을 위해 지속적으로 홍보할 계획이라고 밝혔어요\n\n집에서 우유팩 따로 모아 버리시나요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 전남진 (기사 원문, 보도 2026-12-11)\n공식 링크: https://jeonnamzine.com/9094",
-      "city": "여수",
-      "id": "2026-12-12-453",
-      "menu_path": "전남진 기사 원문",
-      "official_link": "https://jeonnamzine.com/9094",
-      "published": null,
-      "source": "전남진",
-      "source_title": "여수시 공동주택 종이팩 분리배출 의무화",
-      "title": "[여수] 공동주택 129곳 종이팩 분리배출 의무화 (12/11)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2026.12.11(금) 경찰 발표\n\n여수경찰서가 또래 여학생들의 사진을 인공지능(AI)으로 불법 합성한 혐의로 중학생 1명을 입건해 수사하고 있다고 11일 밝혔어요. 현재까지 확인된 피해 학생은 9명이에요.\n\n✅ 내용: 경찰은 지난달 신고를 접수해 휴대전화 등을 확보했고, 이달 초 디지털 포렌식을 의뢰했어요. 추가 피해자와 합성물 유포 여부를 조사할 예정이에요\n\n👉 주의: SNS에 올린 사진도 악용될 수 있어요. 자녀 사진 공개 범위를 한 번 점검해 보시고, 이상한 합성물을 발견하면 경찰에 신고해 주세요\n\n출처: 연합뉴스 (기사 원문, 보도 2026-12-11)\n공식 링크: https://www.yna.co.kr/view/AKR20261211171500054",
-      "city": "여수",
-      "id": "2026-12-12-454",
-      "menu_path": "연합뉴스 기사 원문",
-      "official_link": "https://www.yna.co.kr/view/AKR20261211171500054",
-      "published": null,
-      "source": "연합뉴스",
-      "source_title": "여수서 AI로 불법 합성물 제작한 중학생 입건",
-      "title": "[여수] SNS 사진 딥페이크 합성, 여중생 9명 피해 (12/11)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2026.12.21(월) ~ 12.23(수) 당첨자 계약\n\n광양 두산위브 시그니처 광양 1순위 청약 경쟁률이 0.19대 1에 그쳤어요. 120세대 모집에 23건만 접수돼 102세대가 미달됐어요.\n\n✅ 내용: 광양 지역 접수는 13건, 기타 지역은 10건이었어요. 물량이 가장 많은 전용 110㎡ 72세대에는 3건만 신청했어요\n\n💰 규모: 분양가는 3억 2,580만 원부터 5억 7,990만 원까지예요. 입주는 2028년 8월 예정이에요\n\n👉 안내: 2순위 뒤에도 남은 물량은 선착순 등 임의공급으로 돌릴 수 있어요. 계약 단계에서 미계약 물량이 얼마나 나오는지가 관건이에요\n\n광양 새 아파트 청약 결과, 어떻게 보세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 전남일보 (기사 원문, 보도 2026-12-12)\n공식 링크: https://www.jnilbo.com/news/articleView.html?idxno=90000092595",
-      "city": "광양",
-      "id": "2026-12-12-455",
-      "menu_path": "전남일보 기사 원문",
-      "official_link": "https://www.jnilbo.com/news/articleView.html?idxno=90000092595",
-      "published": "2026-12-12",
-      "source": "전남일보",
-      "source_title": "전남 동부권 광양 신축 아파트도 1순위 청약 0.19대 1",
-      "title": "[광양] 두산위브 청약 0.19대 1, 120세대 중 23건 (12/12)"
-    },
-    {
-      "board": "동네 뉴스·수다방",
-      "body": "📅 기간: 2026.12.11(금) 신청 재개, 예산 소진 시까지\n\n여수시가 예산 부족으로 멈췄던 임신축하금 신청을 다시 받기 시작했어요. 추가 예산 1억 8천만 원을 확보해 약 360명이 더 지원받을 수 있어요.\n\n✅ 대상: 신청일 기준 이전 6개월 이상 여수시에 주민등록을 두고 실제로 사는 임신부예요. 신청 전에 이미 출산한 경우에는 받을 수 없어요\n\n💰 혜택: 1인당 50만 원을 연 1회 지급해요\n\n👉 신청: 신분증과 임신출산진료비 지급신청서, 주민등록등본·초본을 챙겨 여수시보건소나 중부보건지소를 직접 방문하면 돼요. 2027년부터 기준이 달라질 수 있어 2026년 안에 신청하는 게 좋아요\n\n주변에 임신한 분 계시면 이 소식 알려주실래요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 브릿지경제 (기사 원문, 보도 2026-12-11)\n공식 링크: https://viva100.com/article/20261211500556",
-      "city": "여수",
-      "id": "2026-12-12-456",
-      "menu_path": "브릿지경제 기사 원문",
-      "official_link": "https://viva100.com/article/20261211500556",
-      "published": null,
-      "source": "브릿지경제",
-      "source_title": "예산 소진으로 멈췄던 임신축하금…여수시, 1억 8천만 원 추가 투입",
-      "title": "[여수] 임신축하금 50만 원 신청 재개, 약 360명 (12/11)"
-    },
-    {
-      "board": "동네 알바·단기",
-      "body": "💼 순천 지역, 12/12 기준 모집 중인 동네 알바를 모았습니다.\n\n에치와이 연향점(야쿠르트) · 주부 배달, 월~토 08:00~15:00 협의 · 시급 13,000원 · 남정동\nhttps://jobs.daangn.com/job-posts/hy-%ED%95%9C%EA%B5%AD%EC%95%BC%EC%BF%A0%EB%A5%B4%ED%8A%B8-%EB%B0%B0%EB%8B%AC%ED%95%98%EC%8B%A4-%EC%A3%BC%EB%B6%80%EB%8B%98%EB%93%A4-%EB%AA%A8%EC%A7%91%ED%95%A9%EB%8B%88%EB%8B%A4-kh24dih7yqdj\n\n룸인어스(창고) · 평일 포장·검수, 월~금 11:00~16:00 · 시급 10,500원 · 서면\nhttps://jobs.daangn.com/job-posts/%ED%8F%89%EC%9D%BC-%EC%95%8C%EB%B0%94-%EC%84%9C%EB%A9%B4-%EC%B0%BD%EA%B3%A0-%ED%8F%AC%EC%9E%A5-%EB%B0%8F-%EA%B2%80%EC%88%98-%EC%95%8C%EB%B0%94-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-xh5vwdezc9tj\n\n수수하지만 굉장해 호수공원점(식당) · 평일 주방보조, 월~금 17:00~20:30 · 시급 11,500원 · 왕지동\nhttps://jobs.daangn.com/job-posts/%EC%88%98%EC%88%98%ED%95%98%EC%A7%80%EB%A7%8C%EA%B5%89%EA%B5%89%EC%9E%A5%ED%95%B4-%ED%8F%89%EC%9D%BC-%EC%A3%BC%EB%B0%A9-%EB%B3%B4%EC%A1%B0-%ED%95%98%EC%8B%A4%EB%B6%84-%EB%AA%A8%EC%A7%91%ED%95%A9%EB%8B%88%EB%8B%A4-vz2xbgfqs8eg\n\n미스터피자 연향점(피자) · 주말 오전 홀, 토·일 10:00~14:00 · 시급 11,000원 · 연향동\nhttps://jobs.daangn.com/job-posts/%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%94%BC%EC%9E%90-%EC%97%B0%ED%96%A5%EC%A0%90-%EC%A3%BC%EB%A7%90%EC%98%A4%EC%A0%84-%EC%98%A4%ED%94%88-%ED%99%80%EC%95%8C%EB%B0%94%EA%B5%AC%ED%95%B4%EC%9A%94-6xvqvpb3gg7q\n\n청년다방 신대지구점(분식) · 주방보조, 화~금 18:00~22:00 · 시급 11,000원 · 해룡면\nhttps://jobs.daangn.com/job-posts/%EB%96%A1%EB%B3%B6%EC%9D%B4%ED%94%84%EC%B0%A8-%EC%A3%BC%EB%B0%A9%EB%B3%B4%EC%A1%B0-%EA%B5%AC%ED%95%A8-yfh45zx8y7vw\n\n고메스퀘어(뷔페) · 일일알바, 12/27까지 11:00~22:00 · 시급 10,320원 · 조례동\nhttps://jobs.daangn.com/job-posts/%EA%B3%A0%EB%A9%94%EC%8A%A4%ED%80%98%EC%96%B4-%EC%9D%BC%EC%9D%BC%EC%95%8C%EB%B0%94-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-3bbxa6wjr5fm\n\n더블랙피트니스(헬스장) · 토요일 당직 월 2~3회, 10:00~19:00 · 일급 100,000원 · 조례동\nhttps://jobs.daangn.com/job-posts/%EC%A3%BC%EB%A7%90-%ED%86%A0%EC%9A%94%EC%9D%BC-%EB%8B%B9%EC%A7%81-%EC%9B%942-3%ED%9A%8C-%ED%95%A8%EA%BB%98%EC%9D%BC%ED%95%98%EC%8B%A4%EB%B6%84%EA%B5%AC%ED%95%B4%EC%9A%94-xfm2ophfxdob\n\n멜리본 카페(카페) · 평일 저녁 마감, 월~금 18:00~20:30 · 월급 590,000원 · 연향동\nhttps://jobs.daangn.com/job-posts/%EB%A9%9C%EB%A6%AC%EB%B3%B8-%EC%B9%B4%ED%8E%98-%ED%8F%89%EC%9D%BC-%EC%A0%80%EB%85%81-%EB%A7%88%EA%B0%90-%EC%A7%81%EC%9B%90-%EC%95%8C%EB%B0%94-%EA%B5%AC%EC%9D%B8%EC%A4%91-xmyg5ob2z4jc\n\n※ 실시간 마감 여부와 상세 지원은 각 당근알바 링크에서 확인해 주세요.\n\n💡 지원금·마트 할인 글은 가입인사 1번이면 바로 열립니다!",
-      "city": "순천",
-      "id": "2026-12-12-457",
-      "menu_path": "당근알바 > 순천 지역 목록",
-      "official_link": "https://jobs.daangn.com/s?regionId=6707",
-      "published": "2026-12-12",
-      "source": "당근알바",
-      "source_title": "순천 동네 알바 8건 (에치와이 연향점·룸인어스·수수하지만 굉장해·미스터피자 연향점·청년다방 신대지구점·고메스퀘어·더블랙피트니스·멜리본 카페)",
-      "title": "[순천] 12/12 동네 알바 모음, 주부·포장·주방 8곳"
-    },
-    {
-      "board": "동네 알바·단기",
-      "body": "💼 광양 지역, 12/12 기준 모집 중인 동네 알바를 모았습니다.\n\n무궁화팥죽(식당) · 점심 서빙·주방보조, 월~토 11:00~13:00 · 시급 11,000원 · 광양읍\nhttps://jobs.daangn.com/job-posts/%EC%9B%94-%ED%86%A0-%EC%95%8C%EB%B0%94%EA%B5%AC%ED%95%A8-1%EC%8B%9C%EA%B0%84%EC%97%B0%EC%9E%A5%EC%9C%A0%EB%8F%99%EC%84%B1-%EB%B0%A5%EB%8F%84%EA%B0%99%EC%9D%B4%EB%A8%B9%EA%B3%A0-%EC%8B%9D%EA%B5%AC%EB%AA%A8%EC%8B%AC-6v5azjxnn92k\n\n와이즈리딩앤기탄사고력교실(학원) · 보조교사·채점, 월~목 16:00~18:00 · 시급 10,320원 · 성황동\nhttps://jobs.daangn.com/job-posts/%EB%B3%B4%EC%A1%B0%EA%B5%90%EC%82%AC-%EB%B0%8F-%EC%B1%84%EC%A0%90-%EC%84%A0%EC%83%9D%EB%8B%98-%EB%AA%A8%EC%A7%91%ED%95%A9%EB%8B%88%EB%8B%A4-e1396q5qud4e\n\n다인(식당) · 주말 주방보조, 토·일 11:30~15:00 · 시급 10,320원 · 광양읍\nhttps://jobs.daangn.com/job-posts/%EC%9A%A9%EA%B0%95%EB%A6%AC-%EC%A3%BC%EB%B0%A9%EB%B3%B4%EC%A1%B0-69ds562ggb1x\n\n어랑숯불생선구이(식당) · 오후 홀서빙, 월~토 17:00~20:30 · 시급 12,000원 · 마동\nhttps://jobs.daangn.com/job-posts/%EC%A4%91%EB%A7%88%EB%8F%99-%EC%98%A4%ED%9B%84-%ED%99%80%EC%84%9C%EB%B9%99-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-pjyxznzuczk5\n\n카페해온(카페) · 주말 알바, 토·일 12:30~16:30 · 시급 10,320원 · 봉강면\nhttps://jobs.daangn.com/job-posts/%EC%B9%B4%ED%8E%98%ED%95%B4%EC%98%A8%EC%97%90%EC%84%9C-%EC%A3%BC%EB%A7%90-%EC%95%8C%EB%B0%94-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-vrkq8bte556s\n\n써브웨이 광양중마점(샌드위치) · 주부 가능 오픈, 월·화 07:30~15:00 · 시급 10,600원 · 중동\nhttps://jobs.daangn.com/job-posts/%EC%8D%A8%EB%B8%8C%EC%9B%A8%EC%9D%B4%EA%B4%91%EC%96%91%EC%A4%91%EB%A7%88%EC%A0%90-%EC%A7%81%EC%9B%90%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-1s54grkhf7jc\n\n컴포즈커피 광양금호점(카페) · 주말 알바, 토·일 12:00~21:00 · 시급 10,700원 · 금호동\nhttps://jobs.daangn.com/job-posts/%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC-%EA%B4%91%EC%96%91%EA%B8%88%ED%98%B8%EC%A0%90-%EA%B8%88-%ED%86%A0-%EC%9D%BC-%EB%98%90%EB%8A%94-%EC%A3%BC%EB%A7%90%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-6n4gq71jn7us\n\n상구네돼지구이 광양점(식당) · 주방이모·설거지 파트, 16:00~23:00 협의 · 시급 13,000원 · 마동\nhttps://jobs.daangn.com/job-posts/%EC%83%81%EA%B5%AC%EB%84%A4-%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4-%EC%A3%BC%EB%B0%A9%EC%9D%B4%EB%AA%A8-%EC%84%A4%EA%B1%B0%EC%A7%80-%ED%8C%8C%ED%8A%B8%ED%83%80%EC%9E%84-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-m6hz5n881a1j\n\n※ 실시간 마감 여부와 상세 지원은 각 당근알바 링크에서 확인해 주세요.\n\n💡 지원금·마트 할인 글은 가입인사 1번이면 바로 열립니다!",
-      "city": "광양",
-      "id": "2026-12-12-458",
-      "menu_path": "당근알바 > 광양 지역 목록",
-      "official_link": "https://jobs.daangn.com/s?regionId=2860",
-      "published": "2026-12-12",
-      "source": "당근알바",
-      "source_title": "광양 동네 알바 8건 (무궁화팥죽·와이즈리딩앤기탄사고력교실·다인·어랑숯불생선구이·카페해온·써브웨이 광양중마점·컴포즈커피 광양금호점·상구네돼지구이 광양점)",
-      "title": "[광양] 12/12 동네 알바 모음, 점심·학원·주말 8곳"
-    }
-  ],
-  "updated_at": "2026-12-12T13:02:18+09:00",
-  "version": "final"
+ "cafe": "순광 소식통 | 지원금·일자리·생활혜택",
+ "count": 12,
+ "date": "2026-12-12",
+ "posts": [
+  {
+   "board": "마트·할인·생활혜택",
+   "body": "📅 기간: 2026.12.12(토) 당일, 토요도깨비장터 오전 10시부터 소진 시까지\n\n광양 하나로마트 새 전단이에요. 동광양농협 토요도깨비장터와 광양농협 수육용 목살 단 하루 특가예요.\n\n✅ 대상: 동광양농협·광양농협 하나로마트 방문 고객\n\n💰 혜택:\n\n[동광양농협 하나로마트 · 토요도깨비장터, 토요일 오전 10시부터 소진 시까지]\n- 조생감귤 3kg/박스 12,800원 → 8,980원\n- 삼겹살 100g 2,580원 → 1,880원\n- 활전복 8미/팩 13,900원 → 10,900원\n- 풀무원 국산콩 투컵두부 600g 5,980원 → 2,980원\n- 모나리자 자연이좋은 3겹 화장지 30m×30롤 31,900원 → 15,900원(2개 구매 시 개당 13,900원)\n\n[광양농협 하나로마트 · 본점·용강점, 오늘 단 하루]\n- 김장철 맞이 수육용 목살 100g 2,690원 → 1,840원, 1인 5팩 한정, 오전 10시 본점 200팩·용강점 100팩 / 오후 5시 본점 200팩·용강점 100팩, 현장판매\n\n👉 신청: 토요도깨비장터와 수육용 목살 모두 매장에서 직접 구매해요. 예약이 아니라 현장판매예요. 문의: 광양농협 061)760-2282\n\n출처: 광양농협·동광양농협 하나로마트 공식 채널\n\n감귤이랑 목살, 어떤 특가 먼저 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!",
+   "city": "광양",
+   "id": "2026-12-12-448",
+   "images": [
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-header.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-gamgyul.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-samgyeopsal.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-jeonbok.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-dubu.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-donggwangyang-tissue.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-gwangyang-moksal-flyer.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-gwangyang-moksal-pack.jpg"
+   ],
+   "menu_path": "네이버 밴드 하나로마트 밴드 게시글",
+   "official_link": "https://www.band.us/band/70799447",
+   "published": "2026-12-12",
+   "source": "네이버 밴드",
+   "source_title": "토요도깨비장터·물가안정 프로젝트 수육용 목살",
+   "title": "[광양/하나로마트] 감귤 8,980원·목살 1,840원 (12/12 당일)"
+  },
+  {
+   "board": "마트·할인·생활혜택",
+   "body": "📅 기간: 2026.12.12(토) 당일\n\n여수 하나로마트 새 전단이에요. 여수농협 달걀 단 하루 특가와 여수원예농협 삼겹살 현장할인 특가예요.\n\n✅ 대상: 여수농협·여수원예농협 하나로마트 방문 고객\n\n💰 혜택:\n\n[여수농협 하나로마트 · 오늘 단 하루, 현장판매]\n- 영광햇달걀 초란 8,590원 → 5,900원, 한정 500판 선착순, 조기 품절 시 종료, 판매 위치 고객센터 앞\n\n[여수원예농협 하나로마트 · 오늘 단 하루, 현장판매]\n- 삼겹살·오겹삼겹살(수육용, 김장철 수육용) 100g 3,180원 → 2,280원, 현장판매\n\n👉 신청: 달걀·삼겹살 모두 매장에서 직접 구매해요. 예약이 아니라 현장판매예요. 문의: 여수농협 061)653-5800·여수원예농협 061)684-6410·061)684-6400\n\n\n달걀이랑 삼겹살, 어떤 특가 먼저 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n",
+   "city": "여수",
+   "id": "2026-12-12-449",
+   "images": [
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-yeosunonghyup-egg.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-yeosuwonye-samgyeopsal.jpg"
+   ],
+   "menu_path": "네이버 밴드 하나로마트 밴드 게시글",
+   "official_link": "https://www.band.us/band/88358980",
+   "published": "2026-12-12",
+   "source": "네이버 밴드",
+   "source_title": "영광햇달걀 초란·삼겹살 현장할인특가",
+   "title": "[여수/하나로마트] 달걀 5,900원·삼겹살 2,280원 (12/12 당일)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2026.12.14(월)부터 사전 접수\n\n순천시가 2027년 통합돌봄사업 사전 접수를 12월 14일부터 시작해요. 노쇠·장애·질병으로 일상생활에 도움이 필요한 시민이 살던 집에서 의료·요양·건강·일상생활·주거 서비스를 한꺼번에 연계받을 수 있는 사업이에요.\n\n✅ 대상: 퇴원환자, 장기요양 재가급여자, 장기요양 등급 외 판정자 등 일상생활에 돌봄이 필요한 시민 누구나 신청할 수 있어요\n\n💰 혜택: 건강관리·약물지도, 단기돌봄·식사·병원동행, 운동 지원 등을 받을 수 있고, 2027년에는 건강영양식, 재가돌봄, 방역·청소까지 확대돼요. 신청하면 전담인력이 건강 상태와 돌봄 욕구를 조사해 개인별 맞춤 지원계획을 세워요\n\n👉 신청: 주소지 읍·면·동 행정복지센터나 입원 병상이 있는 협약 의료기관(관내 27개소)에서 신청하면 돼요\n\n집에서 돌봄 서비스 받아본 적 있으세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 광양만투데이 (기사 원문, 보도 2026-12-11)\n공식 링크: https://www.gymtoday.net/news/articleView.html?idxno=29354",
+   "city": "순천",
+   "id": "2026-12-12-450",
+   "menu_path": "광양만투데이 기사 원문",
+   "official_link": "https://www.gymtoday.net/news/articleView.html?idxno=29354",
+   "published": "2026-12-12",
+   "source": "광양만투데이",
+   "source_title": "순천시, ‘2027년 통합돌봄사업’ 사전 접수…퇴원환자 등 일상생활 지원 강화",
+   "title": "[순천] 2027 통합돌봄 사전접수 12/14부터, 퇴원환자 등 (12/11)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2026.12.10(목) 4사 이사회 의결\n\n여수산단 석유화학 4개사(롯데케미칼·한화솔루션·DL케미칼·여천NCC)가 공동 사업재편 총괄계약을 체결하기로 각사 이사회에서 결의했어요. 지난 7월 정부 승인 이후 5개월 만으로, 석유화학 업계 1호 구조재편이 본격화돼요.\n\n✅ 내용: 한화솔루션과 DL케미칼이 여수 사업을 여천NCC에 현물출자(9,017억 원)하고, 롯데케미칼 여수사업 분할 법인을 여천NCC가 흡수합병해 통합법인을 만들어요. 지분은 3사가 각각 3분의 1씩 나눠 공동 운영해요\n\n💰 규모: 여천NCC 부채 상환을 위해 한화솔루션과 DL케미칼이 각각 2,725억 원씩 총 5,450억 원을 현금출자해요. 재편안에는 여천NCC 2공장 추가 폐쇄와 1공장·롯데케미칼 여수 공장 통합이 담겼어요\n\n👉 안내: 법원 인가와 기업결합 심사 등 후속 절차를 거쳐 통합법인이 출범할 예정이에요. 여수산단 일자리와 지역 경제에 영향이 큰 만큼 진행 상황을 지켜봐 주세요\n\n여수산단 구조재편 소식, 어떻게 보세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 연합뉴스 (기사 원문, 보도 2026-12-10)\n공식 링크: https://www.yna.co.kr/view/AKR20261210183500003",
+   "city": "여수",
+   "id": "2026-12-12-451",
+   "menu_path": "연합뉴스 기사 원문",
+   "official_link": "https://www.yna.co.kr/view/AKR20261210183500003",
+   "published": null,
+   "source": "연합뉴스",
+   "source_title": "여수 석유화학 재편안 각사 이사회 의결…1호 구조재편 본격화",
+   "title": "[여수] 석화 4사 통합법인 본격화, 여천NCC 2공장 폐쇄 (12/10)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2027.01.04(월)부터 평일 오전 7시 진료 개시\n\n여수시가 이른 아침 소아진료 공백을 메우는 '새벽별어린이병원' 운영기관으로 여수문화병원을 선정했어요. 내년 1월 4일부터 평일 오전 7시부터 소아청소년과 진료를 시작해요.\n\n✅ 대상: 이른 아침 진료가 필요한 어린이와 보호자 누구나 이용할 수 있어요\n\n💰 혜택: 출근·등교 전에 자녀가 아파도 병원 문 여는 시간까지 기다리지 않아도 돼요. 소화온누리약국과 협력해 이른 아침에도 처방·조제까지 가능하게 준비하고 있어요\n\n👉 안내: 야간·주말·공휴일은 달빛어린이병원 2곳(참조은연합의원, 참조은소아청소년과의원)이 맡고 있어, 아침부터 야간까지 진료 공백이 줄어들 전망이에요\n\n아침 일찍 아이 병원 가본 적 있으세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 남도방송 (기사 원문, 보도 2026-12-11)\n공식 링크: https://www.nbn-news.co.kr/news/articleView.html?idxno=88707",
+   "city": "여수",
+   "id": "2026-12-12-452",
+   "menu_path": "남도방송 기사 원문",
+   "official_link": "https://www.nbn-news.co.kr/news/articleView.html?idxno=88707",
+   "published": null,
+   "source": "남도방송",
+   "source_title": "여수시, 내년부터 오전 7시 소아진료… ‘새벽별어린이병원’ 운영",
+   "title": "[여수] 새벽별어린이병원 1/4부터 평일 오전 7시 진료 (12/11)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2027.01.01(금)부터 시행\n\n여수시가 내년 1월 1일부터 의무관리 공동주택 129개 단지를 대상으로 종이팩 별도 분리배출을 의무화해요. 기후부 지침 개정에 따른 조치예요.\n\n✅ 대상: 300세대 이상 공동주택과 150세대 이상으로 승강기가 있는 공동주택 등 129개 단지예요\n\n💰 내용: 지금까지 종이류와 섞어 버리던 우유팩(일반팩)과 주스팩·두유팩(멸균팩)을 앞으로는 종이팩만 따로 배출해야 해요\n\n👉 안내: 여수시는 시민들의 적극적인 협조를 당부하며, 올바른 분리배출 문화 정착을 위해 지속적으로 홍보할 계획이라고 밝혔어요\n\n집에서 우유팩 따로 모아 버리시나요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 전남진 (기사 원문, 보도 2026-12-11)\n공식 링크: https://jeonnamzine.com/9094",
+   "city": "여수",
+   "id": "2026-12-12-453",
+   "menu_path": "전남진 기사 원문",
+   "official_link": "https://jeonnamzine.com/9094",
+   "published": null,
+   "source": "전남진",
+   "source_title": "여수시 공동주택 종이팩 분리배출 의무화",
+   "title": "[여수] 공동주택 129곳 종이팩 분리배출 의무화 (12/11)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2026.12.11(금) 경찰 발표\n\n여수경찰서가 또래 여학생들의 사진을 인공지능(AI)으로 불법 합성한 혐의로 중학생 1명을 입건해 수사하고 있다고 11일 밝혔어요. 현재까지 확인된 피해 학생은 9명이에요.\n\n✅ 내용: 경찰은 지난달 신고를 접수해 휴대전화 등을 확보했고, 이달 초 디지털 포렌식을 의뢰했어요. 추가 피해자와 합성물 유포 여부를 조사할 예정이에요\n\n👉 주의: SNS에 올린 사진도 악용될 수 있어요. 자녀 사진 공개 범위를 한 번 점검해 보시고, 이상한 합성물을 발견하면 경찰에 신고해 주세요\n\n출처: 연합뉴스 (기사 원문, 보도 2026-12-11)\n공식 링크: https://www.yna.co.kr/view/AKR20261211171500054",
+   "city": "여수",
+   "id": "2026-12-12-454",
+   "menu_path": "연합뉴스 기사 원문",
+   "official_link": "https://www.yna.co.kr/view/AKR20261211171500054",
+   "published": null,
+   "source": "연합뉴스",
+   "source_title": "여수서 AI로 불법 합성물 제작한 중학생 입건",
+   "title": "[여수] SNS 사진 딥페이크 합성, 여중생 9명 피해 (12/11)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2026.12.21(월) ~ 12.23(수) 당첨자 계약\n\n광양 두산위브 시그니처 광양 1순위 청약 경쟁률이 0.19대 1에 그쳤어요. 120세대 모집에 23건만 접수돼 102세대가 미달됐어요.\n\n✅ 내용: 광양 지역 접수는 13건, 기타 지역은 10건이었어요. 물량이 가장 많은 전용 110㎡ 72세대에는 3건만 신청했어요\n\n💰 규모: 분양가는 3억 2,580만 원부터 5억 7,990만 원까지예요. 입주는 2028년 8월 예정이에요\n\n👉 안내: 2순위 뒤에도 남은 물량은 선착순 등 임의공급으로 돌릴 수 있어요. 계약 단계에서 미계약 물량이 얼마나 나오는지가 관건이에요\n\n광양 새 아파트 청약 결과, 어떻게 보세요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 전남일보 (기사 원문, 보도 2026-12-12)\n공식 링크: https://www.jnilbo.com/news/articleView.html?idxno=90000092595",
+   "city": "광양",
+   "id": "2026-12-12-455",
+   "menu_path": "전남일보 기사 원문",
+   "official_link": "https://www.jnilbo.com/news/articleView.html?idxno=90000092595",
+   "published": "2026-12-12",
+   "source": "전남일보",
+   "source_title": "전남 동부권 광양 신축 아파트도 1순위 청약 0.19대 1",
+   "title": "[광양] 두산위브 청약 0.19대 1, 120세대 중 23건 (12/12)"
+  },
+  {
+   "board": "동네 뉴스·수다방",
+   "body": "📅 기간: 2026.12.11(금) 신청 재개, 예산 소진 시까지\n\n여수시가 예산 부족으로 멈췄던 임신축하금 신청을 다시 받기 시작했어요. 추가 예산 1억 8천만 원을 확보해 약 360명이 더 지원받을 수 있어요.\n\n✅ 대상: 신청일 기준 이전 6개월 이상 여수시에 주민등록을 두고 실제로 사는 임신부예요. 신청 전에 이미 출산한 경우에는 받을 수 없어요\n\n💰 혜택: 1인당 50만 원을 연 1회 지급해요\n\n👉 신청: 신분증과 임신출산진료비 지급신청서, 주민등록등본·초본을 챙겨 여수시보건소나 중부보건지소를 직접 방문하면 돼요. 2027년부터 기준이 달라질 수 있어 2026년 안에 신청하는 게 좋아요\n\n주변에 임신한 분 계시면 이 소식 알려주실래요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 브릿지경제 (기사 원문, 보도 2026-12-11)\n공식 링크: https://viva100.com/article/20261211500556",
+   "city": "여수",
+   "id": "2026-12-12-456",
+   "menu_path": "브릿지경제 기사 원문",
+   "official_link": "https://viva100.com/article/20261211500556",
+   "published": null,
+   "source": "브릿지경제",
+   "source_title": "예산 소진으로 멈췄던 임신축하금…여수시, 1억 8천만 원 추가 투입",
+   "title": "[여수] 임신축하금 50만 원 신청 재개, 약 360명 (12/11)"
+  },
+  {
+   "board": "동네 알바·단기",
+   "body": "💼 순천 지역, 12/12 기준 모집 중인 동네 알바를 모았습니다.\n\n에치와이 연향점(야쿠르트) · 주부 배달, 월~토 08:00~15:00 협의 · 시급 13,000원 · 남정동\nhttps://jobs.daangn.com/job-posts/hy-%ED%95%9C%EA%B5%AD%EC%95%BC%EC%BF%A0%EB%A5%B4%ED%8A%B8-%EB%B0%B0%EB%8B%AC%ED%95%98%EC%8B%A4-%EC%A3%BC%EB%B6%80%EB%8B%98%EB%93%A4-%EB%AA%A8%EC%A7%91%ED%95%A9%EB%8B%88%EB%8B%A4-kh24dih7yqdj\n\n룸인어스(창고) · 평일 포장·검수, 월~금 11:00~16:00 · 시급 10,500원 · 서면\nhttps://jobs.daangn.com/job-posts/%ED%8F%89%EC%9D%BC-%EC%95%8C%EB%B0%94-%EC%84%9C%EB%A9%B4-%EC%B0%BD%EA%B3%A0-%ED%8F%AC%EC%9E%A5-%EB%B0%8F-%EA%B2%80%EC%88%98-%EC%95%8C%EB%B0%94-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-xh5vwdezc9tj\n\n수수하지만 굉장해 호수공원점(식당) · 평일 주방보조, 월~금 17:00~20:30 · 시급 11,500원 · 왕지동\nhttps://jobs.daangn.com/job-posts/%EC%88%98%EC%88%98%ED%95%98%EC%A7%80%EB%A7%8C%EA%B5%89%EA%B5%89%EC%9E%A5%ED%95%B4-%ED%8F%89%EC%9D%BC-%EC%A3%BC%EB%B0%A9-%EB%B3%B4%EC%A1%B0-%ED%95%98%EC%8B%A4%EB%B6%84-%EB%AA%A8%EC%A7%91%ED%95%A9%EB%8B%88%EB%8B%A4-vz2xbgfqs8eg\n\n미스터피자 연향점(피자) · 주말 오전 홀, 토·일 10:00~14:00 · 시급 11,000원 · 연향동\nhttps://jobs.daangn.com/job-posts/%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%94%BC%EC%9E%90-%EC%97%B0%ED%96%A5%EC%A0%90-%EC%A3%BC%EB%A7%90%EC%98%A4%EC%A0%84-%EC%98%A4%ED%94%88-%ED%99%80%EC%95%8C%EB%B0%94%EA%B5%AC%ED%95%B4%EC%9A%94-6xvqvpb3gg7q\n\n청년다방 신대지구점(분식) · 주방보조, 화~금 18:00~22:00 · 시급 11,000원 · 해룡면\nhttps://jobs.daangn.com/job-posts/%EB%96%A1%EB%B3%B6%EC%9D%B4%ED%94%84%EC%B0%A8-%EC%A3%BC%EB%B0%A9%EB%B3%B4%EC%A1%B0-%EA%B5%AC%ED%95%A8-yfh45zx8y7vw\n\n고메스퀘어(뷔페) · 일일알바, 12/27까지 11:00~22:00 · 시급 10,320원 · 조례동\nhttps://jobs.daangn.com/job-posts/%EA%B3%A0%EB%A9%94%EC%8A%A4%ED%80%98%EC%96%B4-%EC%9D%BC%EC%9D%BC%EC%95%8C%EB%B0%94-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-3bbxa6wjr5fm\n\n더블랙피트니스(헬스장) · 토요일 당직 월 2~3회, 10:00~19:00 · 일급 100,000원 · 조례동\nhttps://jobs.daangn.com/job-posts/%EC%A3%BC%EB%A7%90-%ED%86%A0%EC%9A%94%EC%9D%BC-%EB%8B%B9%EC%A7%81-%EC%9B%942-3%ED%9A%8C-%ED%95%A8%EA%BB%98%EC%9D%BC%ED%95%98%EC%8B%A4%EB%B6%84%EA%B5%AC%ED%95%B4%EC%9A%94-xfm2ophfxdob\n\n멜리본 카페(카페) · 평일 저녁 마감, 월~금 18:00~20:30 · 월급 590,000원 · 연향동\nhttps://jobs.daangn.com/job-posts/%EB%A9%9C%EB%A6%AC%EB%B3%B8-%EC%B9%B4%ED%8E%98-%ED%8F%89%EC%9D%BC-%EC%A0%80%EB%85%81-%EB%A7%88%EA%B0%90-%EC%A7%81%EC%9B%90-%EC%95%8C%EB%B0%94-%EA%B5%AC%EC%9D%B8%EC%A4%91-xmyg5ob2z4jc\n\n※ 실시간 마감 여부와 상세 지원은 각 당근알바 링크에서 확인해 주세요.\n\n💡 지원금·마트 할인 글은 가입인사 1번이면 바로 열립니다!",
+   "city": "순천",
+   "id": "2026-12-12-457",
+   "menu_path": "당근알바 > 순천 지역 목록",
+   "official_link": "https://jobs.daangn.com/s?regionId=6707",
+   "published": "2026-12-12",
+   "source": "당근알바",
+   "source_title": "순천 동네 알바 8건 (에치와이 연향점·룸인어스·수수하지만 굉장해·미스터피자 연향점·청년다방 신대지구점·고메스퀘어·더블랙피트니스·멜리본 카페)",
+   "title": "[순천] 12/12 동네 알바 모음, 주부·포장·주방 8곳"
+  },
+  {
+   "board": "동네 알바·단기",
+   "body": "💼 광양 지역, 12/12 기준 모집 중인 동네 알바를 모았습니다.\n\n무궁화팥죽(식당) · 점심 서빙·주방보조, 월~토 11:00~13:00 · 시급 11,000원 · 광양읍\nhttps://jobs.daangn.com/job-posts/%EC%9B%94-%ED%86%A0-%EC%95%8C%EB%B0%94%EA%B5%AC%ED%95%A8-1%EC%8B%9C%EA%B0%84%EC%97%B0%EC%9E%A5%EC%9C%A0%EB%8F%99%EC%84%B1-%EB%B0%A5%EB%8F%84%EA%B0%99%EC%9D%B4%EB%A8%B9%EA%B3%A0-%EC%8B%9D%EA%B5%AC%EB%AA%A8%EC%8B%AC-6v5azjxnn92k\n\n와이즈리딩앤기탄사고력교실(학원) · 보조교사·채점, 월~목 16:00~18:00 · 시급 10,320원 · 성황동\nhttps://jobs.daangn.com/job-posts/%EB%B3%B4%EC%A1%B0%EA%B5%90%EC%82%AC-%EB%B0%8F-%EC%B1%84%EC%A0%90-%EC%84%A0%EC%83%9D%EB%8B%98-%EB%AA%A8%EC%A7%91%ED%95%A9%EB%8B%88%EB%8B%A4-e1396q5qud4e\n\n다인(식당) · 주말 주방보조, 토·일 11:30~15:00 · 시급 10,320원 · 광양읍\nhttps://jobs.daangn.com/job-posts/%EC%9A%A9%EA%B0%95%EB%A6%AC-%EC%A3%BC%EB%B0%A9%EB%B3%B4%EC%A1%B0-69ds562ggb1x\n\n어랑숯불생선구이(식당) · 오후 홀서빙, 월~토 17:00~20:30 · 시급 12,000원 · 마동\nhttps://jobs.daangn.com/job-posts/%EC%A4%91%EB%A7%88%EB%8F%99-%EC%98%A4%ED%9B%84-%ED%99%80%EC%84%9C%EB%B9%99-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-pjyxznzuczk5\n\n카페해온(카페) · 주말 알바, 토·일 12:30~16:30 · 시급 10,320원 · 봉강면\nhttps://jobs.daangn.com/job-posts/%EC%B9%B4%ED%8E%98%ED%95%B4%EC%98%A8%EC%97%90%EC%84%9C-%EC%A3%BC%EB%A7%90-%EC%95%8C%EB%B0%94-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-vrkq8bte556s\n\n써브웨이 광양중마점(샌드위치) · 주부 가능 오픈, 월·화 07:30~15:00 · 시급 10,600원 · 중동\nhttps://jobs.daangn.com/job-posts/%EC%8D%A8%EB%B8%8C%EC%9B%A8%EC%9D%B4%EA%B4%91%EC%96%91%EC%A4%91%EB%A7%88%EC%A0%90-%EC%A7%81%EC%9B%90%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-1s54grkhf7jc\n\n컴포즈커피 광양금호점(카페) · 주말 알바, 토·일 12:00~21:00 · 시급 10,700원 · 금호동\nhttps://jobs.daangn.com/job-posts/%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC-%EA%B4%91%EC%96%91%EA%B8%88%ED%98%B8%EC%A0%90-%EA%B8%88-%ED%86%A0-%EC%9D%BC-%EB%98%90%EB%8A%94-%EC%A3%BC%EB%A7%90%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-6n4gq71jn7us\n\n상구네돼지구이 광양점(식당) · 주방이모·설거지 파트, 16:00~23:00 협의 · 시급 13,000원 · 마동\nhttps://jobs.daangn.com/job-posts/%EC%83%81%EA%B5%AC%EB%84%A4-%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4-%EC%A3%BC%EB%B0%A9%EC%9D%B4%EB%AA%A8-%EC%84%A4%EA%B1%B0%EC%A7%80-%ED%8C%8C%ED%8A%B8%ED%83%80%EC%9E%84-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-m6hz5n881a1j\n\n※ 실시간 마감 여부와 상세 지원은 각 당근알바 링크에서 확인해 주세요.\n\n💡 지원금·마트 할인 글은 가입인사 1번이면 바로 열립니다!",
+   "city": "광양",
+   "id": "2026-12-12-458",
+   "menu_path": "당근알바 > 광양 지역 목록",
+   "official_link": "https://jobs.daangn.com/s?regionId=2860",
+   "published": "2026-12-12",
+   "source": "당근알바",
+   "source_title": "광양 동네 알바 8건 (무궁화팥죽·와이즈리딩앤기탄사고력교실·다인·어랑숯불생선구이·카페해온·써브웨이 광양중마점·컴포즈커피 광양금호점·상구네돼지구이 광양점)",
+   "title": "[광양] 12/12 동네 알바 모음, 점심·학원·주말 8곳"
+  },
+  {
+   "board": "마트·할인·생활혜택",
+   "body": "📅 기간: 2026.12.12(토) ~ 12.13(일) 예약, 수령은 품목별로 달라요\n\n광양농협 하나로마트 오후 새 예약 특가예요. 방울토마토와 절단 코다리, 둘 다 본점·용강점 예약구매예요.\n\n✅ 대상: 광양농협 하나로마트 본점·용강점 방문 고객\n\n💰 혜택:\n\n[광양농협 하나로마트 · 본점·용강점 예약구매]\n- 국내산 방울토마토 900g 7,800원 → 4,500원, 100박스 한정, 수령 12.13(일) 오전 10시부터\n- 절단 코다리 1팩(1kg 내외) 9,900원 → 7,900원, 본점·용강점 합쳐 100세트 한정, 예약 마감 12.13(일) 오후 6시, 수령 12.14(월) 오전 10시부터 당일수령, 신청매장 수산코너\n\n👉 신청: 광양농협 하나로마트 밴드 글 댓글에 본점/용강점을 구분해 적어 예약해요. 문의: 광양농협 061)760-2282\n\n출처: 광양농협 하나로마트 공식 채널\n\n방울토마토랑 코다리, 어떤 특가 먼저 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!",
+   "city": "광양",
+   "id": "2026-12-12-459",
+   "images": [
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-gwangyang-codari-1.jpg",
+    "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261212-gwangyang-codari-2.jpg"
+   ],
+   "menu_path": "",
+   "official_link": "https://www.band.us/band/66722507",
+   "published": null,
+   "source": "광양농협 하나로마트 공식 채널",
+   "source_title": "절단 코다리·방울토마토 예약구매",
+   "title": "[광양/하나로마트] 방울토마토 4,500원·코다리 7,900원 (12/13까지)"
+  }
+ ],
+ "updated_at": "2026-12-12T14:10:00+09:00",
+ "version": "final"
 }
