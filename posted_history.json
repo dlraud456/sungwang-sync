@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-13T18:09:00+09:00",
+  "last_posted_at": "2026-12-13T19:14:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1289,7 +1289,8 @@
       "post_url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EC%B2%AD%EB%85%84-%EC%B1%84%EC%9A%A9-%EA%B8%B0%EC%97%85-%EC%9B%94-120%EB%A7%8C-%EC%9B%90-%EC%A7%80%EC%9B%90-50%EB%AA%85-1214-%EB%A7%88%EA%B0%90-P5amqpkP",
       "published_at": "2026-12-13T18:09:00+09:00",
       "title": "[순천] 청년 채용 기업 월 120만 원 지원, 50명 (12/14 마감)"
-    }
+    },
+    "2026-12-12-463"
   ],
   "posted_ids": [
     "2026-12-04-207",
@@ -1474,7 +1475,8 @@
     "2026-12-13-479",
     "2026-12-13-480",
     "2026-12-13-481",
-    "2026-12-13-483"
+    "2026-12-13-483",
+    "2026-12-12-463"
   ],
   "posts": [
     {
@@ -3278,8 +3280,17 @@
       "published_at": "2026-12-13T18:09:00+09:00",
       "source": "전남진",
       "title": "[순천] 청년 채용 기업 월 120만 원 지원, 50명 (12/14 마감)"
+    },
+    {
+      "board": "동네 뉴스·수다방",
+      "date": "2026-12-13",
+      "id": "2026-12-12-463",
+      "post_url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8-4%EB%A7%8C7856%EA%B1%B4-121631-%EB%82%A9%EB%B6%80-1211-PVpkYOQj",
+      "published_at": "2026-12-13T19:14:00+09:00",
+      "title": "[광양] 자동차세 4만7,856건, 12/16~31 납부 (12/11)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8-4%EB%A7%8C7856%EA%B1%B4-121631-%EB%82%A9%EB%B6%80-1211-PVpkYOQj"
     }
   ],
-  "total_count": 248,
-  "updated_at": "2026-12-13T18:09:00+09:00"
+  "total_count": 249,
+  "updated_at": "2026-12-13T19:15:18+09:00"
 }
