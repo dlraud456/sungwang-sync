@@ -1,6 +1,6 @@
 {
   "cafe": "순광 소식통 | 지원금·일자리·생활혜택",
-  "count": 6,
+  "count": 7,
   "date": "2026-12-13",
   "posts": [
     {
@@ -80,7 +80,26 @@
       "source": "당근알바",
       "source_title": "광양 동네 알바 8건 (광양희망노인복지센터·김종구식맛치킨·한스드자비·나으리가든·순삭클린·건국우유 등·매화꽃주야간보호센터·버거킹 광양LF스퀘어점)",
       "title": "[광양] 12/13 동네 알바 모음, 요양·치킨·청소 8곳"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "body": "📅 기간: 예약 2026.12.13(일)부터, 수령 2026.12.14(월) ~ 12.15(화) 품목별\n\n광양 하나로마트 오후 예약 특가예요. 돌바나나와 군밤용 밤, 오리훈제까지 한 번에 챙겨 보세요.\n\n✅ 대상: 광양농협·동광양농협 하나로마트 방문 고객\n\n💰 혜택:\n\n🏪 광양농협 하나로마트 · 본점·용강점 예약구매\n- 돌바나나 6수 1손(큰손) 7,800원 → 4,500원, 본점·용강 합쳐 200손 한정, 수령 12.14(월) 오전 10시부터\n- 칼집낸 공주 햇군밤용 포르단밤 800g 1봉지 13,800원 → 9,900원, 본점·용강 합쳐 100봉지 한정, 수령 12.14(월) 오전 10시\n\n🏪 동광양농협 하나로마트 · 본점·중마·광영 공동구매\n- 롯데 의성마늘 오리훈제 슬라이스 400g 10,980원 → 밴드가 8,900원, 카드할인 적용가 6,900원, 1인 2개 한정, 총 400개 한정, 주문 12.13(일) ~ 12.14(월), 수령 12.15(화) 하루\n\n👉 신청: 각 하나로마트 밴드 글 댓글에 매장과 수량을 적어 예약해요. 광양농협은 본점/용강, 동광양농협은 본점/중마/광영을 구분해 적어 주세요.\n\n돌바나나, 밤, 오리훈제 중 어떤 특가 먼저 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!\n\n출처: 광양농협·동광양농협 하나로마트 공식 채널\n",
+      "city": "광양",
+      "id": "2026-12-13-475",
+      "images": [
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261213-gwangyang-banana-1.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261213-gwangyang-banana-2.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261213-gwangyang-bam-1.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261213-gwangyang-duck-1.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261213-gwangyang-duck-2.jpg"
+      ],
+      "menu_path": "",
+      "official_link": "https://www.band.us/band/66722507",
+      "published": null,
+      "source": "광양농협·동광양농협 하나로마트 공식 채널",
+      "source_title": "돌바나나 예약 판매·포르단밤·오리훈제 공동구매",
+      "title": "[광양/하나로마트] 돌바나나 4,500원·오리훈제 6,900원 (12/14~15 수령)"
     }
   ],
-  "updated_at": "2026-12-13T13:01:08+09:00"
+  "updated_at": "2026-12-13T14:40:00+09:00"
 }
