@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-14T14:02:00+09:00",
+  "last_posted_at": "2026-12-14T15:04:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1307,7 +1307,9 @@
       "post_url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%A3%BC%EB%AF%BC%EC%9E%90%EC%B9%98%ED%9A%8C-12%EA%B0%9C-%EC%9D%8D%EB%A9%B4%EB%8F%99-%EB%82%B4%EB%85%84-%EB%B3%B8%EA%B2%A9-%EC%9A%B4%EC%98%81-j8avJGWA",
       "published_at": "2026-12-14T12:14:00+09:00",
       "title": "[광양] 주민자치회 12개 읍면동 내년 본격 운영"
-    }
+    },
+    "2026-12-14-510",
+    "2026-12-14-511"
   ],
   "posted_ids": [
     "2026-12-04-207",
@@ -1512,7 +1514,9 @@
     "2026-12-14-507",
     "2026-12-14-508",
     "2026-12-14-509",
-    "2026-12-13-497"
+    "2026-12-13-497",
+    "2026-12-14-510",
+    "2026-12-14-511"
   ],
   "posts": [
     {
@@ -3458,8 +3462,22 @@
       "published_at": "2026-12-14T14:02:00+09:00",
       "title": "[여수] 여성친화도시 시민참여단 30명 모집 (12/27 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%97%AC%EC%84%B1%EC%B9%9C%ED%99%94%EB%8F%84%EC%8B%9C-%EC%8B%9C%EB%AF%BC%EC%B0%B8%EC%97%AC%EB%8B%A8-30%EB%AA%85-%EB%AA%A8%EC%A7%91-1227-%EB%A7%88%EA%B0%90-dlkKgY1P"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-14-510",
+      "published_at": "2026-12-14T15:00:00+09:00",
+      "title": "[순천/순천광양축협 하나로마트] 한우등심 11,900원·감귤 19,800원 (~12/16)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%B6%95%ED%98%91-%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%ED%95%9C%EC%9A%B0%EB%93%B1%EC%8B%AC-11900%EC%9B%90%EA%B0%90%EA%B7%A4-19800%EC%9B%90-1216-AL1vOe0P"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-14-511",
+      "published_at": "2026-12-14T15:04:00+09:00",
+      "title": "[광양/하나로마트] 쟌슨빌 햄 12,980원·홍게 57,000원 (12/15~19 수령)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%EC%9F%8C%EC%8A%A8%EB%B9%8C-%ED%96%84-12980%EC%9B%90%ED%99%8D%EA%B2%8C-57000%EC%9B%90-121519-%EC%88%98%EB%A0%B9-j8av0XqA"
     }
   ],
-  "total_count": 268,
-  "updated_at": "2026-12-14T14:02:00+09:00"
+  "total_count": 270,
+  "updated_at": "2026-12-14T15:04:46+09:00"
 }
