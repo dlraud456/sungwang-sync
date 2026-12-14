@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-14T12:14:00+09:00",
+  "last_posted_at": "2026-12-14T12:38:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1509,7 +1509,9 @@
     "2026-12-13-500",
     "2026-12-13-498",
     "2026-12-14-506",
-    "2026-12-14-507"
+    "2026-12-14-507",
+    "2026-12-14-508",
+    "2026-12-14-509"
   ],
   "posts": [
     {
@@ -3434,8 +3436,22 @@
       "published_at": "2026-12-14T12:14:00+09:00",
       "title": "[광양] 주민자치회 12개 읍면동 내년 본격 운영",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EC%A3%BC%EB%AF%BC%EC%9E%90%EC%B9%98%ED%9A%8C-12%EA%B0%9C-%EC%9D%8D%EB%A9%B4%EB%8F%99-%EB%82%B4%EB%85%84-%EB%B3%B8%EA%B2%A9-%EC%9A%B4%EC%98%81-j8avJGWA"
+    },
+    {
+      "board": "동네 알바·단기",
+      "id": "2026-12-14-508",
+      "published_at": "2026-12-14T12:36:00+09:00",
+      "title": "[순천] 12/14 동네 알바 모음, 홍보·오전·조리 6곳",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-1214-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%ED%99%8D%EB%B3%B4%EC%98%A4%EC%A0%84%EC%A1%B0%EB%A6%AC-6%EA%B3%B3-PN2vagxP"
+    },
+    {
+      "board": "동네 알바·단기",
+      "id": "2026-12-14-509",
+      "published_at": "2026-12-14T12:38:00+09:00",
+      "title": "[광양] 12/14 동네 알바 모음, 주말카페·행사·식당 6곳",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-1214-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EC%A3%BC%EB%A7%90%EC%B9%B4%ED%8E%98%ED%96%89%EC%82%AC%EC%8B%9D%EB%8B%B9-6%EA%B3%B3-d7avgKXA"
     }
   ],
-  "total_count": 265,
-  "updated_at": "2026-12-14T12:14:00+09:00"
+  "total_count": 267,
+  "updated_at": "2026-12-14T12:38:00+09:00"
 }
