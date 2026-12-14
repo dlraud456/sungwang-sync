@@ -6154,7 +6154,8 @@
       "id": "2026-12-13-497",
       "menu_path": "여수시청 누리집 → 여수소식 → 고시공고",
       "official_link": "https://www.yeosu.go.kr/www/govt/news/notify/new_notify?idx=81685&mode=view",
-      "published": null,
+      "published": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98-%EC%97%AC%EC%84%B1%EC%B9%9C%ED%99%94%EB%8F%84%EC%8B%9C-%EC%8B%9C%EB%AF%BC%EC%B0%B8%EC%97%AC%EB%8B%A8-30%EB%AA%85-%EB%AA%A8%EC%A7%91-1227-%EB%A7%88%EA%B0%90-dlkKgY1P",
+      "published_at": "2026-12-14T14:02:00+09:00",
       "source": "여수시청 고시공고",
       "source_title": "제5기 여수시 여성친화도시 시민참여단 모집",
       "title": "[여수] 여성친화도시 시민참여단 30명 모집 (12/27 마감)"
@@ -6322,6 +6323,6 @@
       "title": "[광양] 12/14 동네 알바 모음, 주말카페·행사·식당 6곳"
     }
   ],
-  "updated_at": "2026-12-14T12:30:45+09:00",
+  "updated_at": "2026-12-14T14:02:00+09:00",
   "version": "final"
 }
