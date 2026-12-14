@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-14T09:26:00+09:00",
+  "last_posted_at": "2026-12-14T09:33:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1486,7 +1486,9 @@
     "2026-12-13-489",
     "2026-12-13-490",
     "2026-12-13-491",
-    "2026-12-13-499"
+    "2026-12-13-499",
+    "2026-12-14-504",
+    "2026-12-14-505"
   ],
   "posts": [
     {
@@ -3362,8 +3364,22 @@
       "published_at": "2026-12-14T09:26:00+09:00",
       "title": "[광양] 포스코세이프티솔루션 사무직 파견, 월 291~333만 원 (채용 시 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%84%B8%EC%9D%B4%ED%94%84%ED%8B%B0%EC%86%94%EB%A3%A8%EC%85%98-%EC%82%AC%EB%AC%B4%EC%A7%81-%ED%8C%8C%EA%B2%AC-%EC%9B%94-291333%EB%A7%8C-%EC%9B%90-%EC%B1%84%EC%9A%A9-%EC%8B%9C-%EB%A7%88%EA%B0%90-jKav20zP"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-14-504",
+      "published_at": "2026-12-14T09:31:00+09:00",
+      "title": "[순천/하나로마트] 순살고등어 4입 14,900원 (12/14 예약 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%EC%88%9C%EC%82%B4%EA%B3%A0%EB%93%B1%EC%96%B4-4%EC%9E%85-14900%EC%9B%90-1214-%EC%98%88%EC%95%BD-%EB%A7%88%EA%B0%90-PMlv0k2A"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "id": "2026-12-14-505",
+      "published_at": "2026-12-14T09:33:00+09:00",
+      "title": "[광양/하나로마트] 풀무원 두부칩 4봉 7,480원 (12/15 수령)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%ED%92%80%EB%AC%B4%EC%9B%90-%EB%91%90%EB%B6%80%EC%B9%A9-4%EB%B4%89-7480%EC%9B%90-1215-%EC%88%98%EB%A0%B9-daDKg9nP"
     }
   ],
-  "total_count": 258,
-  "updated_at": "2026-12-14T09:29:00+09:00"
+  "total_count": 260,
+  "updated_at": "2026-12-14T09:34:00+09:00"
 }
