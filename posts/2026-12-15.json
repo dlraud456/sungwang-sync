@@ -1,6 +1,6 @@
 {
   "cafe": "순광 소식통 | 지원금·일자리·생활혜택",
-  "count": 9,
+  "count": 10,
   "date": "2026-12-15",
   "posts": [
     {
@@ -129,6 +129,33 @@
       "source": "당근알바",
       "source_title": "광양 동네 알바 8건 (모리·영일관·매화꽃주야간보호센터·포스웰·오복미역광양점·다르다김밥 광양LF스퀘어점·LF아울렛 2층 여성의류·시집가는날 중마점)",
       "title": "[광양] 12/15 동네 알바 모음, 오전서빙·조리·매장 8곳"
+    },
+    {
+      "board": "마트·할인·생활혜택",
+      "body": "📅 기간: 예약 한정 수량 도달 시 마감, 수령 2026.12.16(수) 10:00부터\n\n광양농협 로컬푸드&하나로마트 예약 판매 3가지예요. 돌김·두유·새알심, 동지 준비에 챙겨 보세요.\n\n✅ 대상: 광양농협 하나로마트 본점·용강점 방문 고객\n\n💰 혜택:\n\n🏪 광양농협 하나로마트 본점·용강점 · 예약 판매\n- 햇 곱창 재래돌김 50매 19,500원 → 13,900원, 본점·용강점 합쳐서 100봉지 한정\n- 국산콩 100% 검은콩 두유 190ml×24개입 2박스 1세트 27,960원 → 17,800원(1박스당 8,900원), 본점·용강점 합쳐서 200세트 한정\n- 농협 찹쌀새알심 1kg 1봉지(냉동) 8,980원 → 6,480원, 본점·용강점 합쳐서 100봉지 한정\n\n👉 신청: 광양농협 하나로마트 밴드의 각 예약 판매 글 댓글에 지점명과 수량을 남겨 예약해요(예: 본점 1봉 / 용강점 1세트). 두유는 2세트(4박스)를 원하시면 댓글에 꼭 '2세트'라고 적어 주세요. 수령은 12.16(수) 10:00부터 예약한 지점에서 찾아가요. 두유 행사 상품은 카드결제만 가능해요(NH농협카드·삼성·롯데·전북은행·카카오페이머니·네이버페이머니).\n\n출처: 광양농협 하나로마트 공식 채널\n\n돌김·두유·새알심 중 어떤 걸 챙기실 계획인가요? 도움이 되셨다면 좋아요 공감 부탁드려요!",
+      "city": "광양",
+      "id": "2026-12-15-531",
+      "images": [
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-duyu-1.png",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-duyu-2.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-duyu-3.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-duyu-4.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-gim-1.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-gim-2.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-gim-3.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-gim-4.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-saealsim-1.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-saealsim-2.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-saealsim-3.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-saealsim-4.jpg",
+        "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261215-gwangyang-saealsim-5.jpg"
+      ],
+      "menu_path": "",
+      "official_link": "https://www.band.us/band/66722507",
+      "published": null,
+      "source": "광양농협 하나로마트 공식 채널",
+      "source_title": "햇곱창 재래돌김·검은콩 두유·찹쌀새알심 예약 판매",
+      "title": "[광양/하나로마트] 돌김 13,900원·검은콩 두유 17,800원 (12/16 수령)"
     }
   ],
   "updated_at": "2026-12-15T12:42:00+09:00"
