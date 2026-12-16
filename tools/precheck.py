@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""순광 소식통 1단계 기계 린터 (0토큰 사전 검증).
+
+GUIDE.md §5 체크리스트 중 기계 판정 가능한 항목과 중복 판정을 코드로 먼저 거른다.
+FAIL이 있으면 게시하지 말고 보완한다. 통과한 건만 2단계 LLM 검수
+(지역 적합성·문맥·어조)로 넘긴다.
+
+사용법:
+  python3 tools/precheck.py                 # 미게시 초안 전체
+  python3 tools/precheck.py --ids 541,542   # id 끝자리/전체 id 지정
+  python3 tools/precheck.py --all           # 전체 (과거 글 점검용, 마감 검사는 생략)
+종료 코드: FAIL 있으면 1, 없으면 0.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WEEKDAYS = "월화수목금토일"
+
+# 금지·제외 패턴 (GUIDE §2·§4·§5)
+FARM_PATTERNS = ["농업용 미생물", "영농 자재", "농기계 보조", "농기계 지원", "비료 지원",
+                 "종자 보조", "종자 지원", "축산 방역", "사료 지원", "전업 농어업인"]
+PRIVATE_FACILITY = ["어린이집", "요양원", "복지관", "지역아동센터", "주간보호센터"]
+PROMO_PATTERNS = ["시장 동정", "군수 동정", "치적", "준공식", "수상", "기탁", "최종 합격자 발표"]
+ACCIDENT_WORDS = ["사망", "사고", "부고", "재난", "주의보", "특보"]
+YEOSU_EXEMPT_BOARDS = {"마트·할인·생활혜택", "공공일자리·교육", "대기업·공기업"}
+
+
+def norm_text(s: str) -> str:
+    return re.sub(r"[^0-9a-z가-힣]+", " ", (s or "").lower()).strip()
+
+
+def tokens(s: str) -> set:
+    return {t for t in norm_text(s).split() if len(t) >= 2}
+
+
+def jaccard(a: set, b: set) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def norm_url(u: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower()).rstrip("/")
+
+
+def load_corpus(exclude_ids: set):
+    corpus = []
+    latest = json.loads((ROOT / "latest.json").read_text(encoding="utf-8"))
+    for p in latest.get("posts", []):
+        if p.get("id") not in exclude_ids:
+            corpus.append(p)
+    hist_path = ROOT / "posted_history.json"
+    if hist_path.exists():
+        hist = json.loads(hist_path.read_text(encoding="utf-8"))
+        for p in hist.get("posts", []) or hist.get("posted", []):
+            if isinstance(p, dict) and p.get("title"):
+                corpus.append(p)
+    return corpus
+
+
+def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: bool):
+    issues = []  # (severity, rule, message)
+    title = post.get("title", "") or ""
+    body = post.get("body", "") or ""
+    board = (post.get("board", "") or "").replace("💼 ", "")
+    city = post.get("city", "") or ""
+    source = post.get("source", "") or ""
+
+    def fail(rule, msg):
+        issues.append(("FAIL", rule, msg))
+
+    def warn(rule, msg):
+        issues.append(("WARN", rule, msg))
+
+    # 제목 길이
+    if len(title) > 50:
+        fail("TITLE_LEN", f"제목 {len(title)}자 > 50자")
+
+    # 제목 마감일 vs 본문, 마감 경과
+    m = re.search(r"\((\d{1,2})/(\d{1,2})\s*(마감|접수)\)", title)
+    if m:
+        month, day = int(m.group(1)), int(m.group(2))
+        if check_deadline:
+            year = today.year
+            try:
+                deadline = datetime.date(year, month, day)
+            except ValueError:
+                deadline = None
+                fail("DATE_INVALID", f"제목 날짜 {month}/{day} 유효하지 않음")
+            if deadline and deadline < today - datetime.timedelta(days=1):
+                # 연말연초 경계: 내년 날짜면 통과
+                if not (today.month == 12 and month == 1):
+                    fail("DEADLINE_PAST", f"제목 마감일 {month}/{day} 경과")
+        if f"{month}/{day}" not in body and f"{month:02d}.{day:02d}" not in body \
+                and f"{month}.{day}" not in body and f"{month:02d}/{day:02d}" not in body:
+            warn("TITLE_BODY_DATE", f"제목 날짜 {month}/{day}가 본문에서 안 보임")
+
+    # 본문 URL (동네 알바 당근알바 링크만 예외)
+    urls = [u for u in re.findall(r"https?://[^\s)]+", body)
+            if "cafe.daangn.com" not in u]  # 카페 내부 게시글 링크는 허용 (§5-1)
+    if urls and "동네 알바" not in board:
+        fail("BODY_URL", f"본문에 URL {len(urls)}건: {urls[0][:60]}")
+    if "band.us" in body or "instagram.com" in body:
+        fail("BODY_URL", "밴드/인스타그램 링크 본문 포함")
+
+    # 전화·개인정보 마스킹
+    if re.search(r"\d{3,4}-\*{2,}-\d{4}", body):
+        fail("PHONE_MASKED", "마스킹된 전화번호(****) 포함")
+    if re.search(r"\b0\d{1,2}-\d{3,4}-\d{4}\b", body):
+        fail("PHONE_HYPHEN", "하이픈 전화번호 표기 — 061)797-2846 형식으로 교체 필요")
+    if re.search(r"\b010[- ]?\d{4}[- ]?\d{4}\b", body):
+        fail("PHONE_MOBILE", "개인 휴대폰 번호로 보이는 표기 포함")
+    if re.search(r"\b\d{3,6}-\d{2,6}-\d{4,7}\b", body):
+        warn("ACCOUNT_LIKE", "계좌번호로 보이는 숫자열 포함 여부 확인")
+
+    # 날짜 요일 병기 정확성
+    for y, mo, d, wd in re.findall(r"(20\d{2})\.(\d{1,2})\.(\d{1,2})\(([월화수목금토일])\)", body):
+        try:
+            real = WEEKDAYS[datetime.date(int(y), int(mo), int(d)).weekday()]
+        except ValueError:
+            fail("DATE_INVALID", f"본문 날짜 {y}.{mo}.{d} 유효하지 않음")
+            continue
+        if real != wd:
+            fail("WEEKDAY", f"{y}.{mo}.{d} 요일 표기 {wd} != 실제 {real}")
+    period_lines = [ln for ln in body.splitlines() if "📅" in ln]
+    for ln in period_lines:
+        if re.search(r"20\d{2}\.\d{1,2}\.\d{1,2}(?![\d(])", ln):
+            warn("WEEKDAY_MISSING", f"기간 날짜에 요일 병기 없음: {ln.strip()[:50]}")
+
+    # 출처 줄
+    if "출처:" not in body and "동네 알바" not in board and "인스타" not in source:
+        fail("SOURCE_MISSING", "출처: 줄 없음")
+
+    # 고정 하단·좋아요 (경고 수준: 보완 가능)
+    if board in {"지원금·복지", "공공일자리·교육", "대기업·공기업"}:
+        if "지원 자격이나 서류 준비가 헷갈리시면" not in body:
+            warn("FOOTER_MISSING", "고정 하단 2줄 없음")
+    if board not in {"동네 알바·단기"} and "좋아요" not in body:
+        if not any(w in title + body for w in ACCIDENT_WORDS):
+            warn("LIKE_MISSING", "참여 질문+좋아요 유도 문구 없음")
+
+    # 금지·제외 항목
+    text_all = title + " " + body
+    for pat in FARM_PATTERNS:
+        if pat in text_all:
+            fail("PROHIBITED_FARM", f"전업 농어업인 대상 공고 패턴: {pat}")
+    if board == "공공일자리·교육":
+        for pat in PRIVATE_FACILITY:
+            if pat in text_all and ("채용" in text_all or "모집" in text_all):
+                warn("PRIVATE_FACILITY", f"위탁·민간 시설 구인 의심: {pat} (직접 채용인지 확인)")
+    for pat in PROMO_PATTERNS:
+        if pat in title:
+            warn("PROMO", f"홍보성 제외 패턴 의심: {pat}")
+    if "동네 알바" in board and "여수" in city:
+        fail("YEOSU_ALBA", "동네 알바 여수 완전 제외 위반")
+
+    # 중복 판정 3단계 (해시 정확 / 제목 Jaccard / 본문 앞부분 Jaccard) + 공식 링크
+    title_hash = hashlib.sha256(norm_text(title).encode()).hexdigest()
+    title_tokens = tokens(re.sub(r"\(.*?\)", "", title))
+    body_tokens = tokens(body[:300])
+    my_link = norm_url(post.get("official_link", ""))
+    best = (0.0, None)
+    for other in corpus:
+        o_title = other.get("title", "") or ""
+        if not o_title:
+            continue
+        if hashlib.sha256(norm_text(o_title).encode()).hexdigest() == title_hash:
+            fail("DUP_EXACT", f"제목 정확 중복: {other.get('id', '?')} {o_title[:40]}")
+            break
+        if my_link and norm_url(other.get("official_link", "")) == my_link:
+            # 같은 공고 재수집 의심. 단, 같은 기관 목록 페이지 링크 공유는 흔하므로 경고
+            warn("DUP_LINK", f"공식 링크 동일: {other.get('id', '?')} {o_title[:40]}")
+        sim = jaccard(title_tokens, tokens(re.sub(r"\(.*?\)", "", o_title)))
+        if sim > best[0]:
+            best = (sim, other)
+    else:
+        if best[0] >= 0.7 and best[1] is not None:
+            # 오래된 동일 제목은 재모집일 수 있어 경고로 낮춘다 (최근 14일 이내만 차단)
+            other_date = None
+            mdate = re.match(r"(20\d{2})-(\d{2})-(\d{2})", best[1].get("id", "") or "")
+            if mdate:
+                other_date = datetime.date(int(mdate.group(1)), int(mdate.group(2)),
+                                           int(mdate.group(3)))
+            recent = other_date is None or (today - other_date).days <= 14
+            # 지역이 다르면 별도 글, 모음 시리즈·마감 지난 재모집은 경고로 낮춘다
+            other_city = best[1].get("city", "") or ""
+            if city and other_city and not (set(city.split("·")) & set(other_city.split("·"))):
+                recent = False
+            if "모음" in title and "모음" in (best[1].get("title") or ""):
+                recent = False
+            md = re.search(r"\((\d{1,2})/(\d{1,2})\s*마감\)", best[1].get("title") or "")
+            if md:
+                try:
+                    if datetime.date(today.year, int(md.group(1)), int(md.group(2))) < today:
+                        recent = False
+                except ValueError:
+                    pass
+            msg = (f"제목 유사도 {best[0]:.2f}: {best[1].get('id', '?')} "
+                   f"{(best[1].get('title') or '')[:40]}")
+            if recent:
+                fail("DUP_TITLE", msg)
+            else:
+                warn("DUP_TITLE_OLD", msg + " (재모집 여부 확인)")
+        elif best[0] >= 0.5 and best[1] is not None:
+            o_body = tokens((best[1].get("body", "") or "")[:300])
+            body_sim = jaccard(body_tokens, o_body)
+            if body_sim >= 0.5:
+                warn("DUP_BODY", f"제목 {best[0]:.2f}·본문 {body_sim:.2f} 유사: "
+                                 f"{best[1].get('id', '?')} {(best[1].get('title') or '')[:40]}")
+    return issues
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="순광 1단계 기계 린터")
+    ap.add_argument("--ids", help="검사할 id (쉼표 구분, 끝자리 가능)")
+    ap.add_argument("--all", action="store_true", help="전체 글 검사 (마감 검사 생략)")
+    args = ap.parse_args()
+
+    latest = json.loads((ROOT / "latest.json").read_text(encoding="utf-8"))
+    posts = latest.get("posts", [])
+    if args.ids:
+        wanted = [s.strip() for s in args.ids.split(",") if s.strip()]
+        targets = [p for p in posts
+                   if any(p.get("id", "") == w or p.get("id", "").endswith("-" + w)
+                          for w in wanted)]
+    elif args.all:
+        targets = posts
+    else:
+        targets = [p for p in posts if not p.get("published") and not p.get("deleted_at")]
+
+    if not targets:
+        print("검사 대상 없음")
+        return 0
+
+    corpus = load_corpus({p.get("id") for p in targets})
+    today = datetime.date.today()
+    fail_count = warn_count = 0
+
+    # 여수 비율 (배치 단위): 예외 게시판 제외 여수 건수
+    yeosu = [p for p in targets
+             if "여수" in (p.get("city") or "")
+             and (p.get("board") or "").replace("💼 ", "") not in YEOSU_EXEMPT_BOARDS
+             and "주간 정리" not in (p.get("title") or "")]
+    if len(yeosu) > 1:
+        print(f"WARN [배치] YEOSU_RATIO 여수 핵심 외 {len(yeosu)}건 — 하루 0~1건 기준 확인")
+        warn_count += 1
+
+    for post in targets:
+        issues = check_post(post, corpus, today, check_deadline=not args.all)
+        fails = [i for i in issues if i[0] == "FAIL"]
+        warns = [i for i in issues if i[0] == "WARN"]
+        fail_count += len(fails)
+        warn_count += len(warns)
+        status = "FAIL" if fails else ("WARN" if warns else "PASS")
+        print(f"{status} {post.get('id')} [{post.get('board')}] {(post.get('title') or '')[:50]}")
+        for sev, rule, msg in issues:
+            print(f"  {sev} {rule}: {msg}")
+
+    print(f"결과: 대상 {len(targets)}건, FAIL {fail_count}건, WARN {warn_count}건")
+    if fail_count:
+        print("1단계 미통과: 보완 전 게시 금지. 통과 건만 2단계 LLM 검수로 넘길 것.")
+        return 1
+    print("1단계 통과: 2단계 LLM 검수(지역 적합성·문맥·어조)로 넘길 것.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
