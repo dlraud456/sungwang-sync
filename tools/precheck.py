@@ -29,6 +29,12 @@ PRIVATE_FACILITY = ["어린이집", "요양원", "복지관", "지역아동센�
 PROMO_PATTERNS = ["시장 동정", "군수 동정", "치적", "준공식", "수상", "기탁", "최종 합격자 발표"]
 ACCIDENT_WORDS = ["사망", "사고", "부고", "재난", "주의보", "특보"]
 YEOSU_EXEMPT_BOARDS = {"마트·할인·생활혜택", "공공일자리·교육", "대기업·공기업"}
+# 근교(타 시도) 예외는 동네 축제·영화·신규오픈 게시판에만 (GUIDE §2 타 권역 수집 금지 · §4 ⑥)
+NEARBY_CITY_WORDS = ["진주", "남원", "구례", "하동", "고흥", "사천", "남해", "보성", "벌교"]
+NEARBY_OK_BOARDS = {"동네 축제·영화·신규오픈"}
+# 기계적 복붙 마무리 (GUIDE §3 본문 서식·말투 4원칙 3항)
+STOCK_CLOSINGS = ["어떠세요? 도움이 되셨다면", "좋아요로 알려주세요"]
+OLD_QNA_MARK = "수다방]에 편하게"
 
 
 def norm_text(s: str) -> str:
@@ -151,13 +157,32 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if "출처:" not in body and "동네 알바" not in board and "인스타" not in source:
         fail("SOURCE_MISSING", "출처: 줄 없음")
 
-    # 고정 하단·좋아요 (경고 수준: 보완 가능)
+    # 고정 하단·마무리 문구 (경고 수준: 보완 가능)
     if board in {"지원금·복지", "공공일자리·교육", "대기업·공기업"}:
         if "지원 자격이나 서류 준비가 헷갈리시면" not in body:
             warn("FOOTER_MISSING", "고정 하단 2줄 없음")
-    if board not in {"동네 알바·단기"} and "좋아요" not in body:
-        if not any(w in title + body for w in ACCIDENT_WORDS):
-            warn("LIKE_MISSING", "참여 질문+좋아요 유도 문구 없음")
+    for pat in STOCK_CLOSINGS:
+        if pat in body:
+            warn("STOCK_CLOSING",
+                 f"기계적 복붙 마무리 문구: {pat} — 글 내용에 맞는 1줄로 교체")
+            break
+
+    # 본문 서식 (GUIDE §3 본문 서식·말투 4원칙 · 2026-12-17)
+    if "**" in body:
+        fail("MARKDOWN_BOLD",
+             f"본문에 별표(**) {body.count('**')}곳 — 당근은 마크다운을 렌더링하지 않아 그대로 노출")
+    if re.search(r"^\s{0,3}#{1,6}\s", body, re.M):
+        fail("MARKDOWN_HEADING", "본문에 # 헤딩 표기 — 게시판에서 그대로 노출")
+    if re.search(r"^\s*-{3,}\s*$", body, re.M):
+        fail("MARKDOWN_RULE", "본문에 --- 구분선 — 게시판에서 그대로 노출")
+    if OLD_QNA_MARK in body:
+        fail("OLD_QNA_BOARD",
+             "질문 안내가 옛 게시판 표기([📰 동네 뉴스·수다방]) — [🙋 동네 Q&A]로 교체")
+    if board not in NEARBY_OK_BOARDS and city:
+        near = [w for w in NEARBY_CITY_WORDS if w in city]
+        if near:
+            fail("OUT_OF_AREA",
+                 f"타 권역({near[0]}) 글 — 근교는 🎉 축제·행사에만 허용(GUIDE §2 타 권역 수집 금지)")
 
     # 금지·제외 항목
     text_all = title + " " + body
