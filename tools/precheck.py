@@ -8,7 +8,9 @@ FAIL이 있으면 게시하지 말고 보완한다. 통과한 건만 2단계 LLM
 문체 상시 규칙(GUIDE §3 「문체 상시 규칙」, 2026-12-17)은 모두 WARN으로 잡는다 —
 해요체 3문장 연속(STYLE_ENDING_RUN)·금지 상투구(STYLE_STOCK_PHRASE)·피동 면책문
 (STYLE_PASSIVE)·메타 예고 멘트(STYLE_META)·`A, B, 그리고 C` 병렬(STYLE_PARALLEL).
-`~합니다`·`~입니다` 혼용 자체는 잡지 않는다(옛 `~해요` 단일 어미 규칙은 폐기).
+2026-12-17 고구마 점검 반영분도 WARN이다 — 행정어(STYLE_ADMIN_TERM)·완곡투
+(STYLE_SOFT_ADVICE)·공장식/포괄 도입부(STYLE_FORMULA_INTRO)·기계적 복붙 마무리
+(STOCK_CLOSING). `~합니다`·`~입니다` 혼용 자체는 잡지 않는다(옛 `~해요` 단일 어미 규칙은 폐기).
 
 사용법:
   python3 tools/precheck.py                 # 미게시 초안 전체
@@ -37,8 +39,35 @@ YEOSU_EXEMPT_BOARDS = {"마트·할인·생활혜택", "공공일자리·교육"
 # 근교(타 시도) 예외는 동네 축제·영화·신규오픈 게시판에만 (GUIDE §2 타 권역 수집 금지 · §4 ⑥)
 NEARBY_CITY_WORDS = ["진주", "남원", "구례", "하동", "고흥", "사천", "남해", "보성", "벌교"]
 NEARBY_OK_BOARDS = {"동네 축제·영화·신규오픈"}
-# 기계적 복붙 마무리 (GUIDE §3 본문 서식·말투 4원칙 3항)
+# 기계적 복붙 마무리 (GUIDE §3 본문 서식·말투 4원칙 3항 · 2026-12-17 고구마 점검 반영)
 STOCK_CLOSINGS = ["어떠세요? 도움이 되셨다면", "좋아요로 알려주세요"]
+STOCK_CLOSING_PATTERNS = [
+    r"어떠세요\??\s*도움이 되셨다면",
+    r"도움이 되셨다면\s*좋아요\s*공감",
+    r"어느 걸 먼저 챙기실 계획인가요",
+    r"(?:계시면|있으시면|되시면)\s*알려\s*주세요",
+]
+# 행정어 → 생활어 치환 (GUIDE §3 4원칙 2항 · 2026-12-17 고구마 점검 반영) — WARN
+ADMIN_TERM_PATTERNS = [
+    ("주민등록상 주소", r"주민등록상\s*주소"),
+    ("현장근무에 지장이 없는", r"현장\s*근무에\s*지장이\s*없"),
+    ("전자우편", r"전자\s*우편"),
+    ("도서 지역", r"도서\s*지역"),
+    ("관내 위탁의료기관", r"관내\s*위탁\s*의료기관"),
+    ("유경험자 우대", r"유경험자"),
+]
+# 완곡투 금지 (GUIDE §3 문체 상시 규칙 4항 · 2026-12-17 고구마 점검 반영) — WARN
+SOFT_ADVICE_PATTERNS = [
+    ("살펴보는 게 좋거든요", r"살펴보\S*\s*(?:게|것이)\s*좋거든요"),
+    ("권해드려요", r"권해\s*드려요|권해\s*드립니다"),
+]
+# 공장식·포괄 도입부 (GUIDE §3 문체 상시 규칙 2항 · 2026-12-17 고구마 점검 반영) — WARN, 첫 줄에서만 잡음
+FORMULA_INTRO_PATTERNS = [
+    ("~라면 꼭 확인해 두세요", r"(?:라면|다면)\s*꼭\s*확인해\s*(?:두|보)세요"),
+    ("고민 많으시죠", r"고민\s*많으시죠"),
+    ("궁금해지죠", r"궁금해지죠"),
+    ("고개를 갸웃", r"고개를\s*갸웃"),
+]
 OLD_QNA_MARK = "수다방]에 편하게"
 
 # 문체 상시 규칙 (GUIDE §3 「문체 상시 규칙」 · 2026-12-17 사용자 확정) — 모두 WARN
@@ -83,6 +112,12 @@ def ending_runs(body: str) -> list:
             else:
                 run = []
     return runs
+
+
+def opening_text(body: str, lines: int = 3) -> str:
+    """본문 첫 비어 있지 않은 줄(lines개)만 묶는다 — 도입부 패턴 검사용."""
+    picked = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    return "\n".join(picked[:lines])
 
 
 def tokens(s: str) -> set:
@@ -205,11 +240,16 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if board in {"지원금·복지", "공공일자리·교육", "대기업·공기업"}:
         if "지원 자격이나 서류 준비가 헷갈리시면" not in body:
             warn("FOOTER_MISSING", "고정 하단 2줄 없음")
-    for pat in STOCK_CLOSINGS:
-        if pat in body:
-            warn("STOCK_CLOSING",
-                 f"기계적 복붙 마무리 문구: {pat} — 글 내용에 맞는 1줄로 교체")
-            break
+    stock_hit = next((pat for pat in STOCK_CLOSINGS if pat in body), None)
+    if stock_hit is None:
+        for pat in STOCK_CLOSING_PATTERNS:
+            m_close = re.search(pat, body)
+            if m_close:
+                stock_hit = m_close.group(0)[:30]
+                break
+    if stock_hit:
+        warn("STOCK_CLOSING",
+             f"기계적 복붙 마무리 문구: {stock_hit} — 글 내용에 맞는 1줄로 교체")
 
     # 본문 서식 (GUIDE §3 본문 서식·말투 4원칙 · 2026-12-17)
     if "**" in body:
@@ -242,6 +282,22 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
         warn("STYLE_META", f"메타 예고·해설 멘트: {', '.join(hit_meta[:2])} — 지우고 본론부터")
     if re.search(r"\S+,\s*\S+,\s*그리고\s", body):
         warn("STYLE_PARALLEL", "`A, B, 그리고 C` 영어식 병렬 — 항목별 줄바꿈으로")
+
+    # 2026-12-17 고구마 점검 반영분 (GUIDE §3 4원칙 2~3항·문체 상시 규칙 2·4항 — WARN)
+    scan_text = title + "\n" + body
+    hit_admin = [label for label, pat in ADMIN_TERM_PATTERNS if re.search(pat, scan_text)]
+    if hit_admin:
+        warn("STYLE_ADMIN_TERM",
+             f"행정어 {len(hit_admin)}종: {', '.join(hit_admin[:3])} — 생활어로 치환(§3 4원칙 2항)")
+    hit_soft = [label for label, pat in SOFT_ADVICE_PATTERNS if re.search(pat, body)]
+    if hit_soft:
+        warn("STYLE_SOFT_ADVICE",
+             f"완곡투 {len(hit_soft)}종: {', '.join(hit_soft[:2])} — ~부터 확인해 보세요처럼 바로 권하기")
+    head = opening_text(body)
+    hit_intro = [label for label, pat in FORMULA_INTRO_PATTERNS if re.search(pat, head)]
+    if hit_intro:
+        warn("STYLE_FORMULA_INTRO",
+             f"공장식·포괄 도입부: {', '.join(hit_intro[:2])} — 첫 1~2줄에 핵심 숫자·조건·대상 제시")
     if board not in NEARBY_OK_BOARDS and city:
         near = [w for w in NEARBY_CITY_WORDS if w in city]
         if near:
