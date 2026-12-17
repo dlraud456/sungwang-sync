@@ -12,6 +12,10 @@ FAIL이 있으면 게시하지 말고 보완한다. 통과한 건만 2단계 LLM
 (STYLE_SOFT_ADVICE)·공장식/포괄 도입부(STYLE_FORMULA_INTRO)·기계적 복붙 마무리
 (STOCK_CLOSING). `~합니다`·`~입니다` 혼용 자체는 잡지 않는다(옛 `~해요` 단일 어미 규칙은 폐기).
 
+2026-12-18 벤치마킹 반영분(GUIDE §3 문체 상시 규칙 2항·§5-13) — 정보 글 첫 3줄
+결론 요약은 SUMMARY_3LINES(WARN)으로 잡고, `🙋 동네 Q&A` 질문 글은 정보 글이
+아니라 출처 줄 검사(SOURCE_MISSING)에서 제외한다.
+
 사용법:
   python3 tools/precheck.py                 # 미게시 초안 전체
   python3 tools/precheck.py --ids 541,542   # id 끝자리/전체 id 지정
@@ -69,6 +73,21 @@ FORMULA_INTRO_PATTERNS = [
     ("고개를 갸웃", r"고개를\s*갸웃"),
 ]
 OLD_QNA_MARK = "수다방]에 편하게"
+
+# 첫 3줄 결론 요약 (GUIDE §3 문체 상시 규칙 2항 · 2026-12-18 벤치마킹 채택안 5) — WARN
+# 대상·금액·마감 중 2개 이상이 본문 첫 3줄에 있어야 한다.
+INFO_BOARDS = {"지원금·복지", "공공일자리·교육", "대기업·공기업", "동네 알바·단기"}
+QNA_BOARDS = {"동네 Q&A"}
+SUMMARY_DATE = re.compile(
+    r"\d{1,2}\s*/\s*\d{1,2}|\d{1,2}\.\s*\d{1,2}|마감|까지|접수|오늘|내일|선착순"
+)
+SUMMARY_MONEY = re.compile(r"\d[\d,]*\s*(?:만\s*원|천\s*원|원)|시급|일급|월급|연봉|급여|수당")
+SUMMARY_TARGET = re.compile(
+    r"대상|가구|세대|명|나이|학년|주민|근로|사업자|아이|자녀|어르신|청년|학생|주부|장애|보호자|부모"
+    r"|뽑|모집|채용|신청"
+)
+# 요약 판정에서 필드 줄(📅·✅·💰·📍·👉)은 문장이 아니므로 첫 문장 판정에서 건너뛴다
+FIELD_PREFIX = re.compile(r"^\s*[📅✅💰📍👉]")
 
 # 문체 상시 규칙 (GUIDE §3 「문체 상시 규칙」 · 2026-12-17 사용자 확정) — 모두 WARN
 # 옛 `~해요` 단일 어미 규칙은 폐기됐으므로 `~합니다`·`~입니다` 혼용 자체는 잡지 않는다.
@@ -153,7 +172,8 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     issues = []  # (severity, rule, message)
     title = post.get("title", "") or ""
     body = post.get("body", "") or ""
-    board = (post.get("board", "") or "").replace("💼 ", "")
+    board = (post.get("board", "") or "").replace("💼 ", "").replace("🙋 ", "")
+    is_qna = board in QNA_BOARDS
     city = post.get("city", "") or ""
     source = post.get("source", "") or ""
 
@@ -233,7 +253,8 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
             warn("WEEKDAY_MISSING", f"기간 날짜에 요일 병기 없음: {ln.strip()[:50]}")
 
     # 출처 줄
-    if "출처:" not in body and "동네 알바" not in board and "인스타" not in source:
+    if "출처:" not in body and "동네 알바" not in board and "인스타" not in source \
+            and not is_qna:
         fail("SOURCE_MISSING", "출처: 줄 없음")
 
     # 고정 하단·마무리 문구 (경고 수준: 보완 가능)
@@ -298,6 +319,27 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if hit_intro:
         warn("STYLE_FORMULA_INTRO",
              f"공장식·포괄 도입부: {', '.join(hit_intro[:2])} — 첫 1~2줄에 핵심 숫자·조건·대상 제시")
+    # 첫 3줄 결론 요약 (GUIDE §3 문체 상시 규칙 2항 · §5-13) — WARN
+    if board in INFO_BOARDS:
+        lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+        head3 = "\n".join(lines[:3])
+        first_prose = next((ln for ln in lines if not FIELD_PREFIX.match(ln)), "")
+
+        def summary_hits(text):
+            return [
+                ("마감", bool(SUMMARY_DATE.search(text))),
+                ("금액·급여", bool(SUMMARY_MONEY.search(text))),
+                ("대상", bool(SUMMARY_TARGET.search(text))),
+            ]
+
+        head_hits = summary_hits(head3)
+        prose_hits = summary_hits(first_prose)
+        if sum(ok for _, ok in head_hits) < 2 or not any(ok for _, ok in prose_hits):
+            missing = [name for name, ok in head_hits if not ok]
+            warn("SUMMARY_3LINES",
+                 "첫 3줄 결론 요약 미검출"
+                 f"({'·'.join(missing) or '첫 문장'} 빠짐) — 대상·금액·마감 3문장으로 시작")
+
     if board not in NEARBY_OK_BOARDS and city:
         near = [w for w in NEARBY_CITY_WORDS if w in city]
         if near:
