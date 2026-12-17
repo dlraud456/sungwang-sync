@@ -5,6 +5,11 @@ GUIDE.md §5 체크리스트 중 기계 판정 가능한 항목과 중복 판정
 FAIL이 있으면 게시하지 말고 보완한다. 통과한 건만 2단계 LLM 검수
 (지역 적합성·문맥·어조)로 넘긴다.
 
+문체 상시 규칙(GUIDE §3 「문체 상시 규칙」, 2026-12-17)은 모두 WARN으로 잡는다 —
+해요체 3문장 연속(STYLE_ENDING_RUN)·금지 상투구(STYLE_STOCK_PHRASE)·피동 면책문
+(STYLE_PASSIVE)·메타 예고 멘트(STYLE_META)·`A, B, 그리고 C` 병렬(STYLE_PARALLEL).
+`~합니다`·`~입니다` 혼용 자체는 잡지 않는다(옛 `~해요` 단일 어미 규칙은 폐기).
+
 사용법:
   python3 tools/precheck.py                 # 미게시 초안 전체
   python3 tools/precheck.py --ids 541,542   # id 끝자리/전체 id 지정
@@ -36,9 +41,48 @@ NEARBY_OK_BOARDS = {"동네 축제·영화·신규오픈"}
 STOCK_CLOSINGS = ["어떠세요? 도움이 되셨다면", "좋아요로 알려주세요"]
 OLD_QNA_MARK = "수다방]에 편하게"
 
+# 문체 상시 규칙 (GUIDE §3 「문체 상시 규칙」 · 2026-12-17 사용자 확정) — 모두 WARN
+# 옛 `~해요` 단일 어미 규칙은 폐기됐으므로 `~합니다`·`~입니다` 혼용 자체는 잡지 않는다.
+BANNED_PHRASES = ["편이 좋아요", "편이 안전해요", "하는 것도 방법이에요", "라는 이유만으로",
+                  "경우에 해당해요", "때 의미가 있어요", "진행하고 있어요", "도움이 될 거예요"]
+PASSIVE_PATTERNS = ["안내되고 있", "알려져 있", "확인되지 않았", "되어집니다", "여겨집니다"]
+META_PATTERNS = ["살펴볼게요", "살펴보겠습니다", "먼저 볼 세 가지", "결론은 하나",
+                 "가장 중요한 대목", "정리해 봤어요", "아래에서 정리", "정리해 보면"]
+# 해요체 단조 판정: 문장이 예요/어요/해요로 끝나면 같은 어미, 거든요·죠·격식체·의문문이면 리듬이 바뀜
+MONO_END = ("예요", "이에요", "어요", "아요", "해요", "여요", "되요", "줘요", "할게요", "래요")
+BREAK_END = ("거든요", "죠", "지요", "네요", "는데요", "습니다", "입니다", "ㅂ니다", "입니다")
+# 항목 머리(이모지·불릿)로 시작하는 줄은 필드 나열이라 어미 리듬 판정에서 제외
+FIELD_LINE = re.compile(r"^\s*(?:[-•▶※]|[①-⑩]|[📅✅💰📍👉📌⚠🛒🏪🎉📰👋💼🏭🧑💼🙋📸💡🔎])")
+
 
 def norm_text(s: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]+", " ", (s or "").lower()).strip()
+
+
+def ending_runs(body: str) -> list:
+    """해요체(`~예요/~어요/~해요`)가 3문장 이상 연속된 구간을 찾는다."""
+    runs, run = [], []
+    for line in body.splitlines():
+        if not line.strip() or FIELD_LINE.match(line):
+            run = []
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+", line.strip()):
+            s = sent.strip()
+            if len(s) < 6:
+                continue
+            if s.endswith(("?", "!")):
+                run = []
+                continue
+            core = s.rstrip(".~ ").strip()
+            if core.endswith(BREAK_END):
+                run = []
+            elif core.endswith(MONO_END):
+                run.append(s)
+                if len(run) == 3:
+                    runs.append(run[:])
+            else:
+                run = []
+    return runs
 
 
 def tokens(s: str) -> set:
@@ -178,6 +222,26 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if OLD_QNA_MARK in body:
         fail("OLD_QNA_BOARD",
              "질문 안내가 옛 게시판 표기([📰 동네 뉴스·수다방]) — [🙋 동네 Q&A]로 교체")
+
+    # 문체 상시 규칙 (GUIDE §3 「문체 상시 규칙」 — WARN, 2단계 LLM 검수에서 판단)
+    runs = ending_runs(body)
+    if runs:
+        warn("STYLE_ENDING_RUN",
+             f"해요체 3문장 연속 {len(runs)}곳 — 문장 단위로 ~합니다/~거든요/~죠 섞기: "
+             f"{runs[0][0][:30]}")
+    hit_phrases = [p for p in BANNED_PHRASES if p in body]
+    if hit_phrases:
+        warn("STYLE_STOCK_PHRASE",
+             f"금지 상투구 {len(hit_phrases)}종: {', '.join(hit_phrases[:3])} — 바로 권하는 말로 교체")
+    hit_passive = [p for p in PASSIVE_PATTERNS if p in body]
+    if hit_passive:
+        warn("STYLE_PASSIVE",
+             f"피동 면책문 의심: {', '.join(hit_passive[:2])} — 능동형 직설로 교체")
+    hit_meta = [p for p in META_PATTERNS if p in body]
+    if hit_meta:
+        warn("STYLE_META", f"메타 예고·해설 멘트: {', '.join(hit_meta[:2])} — 지우고 본론부터")
+    if re.search(r"\S+,\s*\S+,\s*그리고\s", body):
+        warn("STYLE_PARALLEL", "`A, B, 그리고 C` 영어식 병렬 — 항목별 줄바꿈으로")
     if board not in NEARBY_OK_BOARDS and city:
         near = [w for w in NEARBY_CITY_WORDS if w in city]
         if near:
