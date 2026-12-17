@@ -82,6 +82,20 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if len(title) > 50:
         fail("TITLE_LEN", f"제목 {len(title)}자 > 50자")
 
+    # 제목 말머리 [금액/지역] (GUIDE §3, 2026-12-17 개정)
+    # 금액이 본문 💰 줄에 있는데 제목이 [지역]만이면 경고한다.
+    # 금액 미정·공고별 상이한 모음은 예외라 FAIL이 아닌 WARN으로 둔다.
+    if board in {"지원금·복지", "공공일자리·교육", "대기업·공기업", "동네 알바·단기"} \
+            and "모음" not in title:
+        m_prefix = re.match(r"\[([^\]]+)\]", title)
+        prefix = m_prefix.group(1) if m_prefix else ""
+        has_amount_prefix = "/" in prefix and bool(re.search(r"\d.*원", prefix))
+        money_text = " ".join(ln for ln in body.splitlines() if "💰" in ln)
+        amounts = re.findall(r"\d[\d,]*\s*(?:만원|천원|원)", money_text)
+        if amounts and not has_amount_prefix:
+            warn("TITLE_AMOUNT_PREFIX",
+                 f"본문에 금액({amounts[0]})이 있는데 제목이 [금액/지역] 형식이 아님: [{prefix}]")
+
     # 제목 마감일 vs 본문, 마감 경과
     m = re.search(r"\((\d{1,2})/(\d{1,2})\s*(마감|접수)\)", title)
     if m:
