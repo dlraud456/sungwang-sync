@@ -1664,7 +1664,9 @@
     "2026-12-18-591",
     "2026-12-18-592",
     "2026-12-18-587",
-    "2026-12-17-584"
+    "2026-12-17-584",
+    "2026-12-18-593",
+    "2026-12-18-595"
   ],
   "posts": [
     {
@@ -4111,9 +4113,9 @@
     {
       "board": "동네 축제·영화·신규오픈",
       "id": "2026-12-18-588",
-      "published_at": "2026-12-18T12:15:00+09:00",
-      "title": "[이번 주 축제 모음] 순천·광양·여수 주말 가볼만한 곳·행사 정리 (12/18)",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%A3%BC%EB%A7%90-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EA%B3%B3%ED%96%89%EC%82%AC-%EC%A0%95%EB%A6%AC-1218-PBzx1RVP"
+      "published_at": "2026-12-18T15:58:00+09:00",
+      "title": "[이번 주 축제 모음] 순천·광양·여수 주말 행사 8건 정리 (12/18)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%A3%BC%EB%A7%90-%ED%96%89%EC%82%AC-8%EA%B1%B4-%EC%A0%95%EB%A6%AC-1218-AqqMol4A"
     },
     {
       "board": "마트·할인·생활혜택",
@@ -4156,8 +4158,24 @@
       "published_at": "2026-12-18T15:25:00+09:00",
       "title": "[시급 10,900원/광양] 포스코휴먼스 연말정산 계약직 7명 (12/27 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%8B%9C%EA%B8%89-10900%EC%9B%90%EA%B4%91%EC%96%91-%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%9C%B4%EB%A8%BC%EC%8A%A4-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EA%B3%84%EC%95%BD%EC%A7%81-7%EB%AA%85-1227-%EB%A7%88%EA%B0%90-AROb6JQP"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-18-593",
+      "note": "축제 모음 8건 합본에 포함 게시",
+      "published_at": "2026-12-18T15:58:00+09:00",
+      "title": "[순천] 정유재란 역사 탐방 무료 50명 선착순 (12/20 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%A3%BC%EB%A7%90-%ED%96%89%EC%82%AC-8%EA%B1%B4-%EC%A0%95%EB%A6%AC-1218-AqqMol4A"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-18-595",
+      "note": "축제 모음 8건 합본에 포함 게시",
+      "published_at": "2026-12-18T15:58:00+09:00",
+      "title": "[남원] 예촌 야광놀이터 빛 전시·만들기 체험 (12/27 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%A3%BC%EB%A7%90-%ED%96%89%EC%82%AC-8%EA%B1%B4-%EC%A0%95%EB%A6%AC-1218-AqqMol4A"
     }
   ],
-  "total_count": 346,
+  "total_count": 348,
   "updated_at": "2026-12-18T15:25:00+09:00"
 }
