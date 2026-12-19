@@ -1670,7 +1670,9 @@
     "2026-12-18-593",
     "2026-12-18-595",
     "2026-12-18-596",
-    "2026-12-18-597"
+    "2026-12-18-597",
+    "2026-12-16-561",
+    "2026-12-18-598"
   ],
   "posts": [
     {
@@ -4192,8 +4194,22 @@
       "published_at": "2026-12-19T09:26:00+09:00",
       "title": "[12/19 마감] 순천·광양·여수 일자리·혜택 모음",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1219-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%AC%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-P1X44RBA"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-16-561",
+      "published_at": "2026-12-19T11:52:00+09:00",
+      "title": "[일 85,600원/여수] 공공산림가꾸기 조사단 1명 재공고 (12/23 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%BC-85600%EC%9B%90%EC%97%AC%EC%88%98-%EA%B3%B5%EA%B3%B5%EC%82%B0%EB%A6%BC%EA%B0%80%EA%BE%B8%EA%B8%B0-%EC%A1%B0%EC%82%AC%EB%8B%A8-1%EB%AA%85-%EC%9E%AC%EA%B3%B5%EA%B3%A0-1223-%EB%A7%88%EA%B0%90-P2n3DwnP"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-18-598",
+      "published_at": "2026-12-19T11:52:00+09:00",
+      "title": "[월 138만원/광양] 상수도 민간검침원 1명 재공고 (12/23 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9B%94-138%EB%A7%8C%EC%9B%90%EA%B4%91%EC%96%91-%EC%83%81%EC%88%98%EB%8F%84-%EB%AF%BC%EA%B0%84%EA%B2%80%EC%B9%A8%EC%9B%90-1%EB%AA%85-%EC%9E%AC%EA%B3%B5%EA%B3%A0-1223-%EB%A7%88%EA%B0%90-AqqMbWMA"
     }
   ],
-  "total_count": 350,
+  "total_count": 352,
   "updated_at": "2026-12-19T09:26:00+09:00"
 }
