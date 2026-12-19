@@ -1,4 +1,17 @@
-# 2026-12-20 블로그 공개 전 검수 결과 — 3편 모두 통과 (4차 최종 재검수)
+# 2026-12-20 블로그 공개 전 검수 결과 — 01·02편 1차 검수(REVIEW_PRE) PASS 대기 중 (special pass 유지)
+
+- **갱신 일시**: 2026-12-19 14:54 (KST)
+- **원고 최신 커밋**: `d30558c` (`01-newborn-special-loan.md`·`02-national-scholarship.md` 수정) · `REVIEW_PRE.md` 최신 커밋: `862e2d6` (2026-12-19 14:50~14:51 KST)
+- **2단계 검수 게이트 상태**:
+  - `01-newborn-special-loan.md` (`d30558c`): **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`862e2d6`에서 14:50 KST `REVISE` 판정 → 2차 최종 검수 보류)
+  - `02-national-scholarship.md` (`d30558c`): **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`862e2d6`에서 14:51 KST `REVISE` 판정 → 2차 최종 검수 보류)
+  - `special-senior-jobs.md` (`c770cc8`, 변경 없음): **pass** 유지
+
+---
+
+## 직전 4차 최종 재검수 기록 (`c770cc8` 기준, 2026-12-19 07:44 KST)
+
+> 아래는 `d30558c` 수정 이전 원고(`c770cc8`)에 대한 2차 검수 기록입니다. `01`·`02`편은 `d30558c`로 수정되었으므로, `REVIEW_PRE.md`에서 `PASS`를 받은 뒤 2차 최종 검수를 다시 진행합니다.
 
 - **검수 일시**: 2026-12-19 07:44 (KST)
 - **기준 문서**: `blog-drafts/GUIDE.md` (커밋 `af95ada3449f23d3006a08f06103275c8f48ad34`, 12/18 Top10 채택안 5개·§10 강화·부록 10항 밑줄 강조 규칙 반영본)
