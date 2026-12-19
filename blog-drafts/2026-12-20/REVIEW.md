@@ -1,11 +1,11 @@
 # 2026-12-20 블로그 공개 전 검수 결과 — 1편 검수 통과 (2편 1차 PASS 대기 중 · 특별편 pass 유지)
 
-- **검수 일시**: 2026-12-20 04:58 (KST)
+- **검수 일시**: 2026-12-20 08:53 (KST) (1편 04:58 검수 완료 · 2편 `a3cdf10` 보류 반영)
 - **기준 문서**: `blog-drafts/GUIDE.md` (커밋 `2e972dd3b9a8c893fdbc246a539e2bf057fa3773`, 12/18 Top10 채택안 5개·§10 강화·부록 10항 밑줄 경계 기준 반영본)
-- **대상**: `01-newborn-special-loan.md`(커밋 `6746138`, 이번 2차 최종 검수 대상) · `factcheck.md` · `blog-research/2026-12-20.md` · `images/` 4장(`01-thumb.png`·`01-body1~3.png`)
-- **2단계 검수 게이트 상태 (REVIEW_PRE.md 최신 기록 `4f25c35`, 2026-12-20 04:49~04:50 KST 기준)**:
-  - `01-newborn-special-loan.md` (`6746138`): 1차 검수(REVIEW_PRE.md) **PASS** → 이번 2차 최종 검수 **pass**
-  - `02-national-scholarship.md` (`3844075`): **1차 검수(REVIEW_PRE.md) PASS 대기 중 (4f25c35 기준 REVISE)** → 2차 최종 검수 보류
+- **대상**: `01-newborn-special-loan.md`(커밋 `6746138`, 2차 최종 검수 완료) · `factcheck.md` · `blog-research/2026-12-20.md` · `images/` 4장(`01-thumb.png`·`01-body1~3.png`)
+- **2단계 검수 게이트 상태 (REVIEW_PRE.md 최신 기록 `a485d08` / `4f25c35`, 2026-12-20 04:49~04:50 KST 기준)**:
+  - `01-newborn-special-loan.md` (`6746138`): 1차 검수(REVIEW_PRE.md) **PASS** → 2차 최종 검수 **pass**
+  - `02-national-scholarship.md` (`a3cdf10`, 직전 `3844075` 수정본): **1차 검수(REVIEW_PRE.md) PASS 대기 중 (`a3cdf10`에 대한 1차 검수 결과 미기록 · 직전 `3844075` REVISE)** → 2차 최종 검수 보류
   - `special-senior-jobs.md` (`c770cc8`, 변경 없음): 기존 2차 검수 **pass** 유지
 - **린터**: `python3 tools/lint_blog_style.py blog-drafts/2026-12-20/01-newborn-special-loan.md` **0건** · `--strict` **0건** — 0건이어도 아래 문장 단위 대조 필수. (참고: 폴더 단위 `--strict` 실행은 원고 3편 모두 0건이고, 검수 기록 파일 `REVIEW_PRE.md`만 긴 문장 4건으로 잡힘 — 원고 아님)
 - **분량**: 공백 제외 **2,554자** (밑줄 태그 포함 2,582자) — 기준 2,000자 이상, 여유 554자
@@ -108,9 +108,9 @@
 
 ## 2편: 국가장학금 1차 1월 7일 18시, 서류는 14일까지 — 2차 최종 검수 보류
 
-- **상태**: **1차 검수(REVIEW_PRE.md) PASS 대기 중 (4f25c35 기준 REVISE)**
-- **근거**: `REVIEW_PRE.md` 최신 기록(`4f25c35`, 2026-12-20 04:50 KST)이 `02-national-scholarship.md`(`3844075`)에 대해 REVISE 판정(하단 고지 1줄 통합·핵심 3줄 박스 강조 서식·수치형 소제목 지적). 2단계 검수 게이트 원칙상 1차 검수 PASS 전에는 2차 최종 검수를 진행하지 않는다.
-- **참고**: 직전 2차 검수 기록(`c770cc8` 기준 `pass`, 2026-12-19 07:44 KST)은 이후 `d30558c`·`31b1c79`·`3844075`로 원고가 수정되기 전 원고에 대한 것이므로 승계하지 않는다. `REVIEW_PRE.md`에서 PASS를 받은 뒤 2차 최종 검수를 다시 진행해야 한다.
+- **상태**: **1차 검수(REVIEW_PRE.md) PASS 대기 중 (`a3cdf10` 수정본 미검수 · 직전 `3844075` 기준 REVISE)**
+- **근거**: `a3cdf10`에서 `02-national-scholarship.md`가 수정되었으나, `REVIEW_PRE.md` 최신 기록(`a485d08`·`4f25c35`, 2026-12-20 04:50 KST)은 수정 전 `3844075` 기준 REVISE 판정 상태이며 `a3cdf10`에 대한 1차 검수 `PASS`가 아직 기록되지 않았다. 2단계 검수 게이트 원칙상 1차 검수 PASS 전에는 2차 최종 검수를 진행하지 않는다.
+- **참고**: 직전 2차 검수 기록(`c770cc8` 기준 `pass`, 2026-12-19 07:44 KST)은 이후 `d30558c`·`31b1c79`·`3844075`·`a3cdf10`으로 원고가 수정되기 전 원고에 대한 것이므로 승계하지 않는다. `REVIEW_PRE.md`에서 `a3cdf10` 이후 최신본 기준 PASS를 받은 뒤 2차 최종 검수를 다시 진행해야 한다.
 - 이번 검수에서는 2편 원고를 검수하지 않았고, `REVIEW_PRE.md`도 수정하지 않았다.
 
 ---
@@ -127,7 +127,7 @@
 | 편 | 파일 | 커밋 | 공백 제외(태그 제외) | 공백 제외(태그 포함) | §2~§7 | 부록 | 합산 | 판정 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | 1편 | `01-newborn-special-loan.md` | `6746138` | 2,554자 | 2,582자 | 0 | 0 | 0 | **pass** |
-| 2편 | `02-national-scholarship.md` | `3844075` | (검수 보류) | (검수 보류) | — | — | — | **보류 — 1차 검수(REVIEW_PRE.md) PASS 대기 중 (4f25c35 기준 REVISE)** |
+| 2편 | `02-national-scholarship.md` | `a3cdf10` | (검수 보류) | (검수 보류) | — | — | — | **보류 — 1차 검수(REVIEW_PRE.md) PASS 대기 중 (`a3cdf10` 미검수 · 직전 `3844075` REVISE)** |
 | 특별편 | `special-senior-jobs.md` | `c770cc8` | (변경 없음) | (변경 없음) | — | — | — | **기존 2차 검수 pass 유지** |
 
 - **린터**: 01편 기본 0건 · `--strict` 0건 (02·special 원고도 `--strict` 0건) — 즉시 revise 사유 없음
