@@ -1,10 +1,10 @@
 # 2026-12-20 블로그 공개 전 검수 결과 — 01·02편 1차 검수(REVIEW_PRE) PASS 대기 중 (special pass 유지)
 
-- **갱신 일시**: 2026-12-19 14:54 (KST)
-- **원고 최신 커밋**: `d30558c` (`01-newborn-special-loan.md`·`02-national-scholarship.md` 수정) · `REVIEW_PRE.md` 최신 커밋: `862e2d6` (2026-12-19 14:50~14:51 KST)
+- **갱신 일시**: 2026-12-19 16:53 (KST)
+- **원고 최신 커밋**: `31b1c79` (`01-newborn-special-loan.md`·`02-national-scholarship.md` 수정) · `REVIEW_PRE.md` 최신 커밋: `3e91e99` (2026-12-19 16:49~16:50 KST)
 - **2단계 검수 게이트 상태**:
-  - `01-newborn-special-loan.md` (`d30558c`): **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`862e2d6`에서 14:50 KST `REVISE` 판정 → 2차 최종 검수 보류)
-  - `02-national-scholarship.md` (`d30558c`): **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`862e2d6`에서 14:51 KST `REVISE` 판정 → 2차 최종 검수 보류)
+  - `01-newborn-special-loan.md` (`31b1c79`): **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`4dcb3a9`에서 `PASS`가 있었으나 `3e91e99` 16:49 KST 최신 기록이 `REVISE` 판정 → 2차 최종 검수 보류)
+  - `02-national-scholarship.md` (`31b1c79`): **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`4dcb3a9`에서 `PASS`가 있었으나 `3e91e99` 16:50 KST 최신 기록이 `REVISE` 판정 → 2차 최종 검수 보류)
   - `special-senior-jobs.md` (`c770cc8`, 변경 없음): **pass** 유지
 
 ---
