@@ -1681,7 +1681,10 @@
     "2026-12-19-600",
     "2026-12-19-601",
     "2026-12-19-602",
-    "2026-12-19-609"
+    "2026-12-19-609",
+    "2026-12-19-604",
+    "2026-12-19-605",
+    "2026-12-19-606"
   ],
   "posts": [
     {
@@ -4252,8 +4255,29 @@
       "published_at": "2026-12-19T15:46:00+09:00",
       "title": "[진주] 윈터익스프레스 철도문화공원 페스타 (12/20 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%A7%84%EC%A3%BC-%EC%9C%88%ED%84%B0%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-%EC%B2%A0%EB%8F%84%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90-%ED%8E%98%EC%8A%A4%ED%83%80-1220-%EB%A7%88%EA%B0%90-dlk7Y5YP"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-19-604",
+      "published_at": "2026-12-19T16:35:20+09:00",
+      "title": "[순천] 순천만국가정원 크리스마스 요술정원 (12/25 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%EC%88%9C%EC%B2%9C%EB%A7%8C%EA%B5%AD%EA%B0%80%EC%A0%95%EC%9B%90-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-%EC%9A%94%EC%88%A0%EC%A0%95%EC%9B%90-1225-%EB%A7%88%EA%B0%90-PMlyYNRA"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-19-605",
+      "published_at": "2026-12-19T16:37:40+09:00",
+      "title": "[진주] 익룡발자국전시관 메리 다이노마스 (12/31 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%A7%84%EC%A3%BC-%EC%9D%B5%EB%A3%A1%EB%B0%9C%EC%9E%90%EA%B5%AD%EC%A0%84%EC%8B%9C%EA%B4%80-%EB%A9%94%EB%A6%AC-%EB%8B%A4%EC%9D%B4%EB%85%B8%EB%A7%88%EC%8A%A4-1231-%EB%A7%88%EA%B0%90-AROxEmvP"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-19-606",
+      "published_at": "2026-12-19T16:39:49+09:00",
+      "title": "[사천] 시민대종 제야타종·레이저쇼 (12/31 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%82%AC%EC%B2%9C-%EC%8B%9C%EB%AF%BC%EB%8C%80%EC%A2%85-%EC%A0%9C%EC%95%BC%ED%83%80%EC%A2%85%EB%A0%88%EC%9D%B4%EC%8A%A4%EC%87%BC-1231-%EB%A7%88%EA%B0%90-daDLXQaP"
     }
   ],
-  "total_count": 357,
+  "total_count": 360,
   "updated_at": "2026-12-19T13:37:00+09:00"
 }
