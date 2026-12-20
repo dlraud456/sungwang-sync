@@ -23,7 +23,7 @@ for region,items in [("광양 하나로마트 본점",[("절임배추 10kg","32,
         w=d.textlength(price,font=F(72)); d.text((1010-w,yy-14),price,font=F(72),fill=(220,30,30)); yy+=112
     y+=345
 d.text((45,1005),"순광 소식통 · 전체 품목은 글에서!",font=F(42),fill=(120,60,0))
-img=img.convert("RGBA"); img.alpha_composite(emoji("🛒",120),(935,25))
+img=img.convert("RGBA"); img.alpha_composite(emoji("🛒",170),(880,5))
 img.convert("RGB").save("/home/hatch/workspace/sungwang-sync/images/sample/mart-card-big.png")
 # deadline big
 img=Image.new("RGB",(1080,1080),(25,25,35)); d=ImageDraw.Draw(img)
@@ -38,6 +38,6 @@ for name,val in rows:
     d.text((100,y+20),name,font=F(52),fill=(25,25,35))
     d.text((100,y+88),val,font=F(56),fill=(220,30,30)); y+=182
 d.text((45,1018),"순광 소식통 · 신청은 글에서!",font=F(42),fill=(180,180,195))
-img=img.convert("RGBA"); img.alpha_composite(emoji("⏰",120),(935,25))
+img=img.convert("RGBA"); img.alpha_composite(emoji("⏰",170),(880,5))
 img.convert("RGB").save("/home/hatch/workspace/sungwang-sync/images/sample/deadline-card-big.png")
 print("ok")
