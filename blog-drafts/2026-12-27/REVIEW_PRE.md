@@ -22,3 +22,13 @@
 - 검수 일시: 2026-12-20 12:51 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
 - 핵심 지적:
   1. 없음
+
+### 2026-12-27/01-cheorwon-birth-grant.md (`be6ea15`)
+- 검수 일시: 2026-12-20 14:53 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
+
+### 2026-12-27/02-basic-pension-apply.md (`be6ea15`)
+- 검수 일시: 2026-12-20 14:53 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
