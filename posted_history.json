@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-20T09:18:00+09:00",
+  "last_posted_at": "2026-12-20T12:06:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1693,7 +1693,8 @@
     "2026-12-19-608",
     "2026-12-19-610",
     "2026-12-19-603",
-    "2026-12-19-611"
+    "2026-12-19-611",
+    "2026-12-20-615"
   ],
   "posts": [
     {
@@ -4320,8 +4321,15 @@
       "published_at": "2026-12-20T09:18:00+09:00",
       "title": "[12/20 마감] 순천·광양·여수 일자리·혜택 모음",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1220-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-dDW16qKP"
+    },
+    {
+      "board": "동네 뉴스·수다방",
+      "id": "2026-12-20-615",
+      "published_at": "2026-12-20T12:06:00+09:00",
+      "title": "[다음 주 마감 임박] 놓치면 아까운 지원금·생활혜택 정리 (12/20)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EB%8B%A4%EC%9D%8C-%EC%A3%88-%EB%A7%88%EA%B0%90-%EC%9E%84%EB%B0%95-%EB%86%93%EC%B9%98%EB%A9%B4-%EC%95%84%EA%B9%8C%EC%9A%B4-%EC%A7%80%EC%9B%90%EA%B8%88%EC%83%9D%ED%99%9C%ED%98%9D-%EC%A0%95%EB%A6%AC-1220-Arny18RA"
     }
   ],
-  "total_count": 365,
+  "total_count": 366,
   "updated_at": "2026-12-20T09:18:00+09:00"
 }
