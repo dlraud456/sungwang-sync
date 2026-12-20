@@ -71,7 +71,10 @@
       "id": "2026-12-20-618",
       "menu_path": "당근알바 > 순천 지역 목록",
       "official_link": "https://jobs.daangn.com/s?regionId=6707",
-      "published": null,
+      "published": {
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-1220-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EC%95%84%EC%B9%A8%ED%8C%8C%ED%8A%B8%EC%9A%94%EC%96%91%EC%B9%98%ED%82%A8-7%EA%B3%B3-P5aOgnKP",
+        "published_at": "2026-12-20T13:04:00+09:00"
+      },
       "scheduled_time": "2026-12-20T12:50:00+09:00",
       "source": "당근알바",
       "source_title": "순천 동네 알바 7건 (일만푸드·싱크수전·굽네치킨·은빛사랑채·실버베이·상사실버홈·장유건설)",
@@ -84,7 +87,10 @@
       "id": "2026-12-20-619",
       "menu_path": "당근알바 > 광양 지역 목록",
       "official_link": "https://jobs.daangn.com/s?regionId=2860",
-      "published": null,
+      "published": {
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-1220-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-%EC%B9%B4%ED%8E%98%EC%B2%AD%EC%86%8C%EA%B9%80%EB%B0%A5-6%EA%B3%B3-dQzZJoNj",
+        "published_at": "2026-12-20T13:06:00+09:00"
+      },
       "scheduled_time": "2026-12-20T12:50:00+09:00",
       "source": "당근알바",
       "source_title": "광양 동네 알바 6건 (유유커피·파라다이스모텔·다르다김밥·아구쟁이·포스웰·더이지아카데미)",
