@@ -34,3 +34,13 @@
 - 검수 일시: 2026-12-20 14:53 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
 - 핵심 지적:
   1. 없음
+
+### 2026-12-26/01-goseong-birth-grant.md (`ade3da9`)
+- 검수 일시: 2026-12-20 16:53 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
+
+### 2026-12-26/02-2027-basic-pension-income.md (`ade3da9`)
+- 검수 일시: 2026-12-20 16:53 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
