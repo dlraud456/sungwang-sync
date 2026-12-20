@@ -13,3 +13,8 @@
 - 검수 일시: 2026-12-20 10:55 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
 - 핵심 지적:
   1. 없음
+
+### 2026-12-26/01-goseong-birth-grant.md (`13f1ce2`)
+- 검수 일시: 2026-12-20 11:29 KST · 검수자: Gemini API (`gemini-flash-latest`) · 판정: **PASS**
+- 경과: 유효 지적(§6-8 가짜 체감, §6-7 완곡어법 2회, §9-2 쇼핑커넥트 고지 간소화) 반영 후 재검수 PASS.
+- 핵심 지적: 없음
