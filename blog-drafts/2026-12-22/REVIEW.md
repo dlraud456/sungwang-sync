@@ -1,20 +1,20 @@
 # 2026-12-22 블로그 공개 전 검수 결과 — 2편 pass(합산 1건 기록) · 1편 2차 검수 보류(1차 REVISE) · 특별편 pass 유지
 
-- **검수 일시**: 2026-12-20 15:03 (KST)
+- **검수 일시**: 2026-12-20 18:54 (KST) — `01-2027-takehome-pay.md` 수정 커밋 `6fcaebc` 반영(1차 `REVIEW_PRE.md` PASS 대기 보류) · `02`편·특별편 `pass` 유지(15:03 KST 판정 원문 보존)
 - **기준 문서**: `blog-drafts/GUIDE.md` (커밋 `303c9fc0171f27cc57ce9f4eac8471ce7b3a3289`, §10-4 검수 운영 규칙 포함)
-- **대상**: `01-2027-takehome-pay.md` · `02-newstart-faithful-repayment.md` (수정 커밋 `bf1c950`) · `factcheck.md` · `blog-research/2026-12-22.md` · `images/` 8장 · 특별편 `special-car-tax.md` (기존 `pass` 원문 보존)
-- **검수 범위**: 1차 검수(REVIEW_PRE.md) **PASS**인 `02-newstart-faithful-repayment.md`만 2차 최종 검수했다. `01-2027-takehome-pay.md`는 1차 검수 **REVISE**라 2차 검수를 건너뛰고 보류 표기(`1차 검수(REVIEW_PRE.md) PASS 대기 중`)를 유지한다. `special-car-tax.md`(`16ac662`)는 변경이 없어 기존 `pass` 기록과 근거를 파일 끝에 원문 그대로 보존한다.
+- **대상**: `01-2027-takehome-pay.md` (수정 커밋 `6fcaebc`) · `02-newstart-faithful-repayment.md` (`bf1c950`) · `factcheck.md` · `blog-research/2026-12-22.md` · `images/` 8장 · 특별편 `special-car-tax.md` (기존 `pass` 원문 보존)
+- **검수 범위**: `01-2027-takehome-pay.md`에 새 수정 커밋 `6fcaebc`가 올라왔으나 해당 수정본 기준 1차 자동 검수(`REVIEW_PRE.md`)가 아직 반영되지 않아, 2단계 검수 게이트 원칙에 따라 2차 최종 검수를 보류한다(`1차 검수(REVIEW_PRE.md) PASS 대기 중`). `02-newstart-faithful-repayment.md`(`bf1c950`)와 `special-car-tax.md`(`16ac662`)는 변경이 없어 기존 `pass` 기록과 근거를 원문 그대로 보존한다.
 
 ## 2단계 검수 게이트 상태
 
-- `01-2027-takehome-pay.md` (`bf1c950`): 1차 검수(REVIEW_PRE.md, 2026-12-20 14:50 KST) **REVISE**(분량 미달 — 부록 21·§10-1) → **2차 최종 검수 보류** · **1차 검수(REVIEW_PRE.md) PASS 대기 중**
+- `01-2027-takehome-pay.md` (`6fcaebc`): 수정본 푸시 확인 · **1차 검수(REVIEW_PRE.md) PASS 대기 중** → **2차 최종 검수 보류** (기존 `REVIEW_PRE.md`는 수정 전 `bf1c950` 기준 `REVISE`)
 - `02-newstart-faithful-repayment.md` (`bf1c950`): 1차 검수(REVIEW_PRE.md, 2026-12-20 14:50 KST) **PASS** → 2차 최종 검수 완료 — **pass**(합산 1건 기록)
 - `special-car-tax.md` (`16ac662`): 변경 없음 → **기존 pass 유지**
 
 ## 1편: `01-2027-takehome-pay.md` — 2차 검수 보류
 
-- **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`bf1c950`) — 2차 최종 검수 미실시
-- 사유: `REVIEW_PRE.md` 최신 기록(2026-12-20 14:50 KST, `bf1c950` 기준)이 **REVISE** — 원고 분량이 공백 제외 약 1,150자로 2,000자 미만(부록 21·§10-1 즉시 revise)이라는 지적이다. 원고가 보완되어 1차 검수 PASS가 확인되면 2차 최종 검수를 진행한다.
+- **1차 검수(REVIEW_PRE.md) PASS 대기 중** (`6fcaebc`) — 2차 최종 검수 미실시
+- 사유: 수정 커밋 `6fcaebc`가 올라왔으나 수정본 기준 `REVIEW_PRE.md` 갱신이 아직 반영되지 않았다(기존 `REVIEW_PRE.md`는 `bf1c950` 기준). 수정본 기준 1차 검수 `PASS`가 확인되면 2차 최종 검수를 진행한다.
 
 ## 2편: 새출발기금 성실상환 인센티브, 금리 하한 3.25% 조건 (`02-newstart-faithful-repayment.md`)
 
