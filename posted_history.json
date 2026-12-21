@@ -1701,7 +1701,10 @@
     "2026-12-20-618",
     "2026-12-20-619",
     "2026-12-20-620",
-    "2026-12-21-622"
+    "2026-12-21-622",
+    "2026-12-20-621",
+    "2026-12-19-613",
+    "2026-12-16-562"
   ],
   "posts": [
     {
@@ -4377,8 +4380,29 @@
       "published_at": "2026-12-21T09:09:00+09:00",
       "title": "[12/21 마감] 순천·광양·여수 일자리·혜택 모음",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1221-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-AL14J93P"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-20-621",
+      "published_at": "2026-12-21T08:52:00+09:00",
+      "title": "[광양] 평생교육·주민자치 수강생 모집 모음 (12/20 기준)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%89%EC%83%9D%EA%B5%90%EC%9C%A1%EC%A3%BC%EB%AF%BC%EC%9E%90%EC%B9%98-%EC%88%98%EA%B0%95%EC%83%9D-%EB%AA%A8%EC%9D%8C-1220-%EA%B8%B0%EC%A4%80-jbEmykwd"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-19-613",
+      "published_at": "2026-12-21T09:00:00+09:00",
+      "title": "[일 101,040원/광양·여수] 공공일자리 2건 (12/28 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%BC-101040%EC%9B%90%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EA%B3%B5%EA%B3%B5%EC%9D%BC%EC%9E%90%EB%A6%AC-2%EA%B1%B4-1228-%EB%A7%88%EA%B0%90-PMl3y2WA"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-16-562",
+      "published_at": "2026-12-21T09:00:00+09:00",
+      "title": "[일 101,040원/광양·여수] 공공일자리 2건 (12/28 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%BC-101040%EC%9B%90%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EA%B3%B5%EA%B3%B5%EC%9D%BC%EC%9E%90%EB%A6%AC-2%EA%B1%B4-1228-%EB%A7%88%EA%B0%90-PMl3y2WA"
     }
   ],
-  "total_count": 372,
+  "total_count": 375,
   "updated_at": "2026-12-21T09:09:00+09:00"
 }

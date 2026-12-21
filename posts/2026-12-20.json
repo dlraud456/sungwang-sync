@@ -131,7 +131,10 @@
       "images": [],
       "menu_path": "광양시청 누리집 → 통합예약 → 교육/강좌 → 주민자치센터 → 골약동",
       "official_link": "https://gwangyang.go.kr/lecture.es?mid=a90103020000&lec_seq=1644&act=view",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-21T08:52:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%89%EC%83%9D%EA%B5%90%EC%9C%A1%EC%A3%BC%EB%AF%BC%EC%9E%90%EC%B9%98-%EC%88%98%EA%B0%95%EC%83%9D-%EB%AA%A8%EC%9D%8C-1220-%EA%B8%B0%EC%A4%80-jbEmykwd"
+      },
       "scheduled_time": "2026-12-21T09:00:00+09:00",
       "source": "광양시청 통합예약시스템",
       "source_title": "2027년 상반기 골약동 주민자치센터 헬스 수강생 모집",

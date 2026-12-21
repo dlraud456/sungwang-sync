@@ -235,7 +235,10 @@
       "images": [],
       "menu_path": "광양시청 누리집 → 뉴스/소식 → 고시/공고",
       "official_link": "https://gwangyang.go.kr/saeol/gosi.es?mid=a11005020000&act=view&type_code=02,04&seq=63160",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-21T09:00:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%BC-101040%EC%9B%90%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EA%B3%B5%EA%B3%B5%EC%9D%BC%EC%9E%90%EB%A6%AC-2%EA%B1%B4-1228-%EB%A7%88%EA%B0%90-PMl3y2WA"
+      },
       "scheduled_time": "2026-12-21T10:30:00+09:00",
       "source": "광양시청 고시/공고",
       "source_title": "2027년 광양시 불법광고물 지도 단속 등 기간제근로자 채용 공고",
