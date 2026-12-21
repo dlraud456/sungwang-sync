@@ -18,6 +18,8 @@
   3. 문단 호흡 — 일반 문단이 3문장 이상이거나 150자를 넘어 뭉친 경우
 
 `--strict`를 붙이면 §6-4(65자 초과 문장)·§7(`첫째, 둘째` 교과서식 열거)까지 본다.
+원고 파일(`NN-*.md`)은 분량도 검사한다: 공백·마크다운 기호(`# * - | >`·백틱·`[ ] ( )`)·
+밑줄 태그 제외 2,000자 미만이면 위반이다(GUIDE 부록 21항, 2026-12-21 산식 명시).
 표·불릿·이미지 지시·소제목은 호흡 규칙의 예외로 본다.
 위반이 하나라도 있으면 종료 코드 1, 없으면 0.
 """
@@ -124,9 +126,33 @@ def ending_kind(sent: str) -> str:
     return "other"
 
 
+MIN_CHARS = 2000  # 부록 21항: 공백·마크다운 기호·밑줄 태그 제외 최소 분량
+MD_SYMBOLS = re.compile(r"[#*\-|>`\[\]()]")
+UNDERLINE_TAG = re.compile(r"</?u>")
+DRAFT_NAME = re.compile(r"^\d{2}-.*\.md$")
+
+
+def char_count(text: str) -> int:
+    text = UNDERLINE_TAG.sub("", text)
+    text = re.sub(r"\s", "", text)
+    return len(MD_SYMBOLS.sub("", text))
+
+
 def check_file(path: Path, strict: bool) -> list:
     findings = []
-    lines = path.read_text(encoding="utf-8").splitlines()
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+
+    # 0) 분량 (원고 파일만)
+    if DRAFT_NAME.match(path.name):
+        n = char_count(text)
+        if n < MIN_CHARS:
+            findings.append({
+                "kind": "분량 미달",
+                "where": "전체",
+                "detail": f"공백·마크다운 기호 제외 {n}자 (기준 {MIN_CHARS}자 이상)",
+                "rule": "부록 21항 분량",
+            })
 
     # 1) 3연속 해요체 종결
     run = []  # [(lineno, sentence)]
