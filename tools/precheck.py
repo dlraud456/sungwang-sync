@@ -29,6 +29,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qsl, quote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 WEEKDAYS = "월화수목금토일"
@@ -149,11 +150,69 @@ def jaccard(a: set, b: set) -> float:
     return len(a & b) / len(a | b)
 
 
+# 추적 파라미터는 공고 구분과 무관하므로 정규화에서 제거한다.
+TRACKING_PARAMS = {"fbclid", "gclid", "dclid", "msclkid", "igshid", "mc_cid",
+                   "mc_eid", "_ga", "ref", "referrer", "source"}
+# 공고를 구분하는 핵심 식별자. no·mid처럼 여러 공고가 공유하는 값은 제외한다
+# (굿잡광양 no=58, 광양 고시 mid= 오탐 사례). parse_qsl이 ?/& 경계를 보장한다.
+ID_KEYS = {"idx", "seq", "list_no", "nttSn", "wantedAuthNo", "cvlCrSn",
+           "wntdCertNo", "idxno"}
+
+
+def _norm_host(host: str) -> str:
+    host = (host or "").lower()
+    for prefix in ("www.", "m."):
+        if host.startswith(prefix):
+            host = host[len(prefix):]
+    return host
+
+
 def norm_url(u: str) -> str:
-    return re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower()).rstrip("/")
+    """URL 정규화: 프로토콜·www/m.·끝 슬래시·fragment 통일, 추적/빈 파라미터
+    제거, 나머지 쿼리는 키 기준 정렬(순서 달라도 동일). 값 대소문자는
+    wantedAuthNo 같은 식별자 구분을 위해 유지한다."""
+    u = (u or "").strip()
+    if not u:
+        return ""
+    if "://" not in u:
+        u = "https://" + u
+    parts = urlsplit(u)
+    host = _norm_host(parts.hostname or "")
+    path = re.sub(r"/+$", "", parts.path or "")
+    pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if v != "" and k.lower() not in TRACKING_PARAMS
+             and not k.lower().startswith("utm_")]
+    pairs.sort(key=lambda kv: (kv[0], kv[1]))
+    query = "&".join(f"{quote(k, safe='')}={quote(v, safe='')}" for k, v in pairs)
+    return host + path + (("?" + query) if query else "")
+
+
+def extract_ids(u: str) -> set:
+    """URL에서 (호스트, 식별자키, 값) 집합을 뽑는다. ?/& 경계는 parse_qsl이
+    보장하므로 mid= 안의 id= 같은 부분 일치는 생기지 않는다."""
+    u = (u or "").strip()
+    if not u:
+        return set()
+    if "://" not in u:
+        u = "https://" + u
+    parts = urlsplit(u)
+    host = _norm_host(parts.hostname or "")
+    return {(host, k, v) for k, v in parse_qsl(parts.query)
+            if k in ID_KEYS and v != ""}
+
+
+def links_of(post: dict) -> list:
+    """공식 링크와 url 필드를 모두 본다 (이력 파일마다 필드명이 다름)."""
+    return [post.get(f) or "" for f in ("official_link", "url")
+            if (post.get(f) or "").strip()]
 
 
 def load_corpus(exclude_ids: set):
+    """대조 대상 전체: latest + posted_history의 posts·posted·posted_ids 전부.
+
+    옛 코드는 posts가 있으면 posted(391건)를 통째로 건너뛰어 장도 파크골프
+    (idx=81365, posted에만 있음) 같은 재수집을 못 잡았다. 제목 없는 항목도
+    링크·식별자 대조에는 쓰이므로 버리지 않는다."""
     corpus = []
     latest = json.loads((ROOT / "latest.json").read_text(encoding="utf-8"))
     for p in latest.get("posts", []):
@@ -162,9 +221,16 @@ def load_corpus(exclude_ids: set):
     hist_path = ROOT / "posted_history.json"
     if hist_path.exists():
         hist = json.loads(hist_path.read_text(encoding="utf-8"))
-        for p in hist.get("posts", []) or hist.get("posted", []):
-            if isinstance(p, dict) and p.get("title"):
-                corpus.append(p)
+        for key in ("posts", "posted"):
+            for p in hist.get(key, []) or []:
+                if isinstance(p, dict):
+                    if p.get("id") not in exclude_ids:
+                        corpus.append(p)
+                elif isinstance(p, str) and p not in exclude_ids:
+                    corpus.append({"id": p})
+        for pid in hist.get("posted_ids", []) or []:
+            if isinstance(pid, str) and pid not in exclude_ids:
+                corpus.append({"id": pid})
     return corpus
 
 
@@ -361,26 +427,60 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if "동네 알바" in board and "여수" in city:
         fail("YEOSU_ALBA", "동네 알바 여수 완전 제외 위반")
 
-    # 중복 판정 3단계 (해시 정확 / 제목 Jaccard / 본문 앞부분 Jaccard) + 공식 링크
-    title_hash = hashlib.sha256(norm_text(title).encode()).hexdigest()
-    title_tokens = tokens(re.sub(r"\(.*?\)", "", title))
+    # 중복 판정: 제목 정확 / 공식 링크·핵심 식별자 / 제목·원제목 유사도 / 본문
+    my_titles = [t for t in (title, post.get("source_title", "") or "") if t]
+    my_hashes = {hashlib.sha256(norm_text(t).encode()).hexdigest()
+                 for t in my_titles}
+    my_token_sets = [tokens(re.sub(r"\(.*?\)", "", t)) for t in my_titles]
     body_tokens = tokens(body[:300])
-    my_link = norm_url(post.get("official_link", ""))
+    my_links = links_of(post)
+    my_norm_links = {norm_url(u) for u in my_links}
+    my_ids = set()
+    for u in my_links:
+        my_ids |= extract_ids(u)
     best = (0.0, None)
+    dup_found = False
     for other in corpus:
-        o_title = other.get("title", "") or ""
-        if not o_title:
+        if other.get("id") and other.get("id") == post.get("id"):
             continue
-        if hashlib.sha256(norm_text(o_title).encode()).hexdigest() == title_hash:
-            fail("DUP_EXACT", f"제목 정확 중복: {other.get('id', '?')} {o_title[:40]}")
+        o_titles = [t for t in (other.get("title", "") or "",
+                                other.get("source_title", "") or "") if t]
+        if any(hashlib.sha256(norm_text(t).encode()).hexdigest() in my_hashes
+               for t in o_titles):
+            fail("DUP_EXACT", f"제목 정확 중복: {other.get('id', '?')} "
+                              f"{(o_titles[0] if o_titles else '')[:40]}")
+            dup_found = True
             break
-        if my_link and norm_url(other.get("official_link", "")) == my_link:
-            # 같은 공고 재수집 의심. 단, 같은 기관 목록 페이지 링크 공유는 흔하므로 경고
-            warn("DUP_LINK", f"공식 링크 동일: {other.get('id', '?')} {o_title[:40]}")
-        sim = jaccard(title_tokens, tokens(re.sub(r"\(.*?\)", "", o_title)))
-        if sim > best[0]:
-            best = (sim, other)
-    else:
+        o_links = links_of(other)
+        o_norm = {norm_url(u) for u in o_links}
+        o_ids = set()
+        for u in o_links:
+            o_ids |= extract_ids(u)
+        shared_ids = my_ids & o_ids
+        if shared_ids:
+            fail("DUP_ID", f"핵심 식별자 동일 {sorted(shared_ids)}: "
+                           f"{other.get('id', '?')} "
+                           f"{(o_titles[0] if o_titles else '')[:40]}")
+            dup_found = True
+            break
+        if my_norm_links & o_norm:
+            matched = next(iter(my_norm_links & o_norm))
+            # 식별자 없는 목록·대표 페이지 공유(밴드 /post 등)는 경고,
+            # 특정 공고를 가리키는 링크가 같으면 차단한다.
+            if extract_ids(matched) or matched.count("/") >= 3:
+                fail("DUP_LINK", f"공식 링크 동일: {other.get('id', '?')} "
+                                 f"{(o_titles[0] if o_titles else '')[:40]}")
+                dup_found = True
+                break
+            warn("DUP_LINK_LIST", f"목록 링크 공유: {other.get('id', '?')} "
+                                  f"{(o_titles[0] if o_titles else '')[:40]}")
+        for o_t in o_titles:
+            o_tokens = tokens(re.sub(r"\(.*?\)", "", o_t))
+            for my_tokens in my_token_sets:
+                sim = jaccard(my_tokens, o_tokens)
+                if sim > best[0]:
+                    best = (sim, other)
+    if not dup_found:
         if best[0] >= 0.7 and best[1] is not None:
             # 오래된 동일 제목은 재모집일 수 있어 경고로 낮춘다 (최근 14일 이내만 차단)
             other_date = None
@@ -403,7 +503,7 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
                 except ValueError:
                     pass
             msg = (f"제목 유사도 {best[0]:.2f}: {best[1].get('id', '?')} "
-                   f"{(best[1].get('title') or '')[:40]}")
+                   f"{(best[1].get('title') or best[1].get('source_title') or '')[:40]}")
             if recent:
                 fail("DUP_TITLE", msg)
             else:
@@ -439,7 +539,9 @@ def main() -> int:
         print("검사 대상 없음")
         return 0
 
-    corpus = load_corpus({p.get("id") for p in targets})
+    # 같은 배치(회차) 내부 중복도 잡도록 검사 대상끼리도 대조군에 넣는다.
+    # 자기 자신은 check_post가 id로 건너뛴다.
+    corpus = load_corpus({p.get("id") for p in targets}) + list(targets)
     today = datetime.date.today()
     fail_count = warn_count = 0
 
