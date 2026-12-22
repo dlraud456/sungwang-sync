@@ -8,7 +8,7 @@
       --item "[순천] ...|..." \
       --out images/card-news/2026-12-15.png
 
-항목은 게시글 본문에 실은 소식과 같은 건수로 넣는다(최대 6건, 카드와 본문 1:1 —— 본문도 종일 수집분 중 핵심 최대 6건만 선별한다).
+카드는 본문 최대 6건 중 조회 예상 높은 순·지역 골고루 4건만 담는다(GUIDE §4 ⑦).
 """
 import argparse
 import os
@@ -86,7 +86,7 @@ def main():
     y, m, dd = args.date.split("-")
     d.text((PAD, 52), f"SUN-GWANG BRIEFING | {y}.{m}.{dd}",
            font=font(True, 30), fill=ORANGE_HEAD)
-    d.text((PAD, 100), "오늘의 동네 뉴스", font=font(True, 76), fill=WHITE)
+    d.text((PAD, 100), f"{m}/{dd} 동네 뉴스", font=font(True, 76), fill=WHITE)
     d.text((PAD, 200), args.subtitle,
            font=fit(d, args.subtitle, False, W - PAD * 2, 34), fill=SUB)
 

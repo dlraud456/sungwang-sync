@@ -262,6 +262,8 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     is_qna = board in QNA_BOARDS
     city = post.get("city", "") or ""
     source = post.get("source", "") or ""
+    source_meta = post.get("source_meta") or {}
+    is_instagram = "인스타" in source or (isinstance(source_meta, dict) and source_meta.get("platform") == "instagram")
 
     def fail(rule, msg):
         issues.append(("FAIL", rule, msg))
@@ -339,7 +341,7 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
             warn("WEEKDAY_MISSING", f"기간 날짜에 요일 병기 없음: {ln.strip()[:50]}")
 
     # 출처 줄
-    if "출처:" not in body and "동네 알바" not in board and "인스타" not in source \
+    if "출처:" not in body and "동네 알바" not in board and not is_instagram \
             and not is_qna:
         fail("SOURCE_MISSING", "출처: 줄 없음")
 
@@ -574,7 +576,7 @@ def main() -> int:
     yeosu = [p for p in targets
              if "여수" in (p.get("city") or "")
              and (p.get("board") or "").replace("💼 ", "") not in YEOSU_EXEMPT_BOARDS
-             and "주간 정리" not in (p.get("title") or "")]
+             and "주간 정리" not in (p.get("title") or "") and "모음" not in (p.get("title") or "") and "마감]" not in (p.get("title") or "")]
     if len(yeosu) > 1:
         print(f"WARN [배치] YEOSU_RATIO 여수 핵심 외 {len(yeosu)}건 — 하루 0~1건 기준 확인")
         warn_count += 1

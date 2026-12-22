@@ -322,7 +322,7 @@ def render_editorial(spec: dict, out_path: str) -> None:
         print(f"[warn] 본문이 칼럼 높이를 {need - avail:.0f}px 넘습니다 — 잘라서 그립니다.",
               file=sys.stderr)
     elif scale < 0.7:
-        print(f"[warn] 항목이 많아 본문 글자가 작습니다(scale={scale:.2f}) — 6건 이하 권장.",
+        print(f"[warn] 항목이 많아 본문 글자가 작습니다(scale={scale:.2f}) — 5건 이하 권장.",
               file=sys.stderr)
     t_sz, d_sz, l_sz, m_sz = sizes
 
@@ -544,7 +544,7 @@ def render_calendar(spec: dict, out_path: str) -> None:
         print("[warn] 항목이 많아 카드가 열을 넘칩니다 — 항목 수를 줄이거나 열을 늘리세요.",
               file=sys.stderr)
     elif sizes[0] < 16:
-        print(f"[warn] 항목이 많아 글자가 작습니다(title={sizes[0]}px) — 10건 이하 권장.",
+        print(f"[warn] 항목이 많아 글자가 작습니다(title={sizes[0]}px) — 5건 이하 권장.",
               file=sys.stderr)
     t_sz, d_sz, m_sz, pad = sizes
 
