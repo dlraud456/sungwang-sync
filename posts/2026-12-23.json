@@ -8338,23 +8338,7 @@
       "body": "2024~2026년생 순천·광양 아이가 대상입니다.\n\n월 20만 원 출생기본소득이 2027년 6월 끊길 위기예요.\n\n2027년생부터는 정부 아동기본수당으로 이어지지만, 그 앞 아이들은 공백입니다.\n\n📅 기간: 2027.06.30(수)까지 지급 예정\n\n✅ 대상: 2024~2026년생, 만 1세부터 월 20만 원을 받는 아이\n\n💰 혜택: 당초 만 18세까지 4,320만 원 약속이었지만, 2024년 1월생은 600만 원에서 멈출 수 있어요.\n\n주목할 점은 세 가지예요.\n\n첫째, 2027년 본예산에 상반기 6개월분 119억 원만 반영됐습니다.\n\n둘째, 하반기 증액은 무산됐고 경과 규정은 아직 미확정이에요.\n\n셋째, 월 20만 원 중 시비분 10만 원이 따로 이어지는지도 정해지지 않았습니다.\n\n자세한 금액·신청은 12/17 아이맞이지원금·아동기본수당 정리 1·2편을 참고하세요.\n\n1편 https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-2027%EB%85%84%EC%83%9D-%EC%95%84%EC%9D%B4%EB%A7%9E%EC%9D%B4%EC%A7%80%EC%9B%90%EA%B8%88%EC%95%84%EB%8F%99%EA%B8%B0%EB%B3%B8%EC%88%98%EB%8B%B9-%EC%A0%95%EB%A6%AC-1%ED%8E%B8-PovY0RVA\n\n2편 https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-2026%EB%85%84%EC%83%9D-%EC%9D%B4%EC%A0%84%EC%B6%9C%EC%83%9D%EC%B6%95%ED%95%98%EA%B8%88%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-%EB%B9%84%EA%B5%90-2%ED%8E%B8-dgxbDlxj\n\n👉 신청: 시 자체 축하금은 주소지 읍·면·동 행정복지센터에서 출생신고와 함께 신청하세요.\n\n문의: 순천시 보육아동과 061)749-6898 · 광양시 출생보건과 061)797-4758\n\n※ 경과 규정과 우대지역 지정은 추경·법 개정 결과에 따라 변동될 수 있습니다.\n\n출처: 전남광주통합특별시의회 2027년 본예산 의결(2026.12.16), 보건복지부 2027년 예산 확정 발표(2026.12.03)\n\n2024~2026년생 자녀가 있으면 2027년 6월 이후 경과 규정 발표를 꼭 챙겨 보세요.\n\n지원 자격이나 서류 준비가 헷갈리시면\n👉 [🙋 동네 Q&A]에 편하게 물어보세요!",
       "city": "순천·광양",
       "id": "2026-12-23-638",
-      "image_placement": [
-        {
-          "image": "20261223_special_1.png",
-          "note": "본문 맨 위(도입 문장 앞)에 배치",
-          "slot": "top"
-        },
-        {
-          "image": "20261223_special_2.png",
-          "note": "② 2024~2026년생 섹션 뒤에 배치",
-          "slot": "middle"
-        },
-        {
-          "image": "20261223_special_3.png",
-          "note": "④ 순천·광양 비교 섹션 앞에 배치",
-          "slot": "middle"
-        }
-      ],
+      "image_placement": "[{'image': '20261223_special_1.png', 'note': '본문 맨 위(도입 문장 앞)에 배치', 'slot': 'top'}, {'image': '20261223_special_2.png', 'note': '② 2024~2026년생 섹션 뒤에 배치', 'slot': 'middle'}, {'image': '20261223_special_3.png', 'note': '④ 순천·광양 비교 섹션 앞에 배치', 'slot': 'middle'}]",
       "images": [
         "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261223_special_1.png",
         "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/20261223_special_2.png",
@@ -8368,7 +8352,7 @@
       "scheduled_time": "2026-12-23T12:31:00+09:00",
       "source": "전남광주통합특별시의회·보건복지부·순천시·광양시 공식 안내",
       "source_title": "전남형 출생기본소득 2027년 6월 일몰과 2027년생 아동기본수당",
-      "title": "[전국 혜택·순광 맞춤] 출생기본소득 2027년 6월 종료 위기"
+      "title": "[전국 혜택·순광 맞춤] 출생기본소득 내년 6월 종료 위기"
     },
     {
       "board": "공공일자리·교육",
@@ -8382,7 +8366,7 @@
         "[광양] 상수도 민간검침원 1명 월 138만원"
       ],
       "id": "2026-12-23-640",
-      "title": "[12/23 마감] 순천·광양·여수 일자리·혜택 모음",
+      "title": "[12/23 마감] 순천·광양 일자리·혜택 모음",
       "body": "12/23(수) 접수가 끝나는 일자리·혜택은 3건입니다.\n대표 금액은 연봉 3,211만원, 월 230만원입니다.\n\n📅 기간: 2026.12.23(수) 마감\n\n[순천]\n\n- 현대제철 사무지원 계약직, 연봉 3,211만원 (12/23 마감)\nhttps://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%ED%98%84%EB%8C%80%EC%A0%9C%EC%B2%A0-%EC%82%AC%EB%AC%B4%EC%A7%80%EC%9B%90-%EA%B3%84%EC%95%BD%EC%A7%81-%EC%97%B0%EB%B4%89-3211%EB%A7%8C-%EC%9B%90-1223-%EB%A7%88%EA%B0%90-PxqOKBLd\n\n[광양]\n\n- 광양장애인평생교육원 직원 1명, 월 230만원 (12/23 마감)\nhttps://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%EA%B4%91%EC%96%91%EC%9E%A5%EC%95%A0%EC%9D%B8%ED%8F%89%EC%83%9D%EA%B5%90%EC%9C%A1%EC%9B%90-%EC%A7%81%EC%9B%90-1%EB%AA%85-%EC%9B%94-230%EB%A7%8C-%EC%9B%90-1223-%EB%A7%88%EA%B0%90-d7aRZJWA\n\n- 상수도 민간검침원 1명 재공고, 월 138만원 (12/23 마감)\nhttps://cafe.daangn.com/sungwang-sosigt/posts/%EC%9B%94-138%EB%A7%8C%EC%9B%90%EA%B4%91%EC%96%91-%EC%83%81%EC%88%98%EB%8F%84-%EB%AF%BC%EA%B0%84%EA%B2%80%EC%B9%A8%EC%9B%90-1%EB%AA%85-%EC%9E%AC%EA%B3%B5%EA%B3%A0-1223-%EB%A7%88%EA%B0%90-AqqMbWMA\n\n12/24(목) 마감 예고예요.\n\n[순천]\n\n- 제조업 장기재직근로자 지원금 50만원 (12/24 마감)\nhttps://cafe.daangn.com/sungwang-sosigt/posts/50%EB%A7%8C%EC%9B%90%EC%88%9C%EC%B2%9C-%EC%A0%9C%EC%A1%B0%EC%97%85-%EC%9E%A5%EA%B8%B0%EC%9E%AC%EC%A7%81%EA%B7%BC%EB%A1%9C%EC%9E%90-%EC%A7%80%EC%9B%90%EA%B8%88-1224-%EB%A7%88%EA%B0%90-AROvLpwP\n\n[광양]\n\n- 포스코DX 현장 관리감독 전문경력 (12/24 마감)\nhttps://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%8F%AC%EC%8A%A4%EC%BD%94DX-%ED%98%84%EC%9E%A5-%EA%B4%80%EB%A6%AC%EA%B0%90%EB%8F%85-%EC%A0%84%EB%AC%B8%EA%B2%BD%EB%A0%A5-1224-%EB%A7%88%EA%B0%90-A6a62b3j\n\n[여수]\n\n- 전남대 국가공무원 경력경쟁채용 8명 (12/24 마감)\nhttps://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%AC%EC%88%98%EA%B4%91%EC%A3%BC-%EC%A0%84%EB%82%A8%EB%8C%80-%EA%B5%AD%EA%B0%80%EA%B3%B5%EB%AC%B4%EC%9B%90-%EA%B2%BD%EB%A0%A5%EA%B2%BD%EC%9F%81%EC%B1%84%EC%9A%A9-8%EB%AA%85-1224-%EB%A7%88%EA%B0%90-PnnGoe9P\n\n출처: 순광 소식통 기존 게시글 모음\n\n마감 당일이라 서류부터 챙기시면 돼요.\n지원 자격이나 서류 준비가 헷갈리시면\n👉 [🙋 동네 Q&A]에 편하게 물어보세요!\n주변에 12/23(수) 마감 일자리 찾는 분 계시면 이 글 먼저 보여 주세요.\n공감 눌러 주시면 12/24(목) 마감글도 놓치지 않게 챙겨 올릴게요.\n\n카드 후보(3건): [순천] 현대제철 사무지원 계약직 연봉 3,211만원 / [광양] 광양장애인평생교육원 직원 1명 월 230만원 / [광양] 상수도 민간검침원 1명 월 138만원 (게시 전에 이 줄은 지워 주세요)",
       "images": [],
       "published": null,
