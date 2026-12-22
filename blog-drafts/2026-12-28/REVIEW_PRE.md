@@ -34,3 +34,13 @@ PASS
 - 검수 일시: 2026-12-21 21:41 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
 - 핵심 지적:
   1. 없음
+
+### 2026-12-28/01-longterm-care-premium-2027.md (`9c428b2`)
+- 검수 일시: 2026-12-22 13:25 KST 실행 · 검수자: Gemini API (`gemini_review.py`, 기본 모델) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음 (2차 revise 수정본 6f6acd4 + 관련 글 내부 링크 블록 추가 9c428b2 반영 후 1차 재검수. 직전 실행 1차 재검수 REVISE 1건 — §9-3·부록 23 관련 글 링크 누락 — 해소 확인)
+
+### 2026-12-28/02-energy-voucher-deadline.md (`9c428b2`)
+- 검수 일시: 2026-12-22 13:25 KST 실행 · 검수자: Gemini API (`gemini_review.py`, 기본 모델) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음 (2차 revise 수정본 6f6acd4 + 관련 글 내부 링크 블록 추가 9c428b2 반영 후 1차 재검수. 직전 실행 1차 재검수 REVISE 1건 — §9-3·부록 23 관련 글 링크 누락 — 해소 확인)
