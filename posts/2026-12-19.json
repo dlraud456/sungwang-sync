@@ -221,11 +221,11 @@
       "images": [],
       "menu_path": "광양시청 누리집 → 뉴스/소식 → 고시/공고",
       "official_link": "https://gwangyang.go.kr/saeol/gosi.es?mid=a11005020000&act=view&type_code=02,04&seq=63164",
-      "published": null,
-      "scheduled_time": "2026-12-23T12:33:00+09:00",
+      "published": "excluded-2026-12-22",
       "source": "광양시청 고시/공고",
       "source_title": "2027년 광양시 마을공동체 만들기 공모사업 모집 공고",
-      "title": "[최대 2천만원/광양] 마을공동체 공모 30개소 (1/13 마감)"
+      "title": "[최대 2천만원/광양] 마을공동체 공모 30개소 (1/13 마감)",
+      "deleted_reason": "사용자 지시로 게시 취소·제외 (2026-12-22, 중요 정보 아님)"
     },
     {
       "board": "공공일자리·교육",
