@@ -31,3 +31,13 @@
 - 분량: 기호 제외 2,105자 · 린터 --strict 원고 0건
 - 검수 일시: 2026-12-22 10:28 KST
 - 검수자: 1차 재검수 (Gemini API) · 판정: **PASS**
+
+### 2026-12-30/01-health-insurance-dependent-income.md (`46ff66f`)
+- 검수 일시: 2026-12-22 10:50 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
+
+### 2026-12-30/02-hometown-love-donation-deadline.md (`46ff66f`)
+- 검수 일시: 2026-12-22 10:50 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 본문 중 `<u>3개월 안에 기부</u>` 표현에 조사('에')가 포함되어 있음 (부록 10항 위반: 밑줄 경계 설정 시 조사·어미 제외 원칙에 따라 `<u>3개월 안</u>에 기부` 형식으로 조정 필요)

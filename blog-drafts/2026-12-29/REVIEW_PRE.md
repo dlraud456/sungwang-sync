@@ -61,3 +61,13 @@
 >     종결어미 리듬(3연속 제한), 팩트 수치 일치,
 >     쇼핑커넥트 배치 및 말미 2줄 구조(한 줄 판단 + 고지 분리) 등
 >     GUIDE 핵심 규칙 전 항목 위반 없음.
+
+### 2026-12-29/01-national-pension-early-claim.md (`46ff66f`)
+- 검수 일시: 2026-12-22 10:50 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
+
+### 2026-12-29/02-medical-expense-tax-credit.md (`46ff66f`)
+- 검수 일시: 2026-12-22 10:50 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
