@@ -102,6 +102,26 @@ MONO_END = ("예요", "이에요", "어요", "아요", "해요", "여요", "되�
 BREAK_END = ("거든요", "죠", "지요", "네요", "는데요", "습니다", "입니다", "ㅂ니다", "입니다")
 # 항목 머리(이모지·불릿)로 시작하는 줄은 필드 나열이라 어미 리듬 판정에서 제외
 FIELD_LINE = re.compile(r"^\s*(?:[-•▶※]|[①-⑩]|[📅✅💰📍👉📌⚠🛒🏪🎉📰👋💼🏭🧑💼🙋📸💡🔎])")
+# 빈 줄 규칙 (GUIDE §3 4원칙 4항 · 2026-12-22 추가) — WARN
+# 이모지 항목 줄·지역 소제목·항목 줄 앞에는 빈 줄 1칸. 첫 줄은 예외.
+# 고정 하단 👉 줄은 GUIDE가 '👉 앞에서 줄바꿈'(빈 줄 아님)으로 정해 예외.
+BLANK_BEFORE = re.compile(r"^\s*(?:[📅✅💰📍👉]|\[(?:순천|광양|여수)\]|-\s)")
+
+
+def blank_line_hits(body: str) -> list:
+    """빈 줄 없이 붙은 항목 줄 목록을 돌려준다."""
+    hits, seen_content = [], False
+    lines = body.splitlines()
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        if seen_content and BLANK_BEFORE.match(line) and lines[i - 1].strip():
+            if "👉" in line and "헷갈리시면" in lines[i - 1]:
+                pass  # 고정 하단은 빈 줄 없이 줄바꿈만
+            else:
+                hits.append(line.strip()[:40])
+        seen_content = True
+    return hits
 
 
 def norm_text(s: str) -> str:
@@ -349,6 +369,11 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     if OLD_QNA_MARK in body:
         fail("OLD_QNA_BOARD",
              "질문 안내가 옛 게시판 표기([📰 동네 뉴스·수다방]) — [🙋 동네 Q&A]로 교체")
+    blank_hits = blank_line_hits(body)
+    if blank_hits:
+        warn("STYLE_BLANK_LINE",
+             f"항목 줄 앞 빈 줄 없음 {len(blank_hits)}곳 — 1~2문장·항목마다 빈 줄 1칸"
+             f"(§3 4원칙 4항): {blank_hits[0]}")
 
     # 문체 상시 규칙 (GUIDE §3 「문체 상시 규칙」 — WARN, 2단계 LLM 검수에서 판단)
     runs = ending_runs(body)
