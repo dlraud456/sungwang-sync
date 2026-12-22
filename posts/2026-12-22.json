@@ -6204,10 +6204,11 @@
       "id": "2026-12-13-501",
       "menu_path": "여수여성인력개발센터 누리집 → 교육프로그램 → 수강신청 안내",
       "official_link": "https://www.yswoman.or.kr/yeosu/sub3_1_view.do?b_seq=1778&board_type=notice",
-      "published": null,
+      "published": "excluded-2026-12-22",
       "source": "여수여성인력개발센터",
       "source_title": "2026년 여수여성인력개발센터 겨울학기 프로그램 수강생 모집",
-      "title": "[여수] 평생교육·주민자치 수강생 모집 모음 (12/13 기준)"
+      "title": "[여수] 평생교육·주민자치 수강생 모집 모음 (12/13 기준)",
+      "deleted_reason": "사용자 지시로 폐기 (2026-12-22, 12/13 기준 낡은 초안)"
     },
     {
       "board": "지원금·복지",
