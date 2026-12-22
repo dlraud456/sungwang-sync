@@ -81,10 +81,11 @@
       "id": "2026-12-10-389",
       "menu_path": "여수시청 누리집 → 열린시정 → 여수소식 → 고시공고",
       "official_link": "https://www.yeosu.go.kr/www/govt/news/notify?idx=81582&mode=view",
-      "published": null,
+      "published": "excluded-2026-12-22",
       "source": "여수시청",
       "source_title": "2027년 여수민속전시관 기간제근로자 모집 공고",
-      "title": "[여수] 여수민속전시관 기간제 1명 (12/30 마감)"
+      "title": "[여수] 여수민속전시관 기간제 1명 (12/30 마감)",
+      "deleted_reason": "사용자 지시로 제외 (2026-12-22, 여수 소규모 건)"
     },
     {
       "board": "공공일자리·교육",

@@ -4705,10 +4705,11 @@
       "id": "2026-12-10-389",
       "menu_path": "여수시청 누리집 → 열린시정 → 여수소식 → 고시공고",
       "official_link": "https://www.yeosu.go.kr/www/govt/news/notify?idx=81582&mode=view",
-      "published": null,
+      "published": "excluded-2026-12-22",
       "source": "여수시청",
       "source_title": "2027년 여수민속전시관 기간제근로자 모집 공고",
-      "title": "[여수] 여수민속전시관 기간제 1명 (12/30 마감)"
+      "title": "[여수] 여수민속전시관 기간제 1명 (12/30 마감)",
+      "deleted_reason": "사용자 지시로 제외 (2026-12-22, 여수 소규모 건)"
     },
     {
       "board": "공공일자리·교육",
@@ -6229,10 +6230,11 @@
       "id": "2026-12-14-503",
       "menu_path": "여수시청 누리집 → 분야별 정보 → 일자리 → 채용정보",
       "official_link": "https://www.yeosu.go.kr/www/sphere/job/recruit_info?idx=81610&mode=view",
-      "published": null,
+      "published": "excluded-2026-12-22",
       "source": "여수시청 채용 게시판",
       "source_title": "2027년 소라면 덕양시장 및 장척마을 공중화장실 기간제 근로자 모집 공고",
-      "title": "[일 35,280원/여수] 소라면 공중화장실 기간제 2명 (12/30 마감)"
+      "title": "[일 35,280원/여수] 소라면 공중화장실 기간제 2명 (12/30 마감)",
+      "deleted_reason": "사용자 지시로 제외 (2026-12-22, 여수 소규모 건)"
     },
     {
       "board": "마트·할인·생활혜택",
