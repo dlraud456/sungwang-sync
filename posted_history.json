@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-22T17:57:00+09:00",
+  "last_posted_at": "2026-12-23T09:05:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1408,7 +1408,8 @@
     "2026-12-22-635",
     "2026-12-22-636",
     "2026-12-22-637",
-    "2026-12-22-639"
+    "2026-12-22-639",
+    "2026-12-23-640"
   ],
   "posted_ids": [
     "2026-12-04-207",
@@ -1732,7 +1733,8 @@
     "2026-12-22-635",
     "2026-12-22-636",
     "2026-12-22-637",
-    "2026-12-22-639"
+    "2026-12-22-639",
+    "2026-12-23-640"
   ],
   "posts": [
     {
@@ -4477,7 +4479,8 @@
       "id": "2026-12-22-633",
       "published_at": "2026-12-22T09:02:00+09:00",
       "title": "[12/22 마감] 순천·광양·여수 일자리·혜택 모음",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1222-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9b8G3j"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1222-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9b8G3j",
+      "deleted_at": "2026-12-23T09:05:00+09:00"
     },
     {
       "board": "대기업·공기업",
@@ -4513,8 +4516,15 @@
       "published_at": "2026-12-22T17:57:00+09:00",
       "title": "[12/22 동네 뉴스] 농어촌 기본소득 월 15만원·의정비 13.5% 인상안 외 4건",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1222-%EB%8F%99%EB%84%A4-%EB%89%B4%EC%8A%A4-%EB%86%8D%EC%96%B4%EC%B4%8C-%EA%B8%B0%EB%B3%B8%EC%86%8C%EB%93%9D-%EC%9B%94-15%EB%A7%8C%EC%9B%90%EC%9D%98%EC%A0%95%EB%B9%84-135-%EC%9D%B8%EC%83%81%EC%95%88-%EC%99%B8-4%EA%B1%B4-P2nZKxXP"
+    },
+    {
+      "board": "공공일자리·교육",
+      "id": "2026-12-23-640",
+      "published_at": "2026-12-23T09:05:00+09:00",
+      "title": "[12/23 마감] 순천·광양 일자리·혜택 모음",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1223-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-P5akrabP"
     }
   ],
-  "total_count": 387,
-  "updated_at": "2026-12-22T17:58:00+09:00"
+  "total_count": 388,
+  "updated_at": "2026-12-23T09:06:00+09:00"
 }
