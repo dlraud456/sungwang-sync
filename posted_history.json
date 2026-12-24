@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-24T12:37:00+09:00",
+  "last_posted_at": "2026-12-24T19:46:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1413,7 +1413,12 @@
     "2026-12-23-638",
     "2026-12-23-643",
     "2026-12-23-644",
-    "2026-12-24-645"
+    "2026-12-24-645",
+    "2026-12-24-649",
+    "2026-12-24-650",
+    "2026-12-24-651",
+    "2026-12-24-652",
+    "2026-12-18-594"
   ],
   "posted_ids": [
     "2026-12-04-207",
@@ -1747,7 +1752,12 @@
     "2026-12-24-645",
     "2026-12-24-646",
     "2026-12-24-647",
-    "2026-12-21-626"
+    "2026-12-21-626",
+    "2026-12-24-649",
+    "2026-12-24-650",
+    "2026-12-24-651",
+    "2026-12-24-652",
+    "2026-12-18-594"
   ],
   "posts": [
     {
@@ -4599,8 +4609,44 @@
       "published_at": "2026-12-24T12:37:00+09:00",
       "title": "[무료/순천] 청소년방과후아카데미 80명 (12/31 마감)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EB%AC%B4%EB%A3%8C%EC%88%9C%EC%B2%9C-%EC%B2%AD%EC%86%8C%EB%85%84%EB%B0%A9%EA%B3%BC%ED%9B%84%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-80%EB%AA%85-1231-%EB%A7%88%EA%B0%90-AO3YmOBA"
+    },
+    {
+      "board": "동네 뉴스·수다방",
+      "id": "2026-12-24-649",
+      "published_at": "2026-12-24T19:23:00+09:00",
+      "title": "[12/24 동네 뉴스] 26일 영하 8도 강추위·순천 사슴 출몰 외 3건",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1224-%EB%8F%99%EB%84%A4-%EB%89%B4%EC%8A%A4-26%EC%9D%BC-%EC%98%81%ED%95%98-8%EB%8F%84-%EA%B0%95%EC%B6%94%EC%9C%84%EC%88%9C%EC%B2%9C-%EC%82%AC%EC%8A%B4-%EC%B6%9C%EB%AA%B0-%EC%99%B8-3%EA%B1%B4-dpYLyKxj"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-24-650",
+      "published_at": "2026-12-24T19:25:00+09:00",
+      "title": "[이번 주 축제 모음] 순천 주말 가볼만한 곳·행사 정리 (12/24)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EC%88%9C%EC%B2%9C-%EC%A3%BC%EB%A7%90-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EA%B3%B3%ED%96%89%EC%82%AC-%EC%A0%95%EB%A6%AC-1224-dQz7VLgj"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-24-651",
+      "published_at": "2026-12-24T19:27:00+09:00",
+      "title": "[이번 주 축제 모음] 광양 주말 가볼만한 곳·행사 정리 (12/24)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EA%B4%91%EC%96%91-%EC%A3%BC%EB%A7%90-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EA%B3%B3%ED%96%89%EC%82%AC-%EC%A0%95%EB%A6%AC-1224-d7axqe9A"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-24-652",
+      "published_at": "2026-12-24T19:46:00+09:00",
+      "title": "[이번 주 축제 모음] 여수·근교 주말 가볼만한 곳 정리 (12/24)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EC%97%AC%EC%88%98%EA%B7%BC%EA%B5%90-%EC%A3%BC%EB%A7%90-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EA%B3%B3-%EC%A0%95%EB%A6%AC-1224-dgxVRlzj"
+    },
+    {
+      "board": "동네 축제·영화·신규오픈",
+      "id": "2026-12-18-594",
+      "published_at": "2026-12-24T19:27:00+09:00",
+      "title": "[광양] 해넘이·해돋이 명소 5곳, 일몰 17:27 (12/31 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%B4%EB%B2%88-%EC%A3%BC-%EC%B6%95%EC%A0%9C-%EB%AA%A8%EC%9D%8C-%EA%B4%91%EC%96%91-%EC%A3%BC%EB%A7%90-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EA%B3%B3%ED%96%89%EC%82%AC-%EC%A0%95%EB%A6%AC-1224-d7axqe9A",
+      "note": "651 광양 축제모음에 포함돼 게시 완료"
     }
   ],
-  "total_count": 397,
-  "updated_at": "2026-12-24T12:39:57+09:00"
+  "total_count": 402,
+  "updated_at": "2026-12-24T20:05:00+09:00"
 }
