@@ -309,8 +309,7 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
             warn("TITLE_BODY_DATE", f"제목 날짜 {month}/{day}가 본문에서 안 보임")
 
     # 본문 URL (동네 알바 당근알바 링크만 예외)
-    urls = [u for u in re.findall(r"https?://[^\s)]+", body)
-            if "cafe.daangn.com" not in u]  # 카페 내부 게시글 링크는 허용 (§5-1)
+    urls = re.findall(r"https?://[^\s)]+", body)  # 카페 내부 원글 링크도 금지 (2026-12-24)
     if urls and "동네 알바" not in board:
         fail("BODY_URL", f"본문에 URL {len(urls)}건: {urls[0][:60]}")
     if "band.us" in body or "instagram.com" in body:
