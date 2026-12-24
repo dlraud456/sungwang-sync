@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-24T09:41:27.551723+09:00",
+  "last_posted_at": "2026-12-24T12:37:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1746,7 +1746,8 @@
     "2026-12-23-644",
     "2026-12-24-645",
     "2026-12-24-646",
-    "2026-12-24-647"
+    "2026-12-24-647",
+    "2026-12-21-626"
   ],
   "posts": [
     {
@@ -4488,11 +4489,11 @@
     },
     {
       "board": "공공일자리·교육",
+      "deleted_at": "2026-12-23T09:05:00+09:00",
       "id": "2026-12-22-633",
       "published_at": "2026-12-22T09:02:00+09:00",
       "title": "[12/22 마감] 순천·광양·여수 일자리·혜택 모음",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1222-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9b8G3j",
-      "deleted_at": "2026-12-23T09:05:00+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1222-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-Pk9b8G3j"
     },
     {
       "board": "대기업·공기업",
@@ -4531,12 +4532,12 @@
     },
     {
       "board": "공공일자리·교육",
+      "deleted_at": "2026-12-24T09:02:00+09:00",
+      "deleted_reason": "어제 마감글 삭제 (2026-12-24 아침)",
       "id": "2026-12-23-640",
       "published_at": "2026-12-23T09:05:00+09:00",
       "title": "[12/23 마감] 순천·광양 일자리·혜택 모음",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1223-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-P5akrabP",
-      "deleted_at": "2026-12-24T09:02:00+09:00",
-      "deleted_reason": "어제 마감글 삭제 (2026-12-24 아침)"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1223-%EB%A7%88%EA%B0%90-%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-P5akrabP"
     },
     {
       "board": "공공일자리·교육",
@@ -4582,17 +4583,24 @@
     },
     {
       "id": "2026-12-24-646",
+      "published_at": "2026-12-24T09:41:27.551723+09:00",
       "title": "[월 320만원/순천·광양·여수] 산단·대기업 채용 6건 (12/27 마감)",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9B%94-320%EB%A7%8C%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%82%B0%EB%8B%A8%EB%8C%80%EA%B8%B0%EC%97%85-%EC%B1%84%EC%9A%A9-6%EA%B1%B4-1227-%EB%A7%88%EA%B0%90-PVpJ7V0j",
-      "published_at": "2026-12-24T09:41:27.551723+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9B%94-320%EB%A7%8C%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EC%82%B0%EB%8B%A8%EB%8C%80%EA%B8%B0%EC%97%85-%EC%B1%84%EC%9A%A9-6%EA%B1%B4-1227-%EB%A7%88%EA%B0%90-PVpJ7V0j"
     },
     {
       "id": "2026-12-24-647",
+      "published_at": "2026-12-24T09:41:27.551723+09:00",
       "title": "[시급 16,000원/순천·광양] 12/24 알바 모음 10곳",
-      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%8B%9C%EA%B8%89-16000%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-1224-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-10%EA%B3%B3-dE3n2EEA",
-      "published_at": "2026-12-24T09:41:27.551723+09:00"
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%8B%9C%EA%B8%89-16000%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-1224-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-10%EA%B3%B3-dE3n2EEA"
+    },
+    {
+      "board": "지원금·복지",
+      "id": "2026-12-21-626",
+      "published_at": "2026-12-24T12:37:00+09:00",
+      "title": "[무료/순천] 청소년방과후아카데미 80명 (12/31 마감)",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EB%AC%B4%EB%A3%8C%EC%88%9C%EC%B2%9C-%EC%B2%AD%EC%86%8C%EB%85%84%EB%B0%A9%EA%B3%BC%ED%9B%84%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-80%EB%AA%85-1231-%EB%A7%88%EA%B0%90-AO3YmOBA"
     }
   ],
-  "total_count": 396,
-  "updated_at": "2026-12-24T09:41:27.551723+09:00"
+  "total_count": 397,
+  "updated_at": "2026-12-24T12:39:57+09:00"
 }
