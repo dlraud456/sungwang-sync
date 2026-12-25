@@ -1,5 +1,5 @@
 {
-  "last_posted_at": "2026-12-25T15:38:00+09:00",
+  "last_posted_at": "2026-12-25T17:57:00+09:00",
   "posted": [
     {
       "board": "지원금·복지",
@@ -1771,7 +1771,8 @@
     "2026-12-25-656",
     "2026-12-24-648",
     "2026-12-25-657",
-    "2026-12-25-665"
+    "2026-12-25-665",
+    "2026-12-25-658"
   ],
   "posts": [
     {
@@ -4723,8 +4724,16 @@
       "title": "[순천·광양·여수] 강풍주의보·밤 9시 한파주의보 (12/25)",
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EA%B0%95%ED%92%8D%EC%A3%BC%EC%9D%98%EB%B3%B4%EB%B0%A4-9%EC%8B%9C-%ED%95%9C%ED%8C%8C%EC%A3%BC%EC%9D%98%EB%B3%B4-1225-dlkZnleP",
       "note": "사용자 앱 즉시 게시(기상 특보), 게시 확인"
+    },
+    {
+      "board": "동네 뉴스·수다방",
+      "id": "2026-12-25-658",
+      "published_at": "2026-12-25T17:57:00+09:00",
+      "title": "[12/25 동네 뉴스] 공공산후조리원 9호점·첨단항만기술원 외 3건",
+      "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1225-%EB%8F%99%EB%84%A4-%EB%89%B4%EC%8A%A4-%EA%B3%B5%EA%B3%B5%EC%82%B0%ED%9B%84%EC%A1%B0%EB%A6%AC%EC%9B%90-9%ED%98%B8%EC%A0%90%EC%B2%A8%EB%8B%A8%ED%95%AD%EB%A7%8C%EA%B8%B0%EC%88%A0%EC%9B%90-%EC%99%B8-3%EA%B1%B4-Pxq1YRDd",
+      "note": "사용자 앱 예약 게시, 카페 목록에서 확인·카드 첨부/좋아요 줄 삭제 수정 완료"
     }
   ],
-  "total_count": 410,
-  "updated_at": "2026-12-25T15:40:00+09:00"
+  "total_count": 411,
+  "updated_at": "2026-12-25T18:47:00+09:00"
 }

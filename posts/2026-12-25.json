@@ -8566,7 +8566,10 @@
       "id": "2026-12-24-648",
       "images": [],
       "official_link": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/646000000122?administOrgCd=",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T12:24:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/200%EB%A7%8C%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-%EC%B2%AD%EB%85%84%EB%B6%80%EB%B6%80-%EA%B2%B0%ED%98%BC%EC%B6%95%ED%95%98%EA%B8%88-%EC%83%81%EC%8B%9C-%EC%A0%91%EC%88%98-dJ3rxVzj"
+      },
       "scheduled_time": "2026-12-25T12:24:00+09:00",
       "source": "정부24 보조금24",
       "source_title": "청년부부 결혼축하금 지원",
@@ -8662,7 +8665,10 @@
       "images": [],
       "title": "[12/25 마감] 광양 일자리·혜택 모음",
       "scheduled_time": "2026-12-25T08:57:00+09:00",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T08:57:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1225-%EB%A7%88%EA%B0%90-%EA%B4%91%EC%96%91-%EC%9D%BC%EC%9E%90%EB%A6%AC%ED%98%9C%ED%83%9D-%EB%AA%A8%EC%9D%8C-A6aZmyWj"
+      },
       "official_link": "https://gwangyang.go.kr/lecture.es?mid=a90103020000&lec_seq=1644&act=view",
       "source": "광양시청 통합예약시스템 주민자치센터 강좌 안내",
       "card_candidates": [
@@ -8677,7 +8683,10 @@
       "images": [],
       "title": "[일 93,920원/순천·광양] 공공일자리 5건 (12/28~12/31 마감)",
       "scheduled_time": "2026-12-25T09:32:00+09:00",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T09:32:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%9D%BC-93920%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91-%EA%B3%B5%EA%B3%B5%EC%9D%BC%EC%9E%90%EB%A6%AC-5%EA%B1%B4-12281231-%EB%A7%88%EA%B0%90-Pnnl62VP"
+      },
       "official_link": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11317&bbsId=11317&nttSn=1801333462",
       "source": "순천교육지원청·광양교육지원청 학교 채용공고, 순천시 별량면 공고",
       "card_candidates": [
@@ -8696,7 +8705,10 @@
       "images": [],
       "card_candidates": [],
       "official_link": "",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T09:41:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%8B%9C%EA%B8%89-20000%EC%9B%90%EC%88%9C%EC%B2%9C-1225-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-8%EA%B3%B3-daDxxoeP"
+      },
       "scheduled_time": "2026-12-25T09:41:00+09:00",
       "source": "당근알바",
       "title": "[시급 20,000원/순천] 12/25 동네 알바 모음 8곳"
@@ -8709,7 +8721,10 @@
       "images": [],
       "card_candidates": [],
       "official_link": "",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T09:51:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%8B%9C%EA%B8%89-13000%EC%9B%90%EA%B4%91%EC%96%91-1225-%EB%8F%99%EB%84%A4-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%9D%8C-8%EA%B3%B3-A0n00kmd"
+      },
       "scheduled_time": "2026-12-25T09:52:00+09:00",
       "source": "당근알바",
       "title": "[시급 13,000원/광양] 12/25 동네 알바 모음 8곳"
@@ -8728,7 +8743,14 @@
       "id": "2026-12-25-657",
       "images": [],
       "official_link": "",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T12:31:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%ED%95%9C%EC%9A%B0-%EA%BD%83%EB%93%B1%EC%8B%AC-11000%EC%9B%90%EC%82%AC%EA%B3%BC-8800%EC%9B%90-%EC%99%B8-1227-%EB%A7%88%EA%B0%90-jvO4GzoA",
+        "urls": [
+          "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C-%ED%95%9C%EC%9A%B0-%EA%BD%83%EB%93%B1%EC%8B%AC-11000%EC%9B%90%EC%82%AC%EA%B3%BC-8800%EC%9B%90-%EC%99%B8-1227-%EB%A7%88%EA%B0%90-jvO4GzoA",
+          "https://cafe.daangn.com/sungwang-sosigt/posts/%EA%B4%91%EC%96%91-%ED%82%B9%ED%81%AC%EB%9E%A9-10900%EC%9B%90%EB%8C%80%EB%B0%A9%EC%96%B4-32900%EC%9B%90-%EC%99%B8-1225-%EB%A7%88%EA%B0%90-PBzw10QP"
+        ]
+      },
       "scheduled_time": "2026-12-25T12:31:00+09:00",
       "source": "순천농협 파머스마켓 본점·봉화점, 순천광양축협 하나로마트 용담점, 광양농협·동광양농협 하나로마트 공식 채널",
       "title": "[순천·광양] 한우 꽃등심 11,000원·킹크랩 10,900원 외 (12/25 마감)"
@@ -8748,7 +8770,10 @@
         "https://raw.githubusercontent.com/dlraud456/sungwang-sync/main/images/card-news/2026-12-25.png"
       ],
       "official_link": "",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-25T17:57:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/1225-%EB%8F%99%EB%84%A4-%EB%89%B4%EC%8A%A4-%EA%B3%B5%EA%B3%B5%EC%82%B0%ED%9B%84%EC%A1%B0%EB%A6%AC%EC%9B%90-9%ED%98%B8%EC%A0%90%EC%B2%A8%EB%8B%A8%ED%95%AD%EB%A7%8C%EA%B8%B0%EC%88%A0%EC%9B%90-%EC%99%B8-3%EA%B1%B4-Pxq1YRDd"
+      },
       "scheduled_time": "2026-12-25T17:57:00+09:00",
       "source": "연합뉴스·전남일보·광양신문",
       "title": "[12/25 동네 뉴스] 공공산후조리원 9호점·첨단항만기술원 외 3건"
@@ -8870,6 +8895,6 @@
       "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-%EA%B0%95%ED%92%8D%EC%A3%BC%EC%9D%98%EB%B3%B4%EB%B0%A4-9%EC%8B%9C-%ED%95%9C%ED%8C%8C%EC%A3%BC%EC%9D%98%EB%B3%B4-1225-dlkZnleP"
     }
   ],
-  "updated_at": "2026-12-25T15:40:00+09:00",
+  "updated_at": "2026-12-25T18:47:00+09:00",
   "version": "final"
 }
