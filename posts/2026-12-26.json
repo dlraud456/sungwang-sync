@@ -8886,7 +8886,10 @@
       "id": "2026-12-26-663",
       "images": [],
       "official_link": "",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-26T12:41:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EC%97%B0-%EC%B5%9C%EB%8C%80-600%EB%A7%8C%EC%9B%90%EC%88%9C%EC%B2%9C%EA%B4%91%EC%96%91%EC%97%AC%EC%88%98-2027%EB%85%84-1%ED%95%99%EA%B8%B0-%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88-17-%EB%A7%88%EA%B0%90-AROWJXvP"
+      },
       "scheduled_time": "2026-12-26T12:41:00+09:00",
       "source": "정부24 보조금24 국가장학금, 교육부·한국장학재단 안내",
       "title": "[연 최대 600만원/순천·광양·여수] 2027년 1학기 국가장학금 (1/7 마감)"
@@ -8958,7 +8961,10 @@
         "[순천] LH 청년 매입임대 4호 보증금 100만원부터"
       ],
       "official_link": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?mi=1026&ccrCnntSysDsCd=03&panId=2015122300021203&uppAisTpCd=13&aisTpCd=26",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-26T13:30:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/%EB%B3%B4%EC%A6%9D%EA%B8%88-100%EB%A7%8C%EC%9B%90%EB%B6%80%ED%84%B0%EC%88%9C%EC%B2%9C-LH-%EC%B2%AD%EB%85%84-%EB%A7%A4%EC%9E%84%EC%9E%84%EB%8C%80-4%ED%98%B8-16-%EB%A7%88%EA%B0%90-d9a77Znd"
+      },
       "scheduled_time": "2026-12-26T13:30:00+09:00",
       "source": "LH청약플러스 광주전남지역본부 청년 매입임대주택 예비입주자 모집공고",
       "title": "[보증금 100만원부터/순천] LH 청년 매입임대 4호 (1/6 마감)",
@@ -8966,6 +8972,6 @@
       "note": "사용자 앱 예약 13:30 (2026-12-26 확인)"
     }
   ],
-  "updated_at": "2026-12-26T13:14:00+09:00",
+  "updated_at": "2026-12-26T15:35:01+09:00",
   "version": "final"
 }
