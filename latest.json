@@ -8903,7 +8903,10 @@
       ],
       "title": "[주간 일자리 모음] 순천·광양·여수 공공·대기업 10건 (12/26)",
       "scheduled_time": "2026-12-26T18:03:00+09:00",
-      "published": null,
+      "published": {
+        "published_at": "2026-12-26T18:00:00+09:00",
+        "url": "https://cafe.daangn.com/sungwang-sosigt/posts/주간-일자리-모음-순천광양여수-공공대기업-10건-1226-j8nWngJP"
+      },
       "official_link": "",
       "source": "순천시청·광양시청·여수시청 채용 공고, 포스코그룹 채용 홈페이지, 고용24·잡알리오 채용정보",
       "card_candidates": [
@@ -8972,6 +8975,6 @@
       "note": "사용자 앱 예약 13:30 (2026-12-26 확인)"
     }
   ],
-  "updated_at": "2026-12-26T15:35:01+09:00",
+  "updated_at": "2026-12-26T18:06:00+09:00",
   "version": "final"
 }
