@@ -309,11 +309,9 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     click(pg, coords, "body_input")
     if photo:
         attach_photo(pg, coords, photo)
-        pause(1.5, 2.2)
-        # 사진 업로드 후에는 body_input 위치가 사진에 덮이므로
-        # 문서 맨 아래(Cmd+Down)로 이동한 뒤 줄을 내려(Enter) 본문 붙여넣기
-        click(pg, coords, "body_input")
-        pause(0.3, 0.5)
+        pause(1.8, 2.5)
+        # 파일 열기 창 때문에 크롬 창이 옆으로 밀리거나 사진이 body_input을 덮으므로
+        # 마우스 클릭 없이 키보드만으로 사진 바로 아래 줄로 이동해 본문 붙여넣기
         pg.press("right")
         pause(0.2, 0.3)
         pg.hotkey("command", "down")
