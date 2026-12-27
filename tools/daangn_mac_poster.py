@@ -287,10 +287,31 @@ def find_submit_bar(pg, x_max_ratio=0.55):
         return None
 
 
+def snap_daangn_window_left():
+    """당근카페 탭이 있는 Chrome 창을 크기는 그대로 두고 항상 화면 왼쪽(x=0, y=25)으로 자동 정렬."""
+    script = '''tell application "Google Chrome"
+  repeat with w in windows
+    repeat with t in tabs of w
+      if URL of t contains "cafe.daangn.com" then
+        set b to bounds of w
+        set w_width to (item 3 of b) - (item 1 of b)
+        set w_height to (item 4 of b) - (item 2 of b)
+        set bounds of w to {0, 25, w_width, 25 + w_height}
+        set index of w to 1
+        return
+      end if
+    end repeat
+  end repeat
+end tell'''
+    subprocess.run(["osascript", "-e", script], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def post_one(pg, coords, title, body, board=None, photo=None):
-    # 새 탭/엉뚱한 창(뚱이)에 열리지 않도록 앱만 활성화하고 고정 당근 탭을 직접 클릭
+    # 새 탭/엉뚱한 창(뚱이)에 열리지 않도록 앱만 활성화하고 당근 창을 자동 왼쪽 정렬
     subprocess.run(["open", "-a", "Google Chrome"])
-    pause(1.0, 1.6)
+    pause(0.8, 1.2)
+    snap_daangn_window_left()
+    pause(0.6, 1.0)
     if "cafe_tab" in coords:
         click(pg, coords, "cafe_tab")
         pause(1.0, 1.6)
