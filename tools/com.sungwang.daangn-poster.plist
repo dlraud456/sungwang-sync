@@ -17,34 +17,16 @@
 		<string>__REPO__/tools/daangn_mac_poster.py</string>
 		<string>post</string>
 		<string>--auto</string>
-		<string>--all-due</string>
 		<string>--yes</string>
 		<string>--jitter</string>
-		<string>600</string>
+		<string>120</string>
 		<string>--repo</string>
 		<string>__REPO__</string>
 	</array>
 	<key>WorkingDirectory</key>
 	<string>__REPO__</string>
-	<key>StartCalendarInterval</key>
-	<array>
-		<dict>
-			<key>Hour</key><integer>8</integer>
-			<key>Minute</key><integer>40</integer>
-		</dict>
-		<dict>
-			<key>Hour</key><integer>9</integer>
-			<key>Minute</key><integer>20</integer>
-		</dict>
-		<dict>
-			<key>Hour</key><integer>12</integer>
-			<key>Minute</key><integer>0</integer>
-		</dict>
-		<dict>
-			<key>Hour</key><integer>18</integer>
-			<key>Minute</key><integer>0</integer>
-		</dict>
-	</array>
+	<key>StartInterval</key>
+	<integer>600</integer>
 	<key>StandardOutPath</key>
 	<string>__HOME__/.daangn_mac_poster.launchd.log</string>
 	<key>StandardErrorPath</key>

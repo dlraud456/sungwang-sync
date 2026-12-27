@@ -93,6 +93,14 @@ def log(msg):
         pass
 
 
+def run_t(cmd, timeout=15, **kw):
+    try:
+        return subprocess.run(cmd, timeout=timeout, **kw)
+    except subprocess.TimeoutExpired:
+        log(f"명령 시간 초과, 중단: {cmd[0]}")
+        raise SystemExit(1)
+
+
 def is_screen_locked():
     """launchd 무인 실행 시 잠금 화면 헛클릭 방지 (Quartz 없으면 False로 통과)."""
     try:
@@ -164,13 +172,17 @@ def load_today_drafts(repo, date=None):
     return drafts
 
 
-def posted_ids():
+def posted_ids(repo=None):
+    ids = set()
     if POSTED_PATH.exists():
-        try:
-            return set(json.loads(POSTED_PATH.read_text(encoding="utf-8")))
-        except (ValueError, OSError):
-            return set()
-    return set()
+        ids |= set(json.loads(POSTED_PATH.read_text(encoding="utf-8")))
+    if repo:
+        hp = repo / "posted_history.json"
+        if hp.exists():
+            data = json.loads(hp.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                ids |= set(data.get("posted_ids", []))
+    return ids
 
 
 def mark_posted(draft_id):
@@ -184,7 +196,7 @@ def mark_posted(draft_id):
 
 def due_drafts(repo, all_due=False):
     now = datetime.now().astimezone()
-    done = posted_ids()
+    done = posted_ids(repo)
     out = []
     for p in load_today_drafts(repo):
         if p.get("id") in done:
@@ -265,11 +277,11 @@ def attach_photo(pg, coords, photo):
 
 
 def clean_body(body):
-    """내부용 줄 제거: 카드 후보, 전단 없음 안내, 알바 원본 URL 줄은 그대로 둔다
-    (링크카드는 허용). 카드 후보 줄만 뺀다."""
+    """내부용 줄 제거: 카드 후보, 전단 없음 안내, 가입인사 유도 내부 메모."""
     lines = [ln for ln in body.splitlines()
              if not ln.strip().startswith("카드 후보")
-             and "전단 없음" not in ln]
+             and "전단 없음" not in ln
+             and "가입인사 1번이면 바로 열립니다" not in ln]
     return "\n".join(lines).strip()
 
 
@@ -284,7 +296,7 @@ def get_safari_daangn_url():
   end repeat
   return ""
 end tell'''
-    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    r = run_t(["osascript", "-e", script], capture_output=True, text=True)
     return r.stdout.strip()
 
 
@@ -361,7 +373,7 @@ def _find_yellow_boxes(pg, win_bounds=(0, 31, 738, 811), top_exclude_pt=130):
 
 
 def click_submit_by_find_highlight(pg, keyword="글쓰기", win_bounds=(0, 31, 738, 811),
-                                   max_jumps=8, fail_shot="/tmp/daangn_submit_fail.png"):
+                                   max_jumps=25, fail_shot="/tmp/daangn_submit_fail.png"):
     """Safari 메뉴 '편집→찾기→찾기…'로 Find 바를 열고 노란 하이라이트(#FFE600~#FFFF55) 중심을
     Escape를 누르지 않은 상태(뷰포트 32pt 밀림 방지)에서 그대로 180ms 클릭한다."""
     subprocess.run(["pbcopy"], input=keyword.encode("utf-8"), check=True)
@@ -548,21 +560,29 @@ def snap_daangn_window_left():
   set bounds of w to {0, 31, 738, 811}
   return "OK_NEW"
 end tell'''
-    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    r = run_t(["osascript", "-e", script], capture_output=True, text=True)
     log(f"Safari 당근 창 왼쪽 정렬: {r.stdout.strip() or r.stderr.strip()}")
 
 
-def post_one(pg, coords, title, body, board=None, photo=None):
+def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
+    # 알 수 없는 게시판은 잘못된 곳에 올리지 않도록 즉시 중단
+    board_key = BOARDS.get(board or "") or BOARD_ALIASES.get(board or "")
+    if not board_key:
+        log(f"알 수 없는 게시판 '{board}' — 게시 중단")
+        return False
     # Safari 전용: Chrome(똘이·뚱이·Meta Muse 바) 완전 분리 + 카페 홈 자동 이동 + 절대 좌표 정렬
-    subprocess.run(["open", "-a", "Safari"])
+    run_t(["open", "-a", "Safari"])
     pause(0.8, 1.2)
     snap_daangn_window_left()
     pause(2.0, 2.8)  # 카페 홈 로딩 대기
+    cur_url = get_safari_daangn_url()
+    if "cafe.daangn.com/sungwang-sosigt" not in cur_url:
+        log(f"카페 URL 아님(로그인 풀림/잠금 의심): '{cur_url}' — 게시 중단")
+        return False
     # 글쓰기 버튼 클릭부터 시작
     click(pg, coords, "write_btn")
     pause(1.0, 1.6)
     # 게시판: 드롭다운 열고 항목 클릭
-    board_key = BOARDS.get(board or "") or BOARD_ALIASES.get(board or "", "board_news")
     if "board_dropdown" in coords:
         click(pg, coords, "board_dropdown")
         pause(0.8, 1.2)
@@ -596,13 +616,17 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     if not clicked:
         log("노란 하이라이트 실패 → 게시 중단 (엉뚱한 버튼 클릭 방지)")
         return False
-    # 네트워크 지연 대비 1초 간격 최대 12초 폴링 (성공→실패 오판 중복 게시 방지)
+    # 네트워크 지연 대비 1초 간격 최대 12초 폴링 (/posts/ 글 URL만 성공 인정)
+    if draft_id and draft_id != "test":
+        mark_posted(draft_id)
+        log(f"중복 방지 선기록 완료: {draft_id}")
     after_url = before_url
     ok = False
     for _ in range(12):
         time.sleep(1.0)
         after_url = get_safari_daangn_url()
-        if after_url and after_url != before_url and "/posts/new" not in after_url:
+        if (after_url and after_url != before_url
+                and "/posts/" in after_url and "/posts/new" not in after_url):
             ok = True
             break
     log(f"URL 확인: {before_url} → {after_url} (성공={ok})")
@@ -662,22 +686,44 @@ def list_drafts(repo):
 
 
 def acquire_lock():
-    if LOCK_PATH.exists() and time.time() - LOCK_PATH.stat().st_mtime < 1800:
-        log("다른 실행이 진행 중이라 종료 (잠금 파일 30분 이내)")
-        sys.exit(0)
-    LOCK_PATH.write_text(str(os.getpid()), encoding="utf-8")
+    try:
+        fd = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        if time.time() - LOCK_PATH.stat().st_mtime < 1800:
+            log("다른 실행이 진행 중이라 종료 (잠금 파일 30분 이내)")
+            sys.exit(0)
+        LOCK_PATH.unlink(missing_ok=True)
+        return acquire_lock()
+    os.write(fd, str(os.getpid()).encode("utf-8"))
+    os.close(fd)
 
 
 def release_lock():
-    LOCK_PATH.unlink(missing_ok=True)
+    try:
+        if LOCK_PATH.read_text(encoding="utf-8").strip() == str(os.getpid()):
+            LOCK_PATH.unlink(missing_ok=True)
+    except OSError:
+        pass
 
 
 def post(args):
+    now = datetime.now()
+    if args.auto and not (8 <= now.hour < 20):
+        return
     repo = repo_root(args.repo)
+    if args.auto and not args.dry_run:
+        r = run_t(["git", "-C", str(repo), "pull", "--ff-only"],
+                  capture_output=True, text=True, timeout=30)
+        if r.returncode != 0:
+            log(f"git pull 실패, 게시 중단: {r.stderr.strip()}")
+            return
     if args.test:
         jobs = [{"id": "test", "title": TEST_TITLE, "body": TEST_BODY,
                  "board": "동네 뉴스·수다방"}]
     elif args.id:
+        if args.id in posted_ids(repo):
+            log(f"이미 제출 기록 있음(posted_ids): {args.id}")
+            return
         jobs = [p for p in load_today_drafts(repo) if p.get("id") == args.id]
         if not jobs:
             log(f"초안 없음 또는 이미 발행됨: {args.id}")
@@ -696,32 +742,35 @@ def post(args):
         log("좌표 파일 없음 → 먼저 calibrate")
         sys.exit(1)
     coords = json.loads(COORDS_PATH.read_text(encoding="utf-8"))
-    if args.jitter:
-        wait = random.randint(0, args.jitter)
-        log(f"무작위 지연 {wait}초")
-        time.sleep(wait)
-    if not args.yes:
-        print("5초 뒤 시작합니다. 마우스/키보드 건드리지 마세요. (중단: 좌상단 모서리)")
-        time.sleep(5)
     acquire_lock()
     try:
         if is_screen_locked():
             log("화면이 잠겨 있어 게시를 건너뜁니다.")
             return
+        if args.jitter:
+            wait = random.randint(0, args.jitter)
+            log(f"무작위 지연 {wait}초")
+            time.sleep(wait)
+        if not args.yes:
+            print("5초 뒤 시작합니다. 마우스/키보드 건드리지 마세요. (중단: 좌상단 모서리)")
+            time.sleep(5)
         pg = get_pyautogui()
         for i, p in enumerate(jobs):
             if i:
                 pause(20, 40)  # 같은 구간 간격
             photo = args.photo
             if not photo and p.get("images"):
-                photo = str(repo / p["images"][0])
+                cand = repo / p["images"][0]
+                if not cand.exists():
+                    log(f"썸네일 파일 없음 — 게시 중단: {cand}")
+                    continue
+                photo = str(cand)
             ok = post_one(pg, coords, p["title"], p["body"],
-                          board=p.get("board"), photo=photo)
-            if ok and p.get("id") and p["id"] != "test":
-                mark_posted(p["id"])
-                log(f"게시 확인 및 기록 완료: {p.get('id')}")
-            elif not ok:
-                log(f"게시 미확인 — posted 기록 보류: {p.get('id')} (화면에서 수동 확인 필요)")
+                          board=p.get("board"), photo=photo, draft_id=p.get("id"))
+            if ok:
+                log(f"게시 확인 완료: {p.get('id')}")
+            else:
+                log(f"게시 미확인 — 선기록 유지(중복 방지), 화면 수동 확인 필요: {p.get('id')}")
     finally:
         release_lock()
 
