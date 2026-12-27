@@ -360,14 +360,18 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         pause(0.5, 0.8)
         attach_photo(pg, coords, photo)
         pause(2.0, 2.5)
-    # 본문/썸네일 길이와 무관하게 화면 맨 아래까지 확실히 스크롤한 뒤
-    # 회색 '글쓰기' 버튼(#F3F4F5)을 픽셀 탐색하고 180ms 실제 누르기로 클릭
+    # 본문/썸네일 길이와 무관하게 Cmd+F "글쓰기" (물리 key code 3/9, 한글 IME ㄹ 방지)로
+    # 정확히 버튼 위치로 이동한 뒤 회색 '글쓰기' 버튼(#F3F4F5)을 색깔 탐색하고 180ms 클릭
     pause(0.8, 1.2)
-    pg.moveTo(370, 500, duration=0.3)
-    for _ in range(4):
-        pg.scroll(-3000)
-        pause(0.25, 0.4)
-    pause(0.8, 1.2)
+    clipboard_copy("글쓰기")
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 3 using command down'])
+    pause(0.4, 0.6)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
+    pause(0.4, 0.6)
+    pg.press("enter")
+    pause(0.6, 0.9)
+    pg.press("escape")
+    pause(0.6, 1.0)
     log("등록(회색 '글쓰기') 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
     pos = find_submit_bar(pg)
     if pos:
