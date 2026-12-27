@@ -309,7 +309,17 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     click(pg, coords, "body_input")
     if photo:
         attach_photo(pg, coords, photo)
+        pause(1.5, 2.2)
+        # 사진 업로드 후에는 body_input 위치가 사진에 덮이므로
+        # 문서 맨 아래(Cmd+Down)로 이동한 뒤 줄을 내려(Enter) 본문 붙여넣기
         click(pg, coords, "body_input")
+        pause(0.3, 0.5)
+        pg.press("right")
+        pause(0.2, 0.3)
+        pg.hotkey("command", "down")
+        pause(0.2, 0.3)
+        pg.press("enter")
+        pause(0.3, 0.5)
     paste(pg, clean_body(body))
     # 본문 길이와 무관하게 회색 '글쓰기' 버튼(#F3F4F5)을 화면에 불러와 자동 탐색 후 클릭
     pause(0.8, 1.2)
