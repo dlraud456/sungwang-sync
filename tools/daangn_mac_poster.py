@@ -218,19 +218,21 @@ def attach_photo(pg, coords, photo):
     if not photo.exists():
         log(f"사진 파일 없음, 첨부 건너뜀: {photo}")
         return
+    pause(0.6, 0.9)
     if not click(pg, coords, "photo_btn", required=False):
         log("photo_btn 좌표 없음, 첨부 건너뜀")
         return
-    pause(1.0, 1.6)
-    pg.hotkey("command", "shift", "g")   # 파일 선택 창: 폴더로 이동
-    pause(0.8, 1.2)
+    pause(2.0, 2.8)  # Safari 파일 열기 시트 완전 오픈 대기
+    # 한글 IME 100% 무시: Cmd+Shift+G (key code 5), Cmd+V (key code 9)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
+    pause(0.9, 1.3)
     clipboard_copy(str(photo))
-    pg.hotkey("command", "v")
-    pause(0.5, 0.8)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
+    pause(0.6, 0.9)
     pg.press("enter")                    # 경로 확정
     pause(1.0, 1.6)
     pg.press("enter")                    # 파일 선택 확정
-    pause(1.5, 2.5)
+    pause(1.8, 2.5)
 
 
 def clean_body(body):
