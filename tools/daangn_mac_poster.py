@@ -349,6 +349,8 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         pause(0.2, 0.3)
         pg.press("up")
         pause(0.3, 0.5)
+        pg.scroll(2000)  # 본문 입력 중 화면이 밀려도 photo_btn 위치를 항상 맨 위 기준으로 복구
+        pause(0.5, 0.8)
         attach_photo(pg, coords, photo)
         pause(2.0, 2.5)
     # 본문 길이와 무관하게 회색 '글쓰기' 버튼(#F3F4F5)을 화면에 불러와 자동 탐색 후 클릭
