@@ -288,22 +288,21 @@ def find_submit_bar(pg, x_max_ratio=0.55):
 
 
 def snap_daangn_window_left():
-    """당근카페 탭이 있는 Chrome 창을 크기는 그대로 두고 항상 화면 왼쪽(x=0, y=25)으로 자동 정렬."""
+    """당근 탭이 있는 Chrome 창을 언제나 정확히 {0, 31, 738, 811}로 절대 고정."""
     script = '''tell application "Google Chrome"
   repeat with w in windows
     repeat with t in tabs of w
-      if URL of t contains "cafe.daangn.com" then
-        set b to bounds of w
-        set w_width to (item 3 of b) - (item 1 of b)
-        set w_height to (item 4 of b) - (item 2 of b)
-        set bounds of w to {0, 25, w_width, 25 + w_height}
+      if URL of t contains "daangn" then
+        set bounds of w to {0, 31, 738, 811}
         set index of w to 1
-        return
+        return "OK"
       end if
     end repeat
   end repeat
+  return "NOT_FOUND"
 end tell'''
-    subprocess.run(["osascript", "-e", script], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    log(f"당근 창 왼쪽 정렬: {r.stdout.strip() or r.stderr.strip()}")
 
 
 def post_one(pg, coords, title, body, board=None, photo=None):
