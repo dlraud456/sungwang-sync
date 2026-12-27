@@ -275,7 +275,8 @@ def find_submit_bar(pg, x_max_ratio=0.55):
                 bar_rows.append((y, min(xs), max(xs)))
         if not bar_rows:
             return None
-        # 가장 긴 연속 세로 블록(버튼 본체) 선택 — 16px 이상(Retina 기준 ~32px+)
+        # 연속 세로 블록 중 배경/푸터 거대 덩어리를 제외하고
+        # 실제 버튼 높이(Retina 기준 50~150px, 논리 25~75px) 블록만 골라 가장 아래 버튼 선택
         blocks = []
         cur = [bar_rows[0]]
         for item in bar_rows[1:]:
@@ -285,9 +286,15 @@ def find_submit_bar(pg, x_max_ratio=0.55):
                 blocks.append(cur)
                 cur = [item]
         blocks.append(cur)
-        best = max(blocks, key=len)
-        if len(best) < 3:
-            return None
+        btn_blocks = [b for b in blocks if 40 <= (b[-1][0] - b[0][0]) <= 160]
+        if btn_blocks:
+            best = btn_blocks[-1]
+        else:
+            # 폴백: 너무 큰 배경(200px+)만 빼고 가장 아래 블록
+            small = [b for b in blocks if (b[-1][0] - b[0][0]) < 200]
+            if not small:
+                return None
+            best = small[-1]
         mid_y = (best[0][0] + best[-1][0]) / 2
         mid_x = (best[len(best) // 2][1] + best[len(best) // 2][2]) / 2
         return (int(mid_x / sx), int(mid_y / sy))
