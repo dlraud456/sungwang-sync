@@ -60,6 +60,7 @@ BOARDS = {
 }
 
 POINTS = [
+    ("cafe_tab", "⓪ 고정된 당근카페 탭 아이콘 (왼쪽 창 맨 왼쪽, 선택 s=건너뛰기)"),
     ("write_btn", "① 글쓰기 버튼 (카페 홈, 자동 스크롤 후 복귀한 상태)"),
     ("board_dropdown", "② 게시판 드롭다운 (글쓰기 화면, 닫힌 상태의 선택 칸)"),
 ] + [(key, f"게시판 항목 '{name}' (드롭다운 연 상태)") for name, key in BOARDS.items()] + [
@@ -241,9 +242,13 @@ def clean_body(body):
 
 
 def post_one(pg, coords, title, body, board=None, photo=None):
-    subprocess.run(["open", "-a", "Google Chrome", CAFE_URL])
-    pause(2.0, 2.5)
-    # 가장 처음: 글쓰기 버튼 클릭부터 시작
+    # 새 탭/엉뚱한 창(뚱이)에 열리지 않도록 앱만 활성화하고 고정 당근 탭을 직접 클릭
+    subprocess.run(["open", "-a", "Google Chrome"])
+    pause(1.0, 1.6)
+    if "cafe_tab" in coords:
+        click(pg, coords, "cafe_tab")
+        pause(1.0, 1.6)
+    # 글쓰기 버튼 클릭부터 시작
     click(pg, coords, "write_btn")
     pause(1.0, 1.6)
     # 게시판: 드롭다운 열고 항목 클릭
@@ -294,8 +299,8 @@ def check(repo):
 
 def calibrate():
     pg = get_pyautogui()
-    subprocess.run(["open", "-a", "Google Chrome", CAFE_URL])
-    print("크롬을 열었습니다. 로그인·창 위치 고정, 홈 맨 위(스크롤 복귀 상태) 기준.")
+    subprocess.run(["open", "-a", "Google Chrome"])
+    print("크롬을 활성화했습니다. 고정된 당근카페 탭(왼쪽 창 맨 왼쪽)·창 위치를 고정하세요.")
     print("각 항목에 마우스 올려두고 터미널로 돌아와 Enter (s=건너뛰기, 기존 값 유지)")
     coords = {}
     if COORDS_PATH.exists():
