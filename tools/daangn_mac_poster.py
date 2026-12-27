@@ -61,7 +61,6 @@ BOARDS = {
 }
 
 POINTS = [
-    ("cafe_tab", "⓪ 고정된 당근카페 탭 아이콘 (왼쪽 창 맨 왼쪽, 선택 s=건너뛰기)"),
     ("write_btn", "① 글쓰기 버튼 (카페 홈, 자동 스크롤 후 복귀한 상태)"),
     ("board_dropdown", "② 게시판 드롭다운 (글쓰기 화면, 닫힌 상태의 선택 칸)"),
 ] + [(key, f"게시판 항목 '{name}' (드롭다운 연 상태)") for name, key in BOARDS.items()] + [
@@ -288,33 +287,39 @@ def find_submit_bar(pg, x_max_ratio=0.55):
 
 
 def snap_daangn_window_left():
-    """당근 탭이 있는 Chrome 창을 언제나 정확히 {0, 31, 738, 811}로 절대 고정."""
-    script = '''tell application "Google Chrome"
+    """Safari 전용 — Meta Muse 디버깅 바 0%, Chrome(똘이·뚱이) 완전 격리.
+    당근 탭을 카페 홈으로 이동하고 창을 항상 {0, 31, 738, 811}로 절대 고정."""
+    script = '''tell application "Safari"
+  activate
+  if (count of windows) is 0 then
+    make new document with properties {URL:"https://cafe.daangn.com/sungwang-sosigt"}
+  end if
   repeat with w in windows
     repeat with t in tabs of w
-      if URL of t contains "daangn" then
+      if (URL of t) contains "daangn" then
+        set current tab of w to t
+        set URL of t to "https://cafe.daangn.com/sungwang-sosigt"
         set bounds of w to {0, 31, 738, 811}
         set index of w to 1
-        set URL of t to "https://cafe.daangn.com/sungwang-sosigt"
         return "OK"
       end if
     end repeat
   end repeat
-  return "NOT_FOUND"
+  set w to front window
+  set URL of current tab of w to "https://cafe.daangn.com/sungwang-sosigt"
+  set bounds of w to {0, 31, 738, 811}
+  return "OK_NEW"
 end tell'''
     r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
-    log(f"당근 창 왼쪽 정렬: {r.stdout.strip() or r.stderr.strip()}")
+    log(f"Safari 당근 창 왼쪽 정렬: {r.stdout.strip() or r.stderr.strip()}")
 
 
 def post_one(pg, coords, title, body, board=None, photo=None):
-    # 새 탭/엉뚱한 창(뚱이)에 열리지 않도록 앱만 활성화하고 당근 창을 자동 왼쪽 정렬
-    subprocess.run(["open", "-a", "Google Chrome"])
+    # Safari 전용: Chrome(똘이·뚱이·Meta Muse 바) 완전 분리 + 카페 홈 자동 이동 + 절대 좌표 정렬
+    subprocess.run(["open", "-a", "Safari"])
     pause(0.8, 1.2)
     snap_daangn_window_left()
-    pause(0.6, 1.0)
-    if "cafe_tab" in coords:
-        click(pg, coords, "cafe_tab")
-        pause(1.0, 1.6)
+    pause(2.0, 2.8)  # 카페 홈 로딩 대기
     # 글쓰기 버튼 클릭부터 시작
     click(pg, coords, "write_btn")
     pause(1.0, 1.6)
