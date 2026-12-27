@@ -56,6 +56,7 @@ BOARDS = {
     "지원금·복지": "board_support",
     "동네 알바·단기": "board_alba",
     "마트·할인·생활혜택": "board_mart",
+    "동네 축제·행사·체험": "board_festival",
     "동네 축제·영화·신규오픈": "board_festival",
 }
 
