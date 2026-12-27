@@ -394,8 +394,8 @@ def check(repo):
 
 def calibrate():
     pg = get_pyautogui()
-    subprocess.run(["open", "-a", "Google Chrome"])
-    print("크롬을 활성화했습니다. 고정된 당근카페 탭(왼쪽 창 맨 왼쪽)·창 위치를 고정하세요.")
+    subprocess.run(["open", "-a", "Safari"])
+    print("Safari를 활성화했습니다. {0, 31, 1440, 811} 전체 너비 그대로 유지하세요.")
     print("각 항목에 마우스 올려두고 터미널로 돌아와 Enter (s=건너뛰기, 기존 값 유지)")
     coords = {}
     if COORDS_PATH.exists():
