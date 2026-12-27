@@ -263,15 +263,15 @@ def find_submit_bar(pg, x_max_ratio=0.55):
         x_end = int(iw * x_max_ratio)
         # 연속된 회색 가로줄(버튼) 높이 구간 탐색
         bar_rows = []
-        for y in range(int(ih * 0.15), int(ih * 0.95), 2):
+        for y in range(int(ih * 0.10), int(ih * 0.98), 2):
             hits = 0
             xs = []
             for x in range(int(iw * 0.02), x_end, 4):
                 r, g, b = px[x, y]
-                if abs(r - 243) <= 5 and abs(g - 244) <= 5 and abs(b - 245) <= 5:
+                if abs(r - 243) <= 8 and abs(g - 244) <= 8 and abs(b - 245) <= 8:
                     hits += 1
                     xs.append(x)
-            if hits >= int((x_end * 0.55) / 4):
+            if hits >= int((x_end * 0.35) / 4):
                 bar_rows.append((y, min(xs), max(xs)))
         if not bar_rows:
             return None
@@ -286,7 +286,7 @@ def find_submit_bar(pg, x_max_ratio=0.55):
                 cur = [item]
         blocks.append(cur)
         best = max(blocks, key=len)
-        if len(best) < 6:
+        if len(best) < 3:
             return None
         mid_y = (best[0][0] + best[-1][0]) / 2
         mid_x = (best[len(best) // 2][1] + best[len(best) // 2][2]) / 2
