@@ -579,7 +579,7 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         return False
     pause(1.5, 2.0)
     after_url = get_safari_daangn_url()
-    ok = bool(after_url and after_url != before_url and "write" not in after_url and "posts/new" not in after_url)
+    ok = bool(after_url and after_url != before_url and "/posts/new" not in after_url)
     log(f"URL 확인: {before_url} → {after_url} (성공={ok})")
     return ok
 
