@@ -288,7 +288,7 @@ def find_submit_bar(pg, x_max_ratio=0.55):
 
 def snap_daangn_window_left():
     """Safari 전용 — Meta Muse 디버깅 바 0%, Chrome(똘이·뚱이) 완전 격리.
-    당근 탭을 카페 홈으로 이동하고 창을 항상 {0, 31, 1440, 811}로 절대 고정."""
+    당근 탭을 카페 홈으로 이동하고 창을 항상 {0, 31, 738, 811}로 절대 고정."""
     script = '''tell application "Safari"
   activate
   if (count of windows) is 0 then
@@ -299,7 +299,7 @@ def snap_daangn_window_left():
       if (URL of t) contains "daangn" then
         set current tab of w to t
         set URL of t to "https://cafe.daangn.com/sungwang-sosigt"
-        set bounds of w to {0, 31, 1440, 811}
+        set bounds of w to {0, 31, 738, 811}
         set index of w to 1
         return "OK"
       end if
@@ -307,7 +307,7 @@ def snap_daangn_window_left():
   end repeat
   set w to front window
   set URL of current tab of w to "https://cafe.daangn.com/sungwang-sosigt"
-  set bounds of w to {0, 31, 1440, 811}
+  set bounds of w to {0, 31, 738, 811}
   return "OK_NEW"
 end tell'''
     r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
@@ -395,7 +395,7 @@ def check(repo):
 def calibrate():
     pg = get_pyautogui()
     subprocess.run(["open", "-a", "Safari"])
-    print("Safari를 활성화했습니다. {0, 31, 1440, 811} 전체 너비 그대로 유지하세요.")
+    print("Safari를 활성화했습니다. {0, 31, 738, 811} 전체 너비 그대로 유지하세요.")
     print("각 항목에 마우스 올려두고 터미널로 돌아와 Enter (s=건너뛰기, 기존 값 유지)")
     coords = {}
     if COORDS_PATH.exists():
