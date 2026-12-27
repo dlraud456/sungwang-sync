@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  순광소식통 OS 네이티브 자동 게시 (launchd)
+  설치: tools/install-launchd.sh 실행 (경로 치환 + launchctl load)
+  시각은 구간 시작점이고, 스크립트 jitter 600 이 0~10분 무작위 지연을 더한다.
+  구간: 아침 마감 08:40 / 아침 일자리 09:20 / 낮 12:00 / 저녁 18:00
+  맥이 잠들어 있으면 깨어난 뒤 한 번 실행된다. due 초안이 없으면 조용히 종료.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.sungwang.daangn-poster</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__PYTHON3__</string>
+		<string>__REPO__/tools/daangn_mac_poster.py</string>
+		<string>post</string>
+		<string>--auto</string>
+		<string>--all-due</string>
+		<string>--yes</string>
+		<string>--jitter</string>
+		<string>600</string>
+		<string>--repo</string>
+		<string>__REPO__</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>__REPO__</string>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Hour</key><integer>8</integer>
+			<key>Minute</key><integer>40</integer>
+		</dict>
+		<dict>
+			<key>Hour</key><integer>9</integer>
+			<key>Minute</key><integer>20</integer>
+		</dict>
+		<dict>
+			<key>Hour</key><integer>12</integer>
+			<key>Minute</key><integer>0</integer>
+		</dict>
+		<dict>
+			<key>Hour</key><integer>18</integer>
+			<key>Minute</key><integer>0</integer>
+		</dict>
+	</array>
+	<key>StandardOutPath</key>
+	<string>__HOME__/.daangn_mac_poster.launchd.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/.daangn_mac_poster.launchd.log</string>
+	<key>RunAtLoad</key>
+	<false/>
+</dict>
+</plist>

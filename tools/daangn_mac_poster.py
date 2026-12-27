@@ -1,128 +1,194 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-daangn_mac_poster.py — 맥북 일반 크롬 OS 네이티브 입력 게시 테스트
+daangn_mac_poster.py v2 — 맥북 일반 크롬 OS 네이티브 입력 게시
 확장 프로그램 / CDP / Playwright 사용 금지.
-AppleScript(open) + pbcopy + PyAutoGUI 마우스/키보드만 사용.
+open + pbcopy + PyAutoGUI 마우스/키보드/스크롤만 사용.
+
+v2 추가:
+  - 글쓰기 전 자동 스크롤 (홈에서 아래로 훑고 글쓰기 버튼 위치로 복귀)
+  - 게시판 드롭다운 클릭 → 게시판 항목 클릭 (게시판별 좌표 calibrate)
+  - 사진 첨부: 파일 선택 창에서 Cmd+Shift+G 로 경로 입력
+  - sungwang-sync/posts/<오늘>.json 에서 오늘 미발행 초안 자동 읽기
+    (published 없음 + skipped 아님 + scheduled_time 오늘, 시각순)
+  - 중복 방지: ~/.daangn_mac_posted.json 에 제출한 draft id 기록, 재제출 금지
+  - 잠금: ~/.daangn_mac_poster.lock (동시 실행 방지, 30분 지나면 무시)
+  - launchd용: --auto --yes --jitter 600 (무작위 지연 후 due 초안 게시)
 
 사용법:
-  pip3 install pyautogui pyperclip   # pyperclip은 선택, 없으면 pbcopy 사용
-  python3 ~/daangn_mac_poster.py check      # 환경·권한 확인
-  python3 ~/daangn_mac_poster.py calibrate  # 좌표 6곳 저장 (마우스 올려두고 Enter)
-  python3 ~/daangn_mac_poster.py post       # 테스트 글 1회 등록
-  python3 ~/daangn_mac_poster.py post --photo ~/workspace/your_files/sungwang-thumb/thumb-2026-12-27-news.png
+  pip3 install pyautogui            # pyperclip 선택, 없으면 pbcopy
+  python3 tools/daangn_mac_poster.py check
+  python3 tools/daangn_mac_poster.py calibrate   # 좌표 저장 (스크롤된 상태 기준)
+  python3 tools/daangn_mac_poster.py list        # 오늘 미발행 초안만 출력 (게시 안 함)
+  python3 tools/daangn_mac_poster.py post --auto --dry-run
+  python3 tools/daangn_mac_poster.py post --auto            # due 된 것 1건
+  python3 tools/daangn_mac_poster.py post --auto --all-due  # due 전부 (건당 간격 유지)
+  python3 tools/daangn_mac_poster.py post --id 2026-12-27-676
+  python3 tools/daangn_mac_poster.py post --test            # 내장 테스트 글 1건
 
 손쉬운 사용 허용 (필수):
   시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용
-  → 터미널(Terminal) 또는 iTerm, 그리고 Python(python3) 을 켜기
-  목록에 없으면 + 버튼으로 /usr/bin/python3 또는 사용 중인 터미널 앱 추가
-  허용 후 터미널을 완전히 종료했다가 다시 실행
+  → 터미널(Terminal/iTerm)과 Python 켜기. 목록에 없으면 + 로 추가.
+  허용 후 터미널 완전 종료 후 재실행.
 
 주의:
-  - post 실행 중 30초간 마우스/키보드 건드리지 말 것
-  - 차단 문구가 뜨면 재시도 금지, 즉시 중단 (스크립트는 1회만 제출)
-  - 크롬 창 크기/위치를 바꾸면 calibrate 다시 할 것
+  - 실행 중 마우스/키보드 건드리지 말 것 (중단: 마우스를 화면 좌상단 모서리로)
+  - 차단 문구가 뜨면 재시도 금지. 스크립트는 글 1건당 등록 1회만 제출하고,
+    제출한 id는 기록해 다시 올리지 않는다.
+  - 크롬 창 크기/위치/스크롤 기준을 바꾸면 calibrate 다시 할 것.
+  - 저장소 위치: 기본은 이 스크립트 기준 ../ (sungwang-sync 루트).
+    다르면 --repo ~/sungwang-sync 또는 환경변수 SUNGWANG_REPO.
 """
 import argparse, json, os, random, subprocess, sys, time
+from datetime import datetime
 from pathlib import Path
 
 CAFE_URL = "https://cafe.daangn.com/sungwang-sosigt"
 COORDS_PATH = Path.home() / ".daangn_mac_coords.json"
-TITLE = "[12/27 동네 뉴스] 폭설 여객선 28척 통제·광주~순천 52분 외 3건"
-BODY = """[순천]
+POSTED_PATH = Path.home() / ".daangn_mac_posted.json"
+LOCK_PATH = Path.home() / ".daangn_mac_poster.lock"
+LOG_PATH = Path.home() / ".daangn_mac_poster.log"
 
-- 경전선 광주송정~순천 전철화 사업에 국비 999억 원이 확보돼 내년 일부 구간에서 공사가 시작될 예정입니다. 2030년 개통을 목표로 하고, 끝나면 광주역에서 순천역까지 열차 시간이 2시간 32분에서 52분으로 줄어요.
-출처: 연합뉴스 (2026-12-27)
-
-[여수]
-
-- 관문동 동백노인복지관이 2027년 1월 4일부터 회원 등록과 자율이용시설 개방을 시작합니다. 평생학습과 건강증진, 여가문화 프로그램, 경로식당은 차례로 운영될 예정이에요.
-출처: 전남일보 (2026-12-26)
-
-[순천·광양·여수]
-
-- 12월 27일 오전 9시 기준 여객선 21개 항로 28척의 운항이 중단되고 도로 8곳 통행이 제한됐습니다. 순천·광양·여수에 대설특보는 없지만 동부 남해안에는 12월 28일 오전까지 1~3㎝ 눈이 더 올 수 있어 눈길 운전에 조심하셔야 해요.
-출처: 연합뉴스 (2026-12-27)
-
-- 전남권역 응급의료기관 38곳에 12월 29일까지 구급스마트시스템 개선 프로그램이 설치됩니다. 119구급대 이송 요청 알림과 응급실 가용병상 조회가 가능해져 환자 상태와 병상 정보를 더 빨리 나눌 수 있어요.
-출처: 전남일보 (2026-12-26)
-
-- 순천역과 여수엑스포역을 중심으로 여수·순천·광양을 연결하는 광역급행버스 5개 노선이 추진됩니다. 내년에는 대중교통 지원제도를 통합한 남도패스를 도입하고 환승 혜택도 단계적으로 맞출 계획이에요.
-출처: 연합뉴스 (2026-12-27)"""
+# 게시판 이름 → 좌표 키. posts JSON의 board 값과 맞춘다.
+BOARDS = {
+    "동네 뉴스·수다방": "board_news",
+    "공공일자리·교육": "board_jobs",
+    "지원금·복지": "board_support",
+    "동네 알바·단기": "board_alba",
+    "마트·할인·생활혜택": "board_mart",
+    "동네 축제·영화·신규오픈": "board_festival",
+}
 
 POINTS = [
-    ("write_btn", "① 글쓰기 버튼 (카페 홈)"),
-    ("board_news", "② 게시판 선택 항목 '📰 동네 뉴스·수다방' (글쓰기 화면에서 게시판 드롭다운을 연 상태)"),
+    ("write_btn", "① 글쓰기 버튼 (카페 홈, 자동 스크롤 후 복귀한 상태)"),
+    ("board_dropdown", "② 게시판 드롭다운 (글쓰기 화면, 닫힌 상태의 선택 칸)"),
+] + [(key, f"게시판 항목 '{name}' (드롭다운 연 상태)") for name, key in BOARDS.items()] + [
     ("title_input", "③ 제목 칸"),
     ("body_input", "④ 본문 칸"),
-    ("photo_btn", "⑤ 사진 첨부 버튼 (선택, 없으면 s 입력해 건너뛰기)"),
-    ("submit_btn", "⑥ 등록 버튼"),
+    ("photo_btn", "⑤ 사진 첨부 버튼 (본문 칸에서, 선택 s=건너뛰기)"),
+    ("submit_btn", "⑥ 등록 버튼 (본문 입력 후 스크롤 내린 상태)"),
 ]
+
+TEST_TITLE = "[12/27 동네 뉴스] 폭설 여객선 28척 통제·광주~순천 52분 외 3건"
+TEST_BODY = """[순천]
+
+- 경전선 광주송정~순천 전철화 사업에 국비 999억 원이 확보돼 내년 일부 구간에서 공사가 시작될 예정입니다. 2030년 개통을 목표로 하고, 끝나면 광주역에서 순천역까지 열차 시간이 2시간 32분에서 52분으로 줄어요.
+출처: 연합뉴스 (2026-12-27)"""
+
+
+def log(msg):
+    line = f"[{datetime.now().isoformat(timespec='seconds')}] {msg}"
+    print(line, flush=True)
+    try:
+        with LOG_PATH.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
 
 def pause(lo=1.5, hi=2.5):
     time.sleep(random.uniform(lo, hi))
 
+
 def get_pyautogui():
     try:
         import pyautogui
-        pyautogui.FAILSAFE = True  # 마우스를 화면 모서리로 밀면 중단
+        pyautogui.FAILSAFE = True
         pyautogui.PAUSE = 0.3
         return pyautogui
     except ImportError:
-        print("pyautogui 없음 → pip3 install pyautogui")
+        log("pyautogui 없음 → pip3 install pyautogui")
         sys.exit(1)
 
-def clipboard_copy(text: str):
+
+def clipboard_copy(text):
     try:
         import pyperclip
         pyperclip.copy(text)
     except ImportError:
         subprocess.run(["pbcopy"], input=text.encode("utf-8"), check=True)
 
-def check():
-    print(f"python: {sys.executable}")
-    try:
-        import pyautogui; print("pyautogui: OK", pyautogui.size())
-    except Exception as e:
-        print("pyautogui: 없음/오류", e, "→ pip3 install pyautogui")
-    try:
-        import pyperclip; print("pyperclip: OK")
-    except ImportError:
-        print("pyperclip: 없음 (pbcopy 사용, 문제 없음)")
-    print("pbcopy:", "OK" if subprocess.run(["which","pbcopy"],capture_output=True).returncode==0 else "없음")
-    print("\n손쉬운 사용 허용 확인:")
-    print("  시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용")
-    print("  → 터미널(Terminal/iTerm)과 Python을 켜기. 목록에 없으면 + 로 추가.")
-    print("  허용 후 터미널 완전 종료 후 재실행.")
-    print(f"\n좌표 파일: {COORDS_PATH} ({'있음' if COORDS_PATH.exists() else '없음 — calibrate 먼저'})")
 
-def calibrate():
-    pg = get_pyautogui()
-    subprocess.run(["open","-a","Google Chrome",CAFE_URL])
-    print("크롬을 열었습니다. 로그인 상태와 창 위치를 고정하세요.")
-    print("각 항목마다 마우스를 해당 위치에 올려두고 터미널로 돌아와 Enter (사진은 s+Enter로 건너뛰기)")
-    coords = {}
-    if COORDS_PATH.exists():
-        coords = json.loads(COORDS_PATH.read_text())
-    for key, label in POINTS:
-        ans = input(f"\n{label} 에 마우스 올려두고 Enter: ").strip().lower()
-        if ans == "s":
-            coords.pop(key, None); print("  건너뜀"); continue
-        x, y = pg.position()
-        coords[key] = [int(x), int(y)]
-        print(f"  저장: {key} = ({x}, {y})")
-    COORDS_PATH.write_text(json.dumps(coords, ensure_ascii=False, indent=2))
-    print(f"\n좌표 저장 완료: {COORDS_PATH}")
-    print(json.dumps(coords, ensure_ascii=False, indent=2))
+def repo_root(arg=None):
+    if arg:
+        return Path(arg).expanduser()
+    if os.environ.get("SUNGWANG_REPO"):
+        return Path(os.environ["SUNGWANG_REPO"]).expanduser()
+    return Path(__file__).resolve().parent.parent
 
-def click(pg, coords, key):
+
+# ---------- 초안 읽기 ----------
+def load_today_drafts(repo, date=None):
+    """posts/<date>.json (없으면 latest.json)에서 그날 미발행 초안만."""
+    date = date or datetime.now().strftime("%Y-%m-%d")
+    path = repo / "posts" / f"{date}.json"
+    if not path.exists():
+        path = repo / "latest.json"
+    if not path.exists():
+        log(f"초안 파일 없음: {repo}/posts/{date}.json, latest.json")
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    posts = data.get("posts", []) if isinstance(data, dict) else data
+    drafts = []
+    for p in posts:
+        if p.get("published") or p.get("skipped") or p.get("status") == "skipped":
+            continue
+        sched = str(p.get("scheduled_time") or "")
+        if not sched.startswith(date):
+            continue
+        if not p.get("title") or not p.get("body"):
+            continue
+        drafts.append(p)
+    drafts.sort(key=lambda p: str(p.get("scheduled_time")))
+    return drafts
+
+
+def posted_ids():
+    if POSTED_PATH.exists():
+        try:
+            return set(json.loads(POSTED_PATH.read_text(encoding="utf-8")))
+        except (ValueError, OSError):
+            return set()
+    return set()
+
+
+def mark_posted(draft_id):
+    ids = posted_ids()
+    ids.add(draft_id)
+    POSTED_PATH.write_text(json.dumps(sorted(ids), ensure_ascii=False, indent=2),
+                           encoding="utf-8")
+
+
+def due_drafts(repo, all_due=False):
+    now = datetime.now().astimezone()
+    done = posted_ids()
+    out = []
+    for p in load_today_drafts(repo):
+        if p.get("id") in done:
+            continue
+        try:
+            sched = datetime.fromisoformat(str(p["scheduled_time"]))
+        except ValueError:
+            continue
+        if sched <= now:
+            out.append(p)
+    return out if all_due else out[:1]
+
+
+# ---------- 화면 동작 ----------
+def click(pg, coords, key, required=True):
     if key not in coords:
-        print(f"좌표 없음: {key} → calibrate 다시 실행"); sys.exit(1)
+        if required:
+            log(f"좌표 없음: {key} → calibrate 다시 실행")
+            sys.exit(1)
+        return False
     x, y = coords[key]
     pg.moveTo(x, y, duration=random.uniform(0.4, 0.8))
     pause(0.3, 0.6)
     pg.click()
     pause()
+    return True
+
 
 def paste(pg, text):
     clipboard_copy(text)
@@ -130,43 +196,212 @@ def paste(pg, text):
     pg.hotkey("command", "v")
     pause()
 
-def post(photo=None):
-    pg = get_pyautogui()
-    if not COORDS_PATH.exists():
-        print("좌표 파일 없음 → 먼저: python3 ~/daangn_mac_poster.py calibrate"); sys.exit(1)
-    coords = json.loads(COORDS_PATH.read_text())
-    print("5초 뒤 시작합니다. 마우스/키보드 건드리지 마세요. (중단: 마우스를 화면 좌상단 모서리로)")
-    time.sleep(5)
-    subprocess.run(["open","-a","Google Chrome",CAFE_URL])
+
+def auto_scroll(pg):
+    """홈에서 아래로 훑어보고 맨 위로 복귀. 글쓰기 버튼 좌표는 복귀 상태 기준."""
+    w, h = pg.size()
+    pg.moveTo(w // 2, h // 2, duration=random.uniform(0.4, 0.7))
+    pause(0.5, 1.0)
+    for _ in range(random.randint(3, 5)):
+        pg.scroll(-random.randint(400, 700))
+        pause(0.8, 1.4)
+    pg.hotkey("command", "Up")  # 맨 위로
+    pause(1.0, 1.6)
+    pg.scroll(10000)
+    pause(1.0, 1.6)
+
+
+def attach_photo(pg, coords, photo):
+    photo = Path(photo).expanduser()
+    if not photo.exists():
+        log(f"사진 파일 없음, 첨부 건너뜀: {photo}")
+        return
+    if not click(pg, coords, "photo_btn", required=False):
+        log("photo_btn 좌표 없음, 첨부 건너뜀")
+        return
+    pause(1.0, 1.6)
+    pg.hotkey("command", "shift", "g")   # 파일 선택 창: 폴더로 이동
+    pause(0.8, 1.2)
+    clipboard_copy(str(photo))
+    pg.hotkey("command", "v")
+    pause(0.5, 0.8)
+    pg.press("enter")                    # 경로 확정
+    pause(1.0, 1.6)
+    pg.press("enter")                    # 파일 선택 확정
+    pause(1.5, 2.5)
+
+
+def clean_body(body):
+    """내부용 줄 제거: 카드 후보, 전단 없음 안내, 알바 원본 URL 줄은 그대로 둔다
+    (링크카드는 허용). 카드 후보 줄만 뺀다."""
+    lines = [ln for ln in body.splitlines()
+             if not ln.strip().startswith("카드 후보")
+             and "전단 없음" not in ln]
+    return "\n".join(lines).strip()
+
+
+def post_one(pg, coords, title, body, board=None, photo=None):
+    subprocess.run(["open", "-a", "Google Chrome", CAFE_URL])
     pause(2.0, 2.5)
+    # 가장 처음: 글쓰기 버튼 클릭부터 시작
     click(pg, coords, "write_btn")
-    # 게시판 드롭다운이 열려 있어야 board_news 좌표가 맞음.
-    # 드롭다운을 여는 클릭이 따로 필요하면 calibrate에서 board_news를
-    # '드롭다운 연 상태의 항목' 위치로 저장하고, 아래 한 줄을 활성화할 것.
-    click(pg, coords, "board_news")
-    click(pg, coords, "title_input")
-    paste(pg, TITLE)
-    click(pg, coords, "body_input")
-    if photo and "photo_btn" in coords:
-        click(pg, coords, "photo_btn")
-        pause()
-        pg.hotkey("command", "shift", "g")  # Finder 이동
+    pause(1.0, 1.6)
+    # 게시판: 드롭다운 열고 항목 클릭
+    board_key = BOARDS.get(board or "", "board_news")
+    if "board_dropdown" in coords:
+        click(pg, coords, "board_dropdown")
         pause(0.8, 1.2)
-        clipboard_copy(str(Path(photo).expanduser()))
-        pg.hotkey("command", "v"); pause(0.5, 0.8)
-        pg.press("enter"); pause()
-        pg.press("enter"); pause()  # 파일 선택 확정
+    click(pg, coords, board_key)
+    click(pg, coords, "title_input")
+    paste(pg, title)
+    # 본문 칸으로 이동해 사진(썸네일) 먼저 첨부, 그다음 본문 입력
+    click(pg, coords, "body_input")
+    if photo:
+        attach_photo(pg, coords, photo)
         click(pg, coords, "body_input")
-    paste(pg, BODY)
-    print("등록 버튼 클릭 — 딱 1회만 제출합니다.")
+    paste(pg, clean_body(body))
+    # 스크롤 내려서 등록 버튼 위치로 (submit_btn 좌표는 스크롤 내린 상태 기준)
+    w, h = pg.size()
+    pg.moveTo(w // 2, h // 2, duration=random.uniform(0.4, 0.7))
+    pause(0.5, 1.0)
+    for _ in range(random.randint(3, 5)):
+        pg.scroll(-random.randint(400, 700))
+        pause(0.8, 1.4)
+    log("등록 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
     click(pg, coords, "submit_btn")
     pause(2.0, 2.5)
-    print("제출 완료. 화면에서 성공/차단 문구를 확인하세요.")
-    print("차단 문구가 떴으면 재시도하지 말고 문구 원문을 보고하세요.")
+
+
+# ---------- 명령 ----------
+def check(repo):
+    print(f"python: {sys.executable}")
+    try:
+        import pyautogui
+        print("pyautogui: OK", pyautogui.size())
+    except Exception as e:
+        print("pyautogui: 없음/오류", e, "→ pip3 install pyautogui")
+    try:
+        import pyperclip
+        print("pyperclip: OK")
+    except ImportError:
+        print("pyperclip: 없음 (pbcopy 사용, 문제 없음)")
+    print(f"저장소: {repo}")
+    print(f"좌표 파일: {COORDS_PATH} ({'있음' if COORDS_PATH.exists() else '없음 — calibrate 먼저'})")
+    print(f"오늘 미발행 초안: {len(load_today_drafts(repo))}건")
+    print("\n손쉬운 사용: 시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용")
+    print("→ 터미널과 Python 켜기. 허용 후 터미널 완전 종료 후 재실행.")
+
+
+def calibrate():
+    pg = get_pyautogui()
+    subprocess.run(["open", "-a", "Google Chrome", CAFE_URL])
+    print("크롬을 열었습니다. 로그인·창 위치 고정, 홈 맨 위(스크롤 복귀 상태) 기준.")
+    print("각 항목에 마우스 올려두고 터미널로 돌아와 Enter (s=건너뛰기, 기존 값 유지)")
+    coords = {}
+    if COORDS_PATH.exists():
+        coords = json.loads(COORDS_PATH.read_text(encoding="utf-8"))
+    for key, label in POINTS:
+        ans = input(f"\n{label} 에 마우스 올려두고 Enter: ").strip().lower()
+        if ans == "s":
+            print("  건너뜀 (기존 값 유지)")
+            continue
+        x, y = pg.position()
+        coords[key] = [int(x), int(y)]
+        print(f"  저장: {key} = ({x}, {y})")
+    COORDS_PATH.write_text(json.dumps(coords, ensure_ascii=False, indent=2),
+                           encoding="utf-8")
+    print(f"\n좌표 저장 완료: {COORDS_PATH}")
+
+
+def list_drafts(repo):
+    drafts = load_today_drafts(repo)
+    done = posted_ids()
+    if not drafts:
+        print("오늘 미발행 초안 없음")
+        return
+    for p in drafts:
+        mark = " (이미 제출 기록 있음)" if p.get("id") in done else ""
+        print(f"{p.get('scheduled_time')} [{p.get('board')}] {p.get('title')}{mark}")
+
+
+def acquire_lock():
+    if LOCK_PATH.exists() and time.time() - LOCK_PATH.stat().st_mtime < 1800:
+        log("다른 실행이 진행 중이라 종료 (잠금 파일 30분 이내)")
+        sys.exit(0)
+    LOCK_PATH.write_text(str(os.getpid()), encoding="utf-8")
+
+
+def release_lock():
+    LOCK_PATH.unlink(missing_ok=True)
+
+
+def post(args):
+    repo = repo_root(args.repo)
+    if args.test:
+        jobs = [{"id": "test", "title": TEST_TITLE, "body": TEST_BODY,
+                 "board": "동네 뉴스·수다방"}]
+    elif args.id:
+        jobs = [p for p in load_today_drafts(repo) if p.get("id") == args.id]
+        if not jobs:
+            log(f"초안 없음 또는 이미 발행됨: {args.id}")
+            return
+    else:
+        jobs = due_drafts(repo, all_due=args.all_due)
+    if not jobs:
+        log("게시할 due 초안 없음")
+        return
+    for p in jobs:
+        log(f"대상: {p.get('scheduled_time')} [{p.get('board')}] {p.get('title')}")
+    if args.dry_run:
+        log("dry-run이라 게시하지 않음")
+        return
+    if not COORDS_PATH.exists():
+        log("좌표 파일 없음 → 먼저 calibrate")
+        sys.exit(1)
+    coords = json.loads(COORDS_PATH.read_text(encoding="utf-8"))
+    if args.jitter:
+        wait = random.randint(0, args.jitter)
+        log(f"무작위 지연 {wait}초")
+        time.sleep(wait)
+    if not args.yes:
+        print("5초 뒤 시작합니다. 마우스/키보드 건드리지 마세요. (중단: 좌상단 모서리)")
+        time.sleep(5)
+    acquire_lock()
+    try:
+        pg = get_pyautogui()
+        for i, p in enumerate(jobs):
+            if i:
+                pause(20, 40)  # 같은 구간 간격
+            photo = args.photo
+            if not photo and p.get("images"):
+                photo = str(repo / p["images"][0])
+            post_one(pg, coords, p["title"], p["body"],
+                     board=p.get("board"), photo=photo)
+            if p.get("id") and p["id"] != "test":
+                mark_posted(p["id"])
+            log(f"제출 완료: {p.get('id')} — 화면에서 성공/차단 문구 확인 필요")
+    finally:
+        release_lock()
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check","calibrate","post"])
+    ap.add_argument("cmd", choices=["check", "calibrate", "list", "post"])
+    ap.add_argument("--repo", default=None, help="sungwang-sync 경로")
+    ap.add_argument("--auto", action="store_true", help="오늘 due 초안 자동 게시")
+    ap.add_argument("--all-due", action="store_true", help="due 전부 (기본 1건)")
+    ap.add_argument("--id", default=None, help="특정 draft id 게시")
+    ap.add_argument("--test", action="store_true", help="내장 테스트 글")
     ap.add_argument("--photo", default=None)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--yes", action="store_true", help="launchd용, 시작 대기 생략")
+    ap.add_argument("--jitter", type=int, default=0, help="최대 무작위 지연 초")
     a = ap.parse_args()
-    {"check": check, "calibrate": calibrate, "post": lambda: post(a.photo)}[a.cmd]()
+    if a.cmd == "check":
+        check(repo_root(a.repo))
+    elif a.cmd == "calibrate":
+        calibrate()
+    elif a.cmd == "list":
+        list_drafts(repo_root(a.repo))
+    else:
+        post(a)
