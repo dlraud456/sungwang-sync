@@ -360,25 +360,23 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         pause(0.5, 0.8)
         attach_photo(pg, coords, photo)
         pause(2.0, 2.5)
-    # 본문 길이와 무관하게 회색 '글쓰기' 버튼(#F3F4F5)을 화면에 불러와 자동 탐색 후 클릭
-    # (한글 IME 상태에서 pg.hotkey("command","f")가 'ㄹ'로 입력되는 버그 방지 → 물리 key code 3 사용)
+    # 본문/썸네일 길이와 무관하게 화면 맨 아래까지 확실히 스크롤한 뒤
+    # 회색 '글쓰기' 버튼(#F3F4F5)을 픽셀 탐색하고 180ms 실제 누르기로 클릭
     pause(0.8, 1.2)
-    clipboard_copy("글쓰기")
-    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 3 using command down'])
-    pause(0.4, 0.6)
-    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
-    pause(0.4, 0.6)
-    pg.press("enter")
-    pause(0.6, 0.9)
-    pg.press("escape")
-    pause(0.6, 1.0)
+    pg.moveTo(370, 500, duration=0.3)
+    for _ in range(4):
+        pg.scroll(-3000)
+        pause(0.25, 0.4)
+    pause(0.8, 1.2)
     log("등록(회색 '글쓰기') 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
     pos = find_submit_bar(pg)
     if pos:
         log(f"회색 '글쓰기' 버튼 자동 탐색 성공: {pos}")
         pg.moveTo(pos[0], pos[1], duration=random.uniform(0.4, 0.8))
-        pause(0.3, 0.6)
-        pg.click()
+        pause(0.3, 0.5)
+        pg.mouseDown(x=pos[0], y=pos[1], button="left")
+        time.sleep(0.18)
+        pg.mouseUp(x=pos[0], y=pos[1], button="left")
         pause(2.0, 2.5)
     else:
         log("자동 탐색 실패 → 저장된 submit_btn 좌표로 대체 클릭")
