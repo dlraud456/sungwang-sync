@@ -342,9 +342,9 @@ def _find_yellow_boxes(pg, win_bounds=(0, 31, 738, 811), top_exclude_pt=130):
 
 
 def click_submit_by_find_highlight(pg, keyword="글쓰기", win_bounds=(0, 31, 738, 811),
-                                   max_jumps=5, fail_shot="/tmp/daangn_submit_fail.png"):
-    """Cmd+F -> '글쓰기' -> Enter 점프로 Safari 노란 하이라이트(#FFE600~#FFFF55) 중심을 클릭."""
-    # 한글 IME/포커스 무관하게 Safari 메뉴 '편집 → 찾기 → 찾기…' 직접 클릭으로 Find 바 강제 오픈
+                                   max_jumps=8, fail_shot="/tmp/daangn_submit_fail.png"):
+    """Safari 메뉴 '편집→찾기→찾기…'로 Find 바를 열고 노란 하이라이트(#FFE600~#FFFF55) 중심을
+    Escape를 누르지 않은 상태(뷰포트 32pt 밀림 방지)에서 그대로 180ms 클릭한다."""
     subprocess.run(["pbcopy"], input=keyword.encode("utf-8"), check=True)
     time.sleep(0.2)
     r = subprocess.run(["osascript", "-e", '''tell application "Safari" to activate
@@ -370,28 +370,40 @@ end tell'''], capture_output=True, text=True)
     end try
   end tell
 end tell'''])
-    time.sleep(0.4)
+    time.sleep(0.45)
+
+    def current_match():
+        boxes = _find_yellow_boxes(pg, win_bounds=win_bounds)
+        if not boxes:
+            return None, None
+        best = max(boxes, key=lambda b: b["y"])
+        sig = (best["x"] // 15, best["y"] // 15)
+        return sig, best
 
     candidates = []
     seen_coords = set()
-    last_sig = None
+    cur_sig = None
+
+    sig0, best0 = current_match()
+    if best0:
+        seen_coords.add(sig0)
+        candidates.append((sig0, best0))
+        cur_sig = sig0
+        log(f"Find 초기 매치: ({best0['x']}, {best0['y']}) w={best0['w']} h={best0['h']}")
+
     for step_idx in range(max_jumps):
         pg.press("enter")
         time.sleep(0.45)
-        boxes = _find_yellow_boxes(pg, win_bounds=win_bounds)
-        if boxes:
-            best = max(boxes, key=lambda b: b["y"])
-            sig = (best["x"] // 15, best["y"] // 15)
-            log(f"Find 매치 #{step_idx + 1}: ({best['x']}, {best['y']}) w={best['w']} h={best['h']}")
-            if sig in seen_coords and step_idx >= 1:
-                subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
-                time.sleep(0.4)
-                break
-            seen_coords.add(sig)
-            candidates.append((sig, best))
-            last_sig = sig
-        else:
+        sig, best = current_match()
+        if not best:
             log(f"Find 매치 #{step_idx + 1}: 노란 하이라이트 미검출")
+            continue
+        log(f"Find 매치 #{step_idx + 1}: ({best['x']}, {best['y']}) w={best['w']} h={best['h']}")
+        cur_sig = sig
+        if sig in seen_coords:
+            break
+        seen_coords.add(sig)
+        candidates.append((sig, best))
 
     if not candidates:
         try:
@@ -399,26 +411,30 @@ end tell'''])
             log(f"노란 하이라이트 탐색 실패 → 스크린샷 저장: {fail_shot}")
         except Exception as e:
             log(f"실패 스크린샷 저장 오류: {e}")
-        pg.press("escape")
         return False
 
     target_sig, target = max(candidates, key=lambda item: item[1]["y"])
-    if last_sig != target_sig:
-        for _ in range(max_jumps):
+    if cur_sig != target_sig:
+        found = False
+        for _ in range(max_jumps + 1):
             subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
-            time.sleep(0.35)
-            boxes = _find_yellow_boxes(pg, win_bounds=win_bounds)
-            if boxes:
-                cur_best = max(boxes, key=lambda b: b["y"])
-                if (cur_best["x"] // 15, cur_best["y"] // 15) == target_sig:
-                    target = cur_best
+            time.sleep(0.4)
+            sig, best = current_match()
+            if best:
+                cur_sig = sig
+                if sig == target_sig:
+                    target = best
+                    found = True
                     break
+        if not found:
+            log(f"target 매치 복귀 실패 (target_sig={target_sig}, cur_sig={cur_sig})")
+            pg.screenshot().save(fail_shot)
+            return False
 
-    pg.press("escape")
-    time.sleep(0.25)
+    # Escape를 누르면 찾기 바가 닫히며 페이지가 위로 ~32pt 밀리므로 누르지 않고 바로 클릭
     tx, ty = target["x"], target["y"]
     log(f"등록 버튼('글쓰기') 노란 하이라이트 클릭: ({tx}, {ty})")
-    pg.moveTo(tx, ty, duration=random.uniform(0.35, 0.6))
+    pg.moveTo(tx, ty, duration=random.uniform(0.3, 0.55))
     time.sleep(0.25)
     pg.mouseDown(x=tx, y=ty, button="left")
     time.sleep(0.18)
