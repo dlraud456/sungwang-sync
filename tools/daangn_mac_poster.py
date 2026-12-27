@@ -219,9 +219,16 @@ def attach_photo(pg, coords, photo):
         log(f"사진 파일 없음, 첨부 건너뜀: {photo}")
         return
     pause(0.6, 0.9)
-    if not click(pg, coords, "photo_btn", required=False):
+    if "photo_btn" not in coords:
         log("photo_btn 좌표 없음, 첨부 건너뜀")
         return
+    px, py = coords["photo_btn"]
+    pg.moveTo(px, py, duration=random.uniform(0.4, 0.7))
+    pause(0.3, 0.5)
+    pg.mouseDown(x=px, y=py, button="left")
+    time.sleep(0.18)
+    pg.mouseUp(x=px, y=py, button="left")
+    log(f"photo_btn 실제 클릭(180ms 누름): ({px}, {py})")
     pause(2.0, 2.8)  # Safari 파일 열기 시트 완전 오픈 대기
     # 한글 IME 100% 무시: Cmd+Shift+G (key code 5), Cmd+V (key code 9)
     subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
