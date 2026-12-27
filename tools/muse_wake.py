@@ -33,8 +33,9 @@ COORDS_PATH = Path.home() / ".muse_wake_coords.json"
 LOG_PATH = Path.home() / ".muse_wake.log"
 DEFAULT_MESSAGE = "크롬 사용해"
 LABELS = {
-    "ddungi": "떵이(수집)",
-    "ttoli": "똘이(게시·검수)",
+    "ddungi": "떵이(갤럭시북·수집)",
+    "ttoli": "똘이(맥북)",
+    "ddungyi": "뚱이(맥북)",
 }
 
 
@@ -125,7 +126,7 @@ def wake(target: str, message: str = None, dry_run: bool = False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["calibrate", "wake"])
-    ap.add_argument("--target", choices=["ddungi", "ttoli"], required=True, help="대상 뮤즈 창")
+    ap.add_argument("--target", choices=["ddungi", "ttoli", "ddungyi"], required=True, help="대상 뮤즈 창")
     ap.add_argument("--msg", default=None, help="전송할 문구 (기본: 크롬 사용해)")
     ap.add_argument("--dry-run", action="store_true", help="Enter 없이 입력만 테스트")
     args = ap.parse_args()
