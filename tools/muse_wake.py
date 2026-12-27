@@ -109,9 +109,12 @@ def wake(target: str, message: str = None, dry_run: bool = False):
     pg.moveTo(x, y, duration=random.uniform(0.35, 0.7))
     time.sleep(0.3)
     if platform.system() == "Darwin":
-        pg.mouseDown(x, y)
-        time.sleep(0.18)
-        pg.mouseUp(x, y)
+        # 창이 2개일 때 첫 클릭은 창 활성화만 먹으므로 2회 클릭(창 활성화 → 입력창 포커스)
+        for _ in range(2):
+            pg.mouseDown(x, y)
+            time.sleep(0.18)
+            pg.mouseUp(x, y)
+            time.sleep(0.25)
     else:
         pg.click()
     time.sleep(0.4)
