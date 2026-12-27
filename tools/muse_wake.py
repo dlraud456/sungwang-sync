@@ -108,18 +108,36 @@ def wake(target: str, message: str = None, dry_run: bool = False):
 
     pg.moveTo(x, y, duration=random.uniform(0.35, 0.7))
     time.sleep(0.3)
-    pg.click()
+    if platform.system() == "Darwin":
+        pg.mouseDown(x, y)
+        time.sleep(0.18)
+        pg.mouseUp(x, y)
+    else:
+        pg.click()
     time.sleep(0.4)
 
     clipboard_copy(msg)
     time.sleep(0.2)
-    pg.hotkey(paste_mod, "v")
-    time.sleep(0.4)
+    if platform.system() == "Darwin":
+        # 한글 IME에서 pyautogui command+v가 씹히는 문제 방지 → 물리 key code 9 (V)
+        subprocess.run(
+            ["osascript", "-e", 'tell application "System Events" to key code 9 using command down'],
+            check=False,
+        )
+    else:
+        pg.hotkey(paste_mod, "v")
+    time.sleep(0.5)
 
     if dry_run:
         log(f"DRY-RUN 완료 [{target}]: 입력만 하고 Enter는 누르지 않았습니다.")
     else:
-        pg.press("enter")
+        if platform.system() == "Darwin":
+            subprocess.run(
+                ["osascript", "-e", 'tell application "System Events" to key code 36'],
+                check=False,
+            )
+        else:
+            pg.press("enter")
         log(f"전송 완료 [{target}] (Enter 입력됨)")
 
 
