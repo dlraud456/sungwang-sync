@@ -84,10 +84,27 @@ def log(msg):
     line = f"[{datetime.now().isoformat(timespec='seconds')}] {msg}"
     print(line, flush=True)
     try:
+        if LOG_PATH.exists() and LOG_PATH.stat().st_size > 1_000_000:
+            lines = LOG_PATH.read_text(encoding="utf-8", errors="ignore").splitlines()[-500:]
+            LOG_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
         with LOG_PATH.open("a", encoding="utf-8") as f:
             f.write(line + "\n")
     except OSError:
         pass
+
+
+def is_screen_locked():
+    """launchd 무인 실행 시 잠금 화면 헛클릭 방지 (Quartz 없으면 False로 통과)."""
+    try:
+        r = subprocess.run(
+            ["python3", "-c",
+             "import Quartz; d=Quartz.CGSessionCopyCurrentDictionary(); "
+             "print(1 if d and d.get('CGSSessionScreenIsLocked') else 0)"],
+            capture_output=True, text=True, timeout=3,
+        )
+        return r.stdout.strip() == "1"
+    except Exception:
+        return False
 
 
 def pause(lo=1.5, hi=2.5):
@@ -159,8 +176,10 @@ def posted_ids():
 def mark_posted(draft_id):
     ids = posted_ids()
     ids.add(draft_id)
-    POSTED_PATH.write_text(json.dumps(sorted(ids), ensure_ascii=False, indent=2),
-                           encoding="utf-8")
+    tmp = POSTED_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(sorted(ids), ensure_ascii=False, indent=2),
+                   encoding="utf-8")
+    os.replace(tmp, POSTED_PATH)
 
 
 def due_drafts(repo, all_due=False):
@@ -577,9 +596,15 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     if not clicked:
         log("노란 하이라이트 실패 → 게시 중단 (엉뚱한 버튼 클릭 방지)")
         return False
-    pause(1.5, 2.0)
-    after_url = get_safari_daangn_url()
-    ok = bool(after_url and after_url != before_url and "/posts/new" not in after_url)
+    # 네트워크 지연 대비 1초 간격 최대 12초 폴링 (성공→실패 오판 중복 게시 방지)
+    after_url = before_url
+    ok = False
+    for _ in range(12):
+        time.sleep(1.0)
+        after_url = get_safari_daangn_url()
+        if after_url and after_url != before_url and "/posts/new" not in after_url:
+            ok = True
+            break
     log(f"URL 확인: {before_url} → {after_url} (성공={ok})")
     return ok
 
@@ -680,6 +705,9 @@ def post(args):
         time.sleep(5)
     acquire_lock()
     try:
+        if is_screen_locked():
+            log("화면이 잠겨 있어 게시를 건너뜁니다.")
+            return
         pg = get_pyautogui()
         for i, p in enumerate(jobs):
             if i:
