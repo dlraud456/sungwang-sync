@@ -295,6 +295,7 @@ def snap_daangn_window_left():
       if URL of t contains "daangn" then
         set bounds of w to {0, 31, 738, 811}
         set index of w to 1
+        set URL of t to "https://cafe.daangn.com/sungwang-sosigt"
         return "OK"
       end if
     end repeat
