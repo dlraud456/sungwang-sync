@@ -280,8 +280,8 @@ def find_submit_bar(pg, x_max_ratio=0.55):
         sx, sy = iw / sw, ih / sh
         px = shot.load()
         x_end = int(iw * x_max_ratio)
-        # 연속된 회색 가로줄(버튼) 높이 구간 탐색 (#FFFFFF 배제를 위해 상한 249)
-        for y in range(int(ih * 0.10), int(ih * 0.98), 2):
+        # 연속된 회색 가로줄(버튼) 높이 구간 탐색 (#FFFFFF 배제를 위해 상한 249, 하단 절반만 스캔)
+        for y in range(int(ih * 0.45), int(ih * 0.98), 2):
             hits = 0
             xs = []
             for x in range(int(iw * 0.02), x_end, 4):
@@ -394,17 +394,14 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         pause(0.5, 0.8)
         attach_photo(pg, coords, photo)
         pause(2.0, 2.5)
-    # 본문/썸네일 길이와 무관하게 Cmd+F "글쓰기" (물리 key code 3/9, 한글 IME ㄹ 방지)로
-    # 정확히 버튼 위치로 이동한 뒤 회색 '글쓰기' 버튼(#F3F4F5)을 색깔 탐색하고 180ms 클릭
+    # Cmd+F는 상단 헤더의 '글쓰기'에 걸려 맨 위에 머무르므로,
+    # 페이지 중앙(370, 500)에서 직접 맨 아래까지 스크롤한 뒤 하단 절반에서만 버튼을 찾는다.
     pause(0.8, 1.2)
-    clipboard_copy("글쓰기")
-    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 3 using command down'])
-    pause(0.4, 0.6)
-    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
-    pause(0.4, 0.6)
-    pg.press("enter")
-    pause(0.6, 0.9)
-    pg.press("escape")
+    pg.moveTo(370, 500, duration=0.3)
+    pause(0.3, 0.5)
+    for _ in range(5):
+        pg.scroll(-2500)
+        pause(0.25, 0.35)
     pause(0.6, 1.0)
     before_url = get_safari_daangn_url()
     log("등록(회색 '글쓰기') 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
