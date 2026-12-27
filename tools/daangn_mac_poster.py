@@ -40,6 +40,7 @@ v2 추가:
     다르면 --repo ~/sungwang-sync 또는 환경변수 SUNGWANG_REPO.
 """
 import argparse, json, os, random, subprocess, sys, time
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 
@@ -268,6 +269,143 @@ end tell'''
     return r.stdout.strip()
 
 
+def _find_yellow_boxes(pg, win_bounds=(0, 31, 738, 811), top_exclude_pt=130):
+    """Safari 왼쪽 창에서 현재 매치 단어의 노란 하이라이트 박스 목록(논리 좌표)을 반환."""
+    left, top, right, bottom = win_bounds
+    sw, sh = pg.size()
+    shot = pg.screenshot().convert("RGB")
+    iw, ih = shot.size
+    sx, sy = iw / sw, ih / sh
+    px = shot.load()
+
+    x0 = max(0, int((left + 8) * sx))
+    x1 = min(iw, int((right - 8) * sx))
+    y0 = max(0, int(top_exclude_pt * sy))
+    y1 = min(ih, int((bottom - 6) * sy))
+
+    step = 2
+    grid_w = (x1 - x0 + step - 1) // step
+    grid_h = (y1 - y0 + step - 1) // step
+    yellow = bytearray(grid_w * grid_h)
+
+    for gy in range(grid_h):
+        py = y0 + gy * step
+        row_off = gy * grid_w
+        for gx in range(grid_w):
+            r, g, b = px[x0 + gx * step, py]
+            if r >= 225 and g >= 200 and b <= 135 and (r - b) >= 105 and (g - b) >= 85:
+                yellow[row_off + gx] = 1
+
+    visited = bytearray(grid_w * grid_h)
+    boxes = []
+    for idx in range(grid_w * grid_h):
+        if not yellow[idx] or visited[idx]:
+            continue
+        q = deque([idx])
+        visited[idx] = 1
+        min_x = max_x = idx % grid_w
+        min_y = max_y = idx // grid_w
+        count = 0
+        while q:
+            cur = q.popleft()
+            cx, cy = cur % grid_w, cur // grid_w
+            count += 1
+            if cx < min_x:
+                min_x = cx
+            if cx > max_x:
+                max_x = cx
+            if cy < min_y:
+                min_y = cy
+            if cy > max_y:
+                max_y = cy
+            for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                if 0 <= nx < grid_w and 0 <= ny < grid_h:
+                    nidx = ny * grid_w + nx
+                    if yellow[nidx] and not visited[nidx]:
+                        visited[nidx] = 1
+                        q.append(nidx)
+
+        bx0 = (x0 + min_x * step) / sx
+        bx1 = (x0 + max_x * step) / sx
+        by0 = (y0 + min_y * step) / sy
+        by1 = (y0 + max_y * step) / sy
+        bw, bh = bx1 - bx0, by1 - by0
+        if count >= 12 and 24 <= bw <= 150 and 12 <= bh <= 55:
+            boxes.append({
+                "x": int((bx0 + bx1) / 2),
+                "y": int((by0 + by1) / 2),
+                "w": round(bw, 1),
+                "h": round(bh, 1),
+                "area": count,
+            })
+    return boxes
+
+
+def click_submit_by_find_highlight(pg, keyword="글쓰기", win_bounds=(0, 31, 738, 811),
+                                   max_jumps=5, fail_shot="/tmp/daangn_submit_fail.png"):
+    """Cmd+F -> '글쓰기' -> Enter 점프로 Safari 노란 하이라이트(#FFE600~#FFFF55) 중심을 클릭."""
+    subprocess.run(["pbcopy"], input=keyword.encode("utf-8"), check=True)
+    time.sleep(0.2)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 3 using command down'])
+    time.sleep(0.35)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
+    time.sleep(0.35)
+
+    candidates = []
+    seen_coords = set()
+    last_sig = None
+    for step_idx in range(max_jumps):
+        pg.press("enter")
+        time.sleep(0.45)
+        boxes = _find_yellow_boxes(pg, win_bounds=win_bounds)
+        if boxes:
+            best = max(boxes, key=lambda b: b["y"])
+            sig = (best["x"] // 15, best["y"] // 15)
+            log(f"Find 매치 #{step_idx + 1}: ({best['x']}, {best['y']}) w={best['w']} h={best['h']}")
+            if sig in seen_coords and step_idx >= 1:
+                subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
+                time.sleep(0.4)
+                break
+            seen_coords.add(sig)
+            candidates.append((sig, best))
+            last_sig = sig
+        else:
+            log(f"Find 매치 #{step_idx + 1}: 노란 하이라이트 미검출")
+
+    if not candidates:
+        try:
+            pg.screenshot().save(fail_shot)
+            log(f"노란 하이라이트 탐색 실패 → 스크린샷 저장: {fail_shot}")
+        except Exception as e:
+            log(f"실패 스크린샷 저장 오류: {e}")
+        pg.press("escape")
+        return False
+
+    target_sig, target = max(candidates, key=lambda item: item[1]["y"])
+    if last_sig != target_sig:
+        for _ in range(max_jumps):
+            subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
+            time.sleep(0.35)
+            boxes = _find_yellow_boxes(pg, win_bounds=win_bounds)
+            if boxes:
+                cur_best = max(boxes, key=lambda b: b["y"])
+                if (cur_best["x"] // 15, cur_best["y"] // 15) == target_sig:
+                    target = cur_best
+                    break
+
+    pg.press("escape")
+    time.sleep(0.25)
+    tx, ty = target["x"], target["y"]
+    log(f"등록 버튼('글쓰기') 노란 하이라이트 클릭: ({tx}, {ty})")
+    pg.moveTo(tx, ty, duration=random.uniform(0.35, 0.6))
+    time.sleep(0.25)
+    pg.mouseDown(x=tx, y=ty, button="left")
+    time.sleep(0.18)
+    pg.mouseUp(x=tx, y=ty, button="left")
+    time.sleep(2.0)
+    return True
+
+
 def find_submit_bar(pg, x_max_ratio=0.55):
     """당근 글쓰기 화면 하단의 회색 전체폭 '글쓰기' 버튼(#F3F4F5)을 픽셀로 자동 탐색.
     순백색(#FFFFFF) 배경은 제외(<=249)하고 버튼 높이(40~160px, Retina)만 선택한다."""
@@ -394,32 +532,17 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         pause(0.5, 0.8)
         attach_photo(pg, coords, photo)
         pause(2.0, 2.5)
-    # Cmd+F는 상단 헤더의 '글쓰기'에 걸려 맨 위에 머무르므로,
-    # 페이지 중앙(370, 500)에서 직접 맨 아래까지 스크롤한 뒤 하단 절반에서만 버튼을 찾는다.
+    # 회색 버튼 대신 Cmd+F '글쓰기'의 Safari 노란 하이라이트(#FFE600~#FFFF55) 정중앙을 180ms 클릭
     pause(0.8, 1.2)
-    pg.moveTo(370, 500, duration=0.3)
-    pause(0.3, 0.5)
-    for _ in range(5):
-        pg.scroll(-2500)
-        pause(0.25, 0.35)
-    pause(0.6, 1.0)
     before_url = get_safari_daangn_url()
-    log("등록(회색 '글쓰기') 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
-    pos = find_submit_bar(pg)
-    if pos:
-        log(f"회색 '글쓰기' 버튼 자동 탐색 성공: {pos}")
-        pg.moveTo(pos[0], pos[1], duration=random.uniform(0.4, 0.8))
-        pause(0.3, 0.5)
-        pg.mouseDown(x=pos[0], y=pos[1], button="left")
-        time.sleep(0.18)
-        pg.mouseUp(x=pos[0], y=pos[1], button="left")
-        pause(3.0, 4.0)
-    else:
-        log("자동 탐색 실패 → 저장된 submit_btn 좌표로 대체 클릭")
-        click(pg, coords, "submit_btn")
-        pause(3.0, 4.0)
+    log("등록('글쓰기') 버튼 클릭 — Cmd+F 노란 하이라이트 방식 (딱 1회 제출)")
+    clicked = click_submit_by_find_highlight(pg, keyword="글쓰기")
+    if not clicked:
+        log("노란 하이라이트 실패 → 게시 중단 (엉뚱한 버튼 클릭 방지)")
+        return False
+    pause(1.5, 2.0)
     after_url = get_safari_daangn_url()
-    ok = bool(after_url and after_url != before_url and "write" not in after_url)
+    ok = bool(after_url and after_url != before_url and "write" not in after_url and "posts/new" not in after_url)
     log(f"URL 확인: {before_url} → {after_url} (성공={ok})")
     return ok
 
