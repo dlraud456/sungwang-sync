@@ -57,6 +57,8 @@ BOARDS = {
     "동네 알바·단기": "board_alba",
     "마트·할인·생활혜택": "board_mart",
     "동네 축제·행사·체험": "board_festival",
+}
+BOARD_ALIASES = {
     "동네 축제·영화·신규오픈": "board_festival",
 }
 
@@ -251,9 +253,26 @@ def clean_body(body):
     return "\n".join(lines).strip()
 
 
+def get_safari_daangn_url():
+    script = '''tell application "Safari"
+  repeat with w in windows
+    repeat with t in tabs of w
+      if (URL of t) contains "daangn" then
+        return URL of t
+      end if
+    end repeat
+  end repeat
+  return ""
+end tell'''
+    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    return r.stdout.strip()
+
+
 def find_submit_bar(pg, x_max_ratio=0.55):
     """당근 글쓰기 화면 하단의 회색 전체폭 '글쓰기' 버튼(#F3F4F5)을 픽셀로 자동 탐색.
-    본문 길이가 1줄이든 100줄이든, Retina 2x 스케일이든 정확히 가운데 좌표를 반환한다."""
+    순백색(#FFFFFF) 배경은 제외(<=249)하고 버튼 높이(40~160px, Retina)만 선택한다."""
+    shot = None
+    bar_rows = []
     try:
         sw, sh = pg.size()
         shot = pg.screenshot().convert("RGB")
@@ -261,22 +280,24 @@ def find_submit_bar(pg, x_max_ratio=0.55):
         sx, sy = iw / sw, ih / sh
         px = shot.load()
         x_end = int(iw * x_max_ratio)
-        # 연속된 회색 가로줄(버튼) 높이 구간 탐색
-        bar_rows = []
+        # 연속된 회색 가로줄(버튼) 높이 구간 탐색 (#FFFFFF 배제를 위해 상한 249)
         for y in range(int(ih * 0.10), int(ih * 0.98), 2):
             hits = 0
             xs = []
             for x in range(int(iw * 0.02), x_end, 4):
                 r, g, b = px[x, y]
-                if abs(r - 243) <= 8 and abs(g - 244) <= 8 and abs(b - 245) <= 8:
+                if (235 <= r <= 249 and 235 <= g <= 249 and 235 <= b <= 249
+                        and abs(r - g) <= 6 and abs(g - b) <= 6):
                     hits += 1
                     xs.append(x)
             if hits >= int((x_end * 0.35) / 4):
                 bar_rows.append((y, min(xs), max(xs)))
         if not bar_rows:
+            shot.save("/tmp/daangn_submit_fail.png")
+            log("submit 바 탐색 실패: bar_rows=0 → /tmp/daangn_submit_fail.png 저장")
             return None
         # 연속 세로 블록 중 배경/푸터 거대 덩어리를 제외하고
-        # 실제 버튼 높이(Retina 기준 50~150px, 논리 25~75px) 블록만 골라 가장 아래 버튼 선택
+        # 실제 버튼 높이(Retina 기준 40~160px) 블록만 골라 가장 아래 버튼 선택
         blocks = []
         cur = [bar_rows[0]]
         for item in bar_rows[1:]:
@@ -290,16 +311,22 @@ def find_submit_bar(pg, x_max_ratio=0.55):
         if btn_blocks:
             best = btn_blocks[-1]
         else:
-            # 폴백: 너무 큰 배경(200px+)만 빼고 가장 아래 블록
             small = [b for b in blocks if (b[-1][0] - b[0][0]) < 200]
             if not small:
+                shot.save("/tmp/daangn_submit_fail.png")
+                log(f"submit 바 탐색 실패: rows={len(bar_rows)} y={bar_rows[0][0]}..{bar_rows[-1][0]} 블록={len(blocks)} → /tmp/daangn_submit_fail.png 저장")
                 return None
             best = small[-1]
         mid_y = (best[0][0] + best[-1][0]) / 2
         mid_x = (best[len(best) // 2][1] + best[len(best) // 2][2]) / 2
         return (int(mid_x / sx), int(mid_y / sy))
     except Exception as e:
-        log(f"submit 바 자동 탐색 실패: {e}")
+        if shot is not None:
+            try:
+                shot.save("/tmp/daangn_submit_fail.png")
+            except Exception:
+                pass
+        log(f"submit 바 자동 탐색 실패: {e} → /tmp/daangn_submit_fail.png 저장")
         return None
 
 
@@ -341,7 +368,7 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     click(pg, coords, "write_btn")
     pause(1.0, 1.6)
     # 게시판: 드롭다운 열고 항목 클릭
-    board_key = BOARDS.get(board or "", "board_news")
+    board_key = BOARDS.get(board or "") or BOARD_ALIASES.get(board or "", "board_news")
     if "board_dropdown" in coords:
         click(pg, coords, "board_dropdown")
         pause(0.8, 1.2)
@@ -379,6 +406,7 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     pause(0.6, 0.9)
     pg.press("escape")
     pause(0.6, 1.0)
+    before_url = get_safari_daangn_url()
     log("등록(회색 '글쓰기') 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
     pos = find_submit_bar(pg)
     if pos:
@@ -388,11 +416,15 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         pg.mouseDown(x=pos[0], y=pos[1], button="left")
         time.sleep(0.18)
         pg.mouseUp(x=pos[0], y=pos[1], button="left")
-        pause(2.0, 2.5)
+        pause(3.0, 4.0)
     else:
         log("자동 탐색 실패 → 저장된 submit_btn 좌표로 대체 클릭")
         click(pg, coords, "submit_btn")
-        pause(2.0, 2.5)
+        pause(3.0, 4.0)
+    after_url = get_safari_daangn_url()
+    ok = bool(after_url and after_url != before_url and "write" not in after_url)
+    log(f"URL 확인: {before_url} → {after_url} (성공={ok})")
+    return ok
 
 
 # ---------- 명령 ----------
@@ -498,11 +530,13 @@ def post(args):
             photo = args.photo
             if not photo and p.get("images"):
                 photo = str(repo / p["images"][0])
-            post_one(pg, coords, p["title"], p["body"],
-                     board=p.get("board"), photo=photo)
-            if p.get("id") and p["id"] != "test":
+            ok = post_one(pg, coords, p["title"], p["body"],
+                          board=p.get("board"), photo=photo)
+            if ok and p.get("id") and p["id"] != "test":
                 mark_posted(p["id"])
-            log(f"제출 완료: {p.get('id')} — 화면에서 성공/차단 문구 확인 필요")
+                log(f"게시 확인 및 기록 완료: {p.get('id')}")
+            elif not ok:
+                log(f"게시 미확인 — posted 기록 보류: {p.get('id')} (화면에서 수동 확인 필요)")
     finally:
         release_lock()
 
