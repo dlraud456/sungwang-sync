@@ -193,8 +193,9 @@ def click(pg, coords, key, required=True):
 
 def paste(pg, text):
     clipboard_copy(text)
-    pause(0.3, 0.6)
-    pg.hotkey("command", "v")
+    pause(0.4, 0.7)
+    # 한글 IME에서도 100% 안정적으로 Cmd+V 실행 (물리 key code 9)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
     pause()
 
 
@@ -329,7 +330,9 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         click(pg, coords, "board_dropdown")
         pause(0.8, 1.2)
     click(pg, coords, board_key)
+    pause(0.8, 1.2)
     click(pg, coords, "title_input")
+    pause(0.3, 0.5)
     paste(pg, title)
     # 1) 창이 밀리기 전에 본문부터 확실하게 붙여넣기
     click(pg, coords, "body_input")
