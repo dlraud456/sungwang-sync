@@ -98,3 +98,8 @@ PASS
 - 검수 일시: 2026-12-27 15:5x KST · 검수자: Gemini API (`gemini-flash-latest`) · 판정: **PASS**
 - 직전 REVISE 유효 지적 2건(§6-2 '조회'·'청구' 반복) 수정, 린터 --strict 0건. publish-log.md REVISE는 원고가 아니라 무효.
 - 원고가 2차 pass(15:05) 이후 수정됐으므로 부록 11항에 따라 2차 재검수 필요. 재검수 pass 전 예약 금지.
+
+### 2027-01-06/02-simplification-claim.md (`f6b4369`)
+- 검수 일시: 2026-12-27 17:25 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
