@@ -344,12 +344,33 @@ def _find_yellow_boxes(pg, win_bounds=(0, 31, 738, 811), top_exclude_pt=130):
 def click_submit_by_find_highlight(pg, keyword="글쓰기", win_bounds=(0, 31, 738, 811),
                                    max_jumps=5, fail_shot="/tmp/daangn_submit_fail.png"):
     """Cmd+F -> '글쓰기' -> Enter 점프로 Safari 노란 하이라이트(#FFE600~#FFFF55) 중심을 클릭."""
+    # 한글 IME/포커스 무관하게 Safari 메뉴 '편집 → 찾기 → 찾기…' 직접 클릭으로 Find 바 강제 오픈
     subprocess.run(["pbcopy"], input=keyword.encode("utf-8"), check=True)
     time.sleep(0.2)
-    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 3 using command down'])
-    time.sleep(0.35)
-    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
-    time.sleep(0.35)
+    r = subprocess.run(["osascript", "-e", '''tell application "Safari" to activate
+delay 0.2
+tell application "System Events"
+  tell process "Safari"
+    try
+      click menu item "찾기…" of menu 1 of menu item "찾기" of menu "편집" of menu bar 1
+    on error
+      key code 3 using command down
+    end try
+  end tell
+end tell'''], capture_output=True, text=True)
+    if r.returncode != 0:
+        log(f"Find 메뉴 열기 경고: {r.stderr.strip()}")
+    time.sleep(0.45)
+    subprocess.run(["osascript", "-e", '''tell application "System Events"
+  tell process "Safari"
+    try
+      click menu item "붙여넣기" of menu "편집" of menu bar 1
+    on error
+      key code 9 using command down
+    end try
+  end tell
+end tell'''])
+    time.sleep(0.4)
 
     candidates = []
     seen_coords = set()
