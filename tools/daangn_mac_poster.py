@@ -305,20 +305,21 @@ def post_one(pg, coords, title, body, board=None, photo=None):
     click(pg, coords, board_key)
     click(pg, coords, "title_input")
     paste(pg, title)
-    # 본문 칸으로 이동해 사진(썸네일) 먼저 첨부, 그다음 본문 입력
+    # 1) 창이 밀리기 전에 본문부터 확실하게 붙여넣기
     click(pg, coords, "body_input")
-    if photo:
-        attach_photo(pg, coords, photo)
-        pause(2.2, 3.0)
-        # 사용자가 직접 확인한 방식 그대로: 업로드된 썸네일 클릭 -> Enter -> 본문 붙여넣기
-        # (썸네일 영역이 넓어 창이 살짝 밀려도 클릭이 이미지 안쪽에 정확히 떨어짐)
-        click(pg, coords, "body_input")
-        pause(0.3, 0.5)
-        pg.press("right")
-        pause(0.2, 0.3)
-        pg.press("enter")
-        pause(0.4, 0.6)
     paste(pg, clean_body(body))
+    # 2) 커서를 본문 맨 위(Cmd+Up)로 올려 빈 줄 하나 만든 뒤, 맨 위에 썸네일 첨부
+    #    → 파일 열기 창이 크롬 창을 오른쪽으로 밀어도 본문은 이미 완벽하게 들어가 있음!
+    if photo:
+        pause(0.4, 0.6)
+        pg.hotkey("command", "up")
+        pause(0.3, 0.5)
+        pg.press("enter")
+        pause(0.2, 0.3)
+        pg.press("up")
+        pause(0.3, 0.5)
+        attach_photo(pg, coords, photo)
+        pause(2.0, 2.5)
     # 본문 길이와 무관하게 회색 '글쓰기' 버튼(#F3F4F5)을 화면에 불러와 자동 탐색 후 클릭
     pause(0.8, 1.2)
     clipboard_copy("글쓰기")
