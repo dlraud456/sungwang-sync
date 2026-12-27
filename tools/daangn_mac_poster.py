@@ -241,6 +241,51 @@ def clean_body(body):
     return "\n".join(lines).strip()
 
 
+def find_submit_bar(pg, x_max_ratio=0.55):
+    """당근 글쓰기 화면 하단의 회색 전체폭 '글쓰기' 버튼(#F3F4F5)을 픽셀로 자동 탐색.
+    본문 길이가 1줄이든 100줄이든, Retina 2x 스케일이든 정확히 가운데 좌표를 반환한다."""
+    try:
+        sw, sh = pg.size()
+        shot = pg.screenshot().convert("RGB")
+        iw, ih = shot.size
+        sx, sy = iw / sw, ih / sh
+        px = shot.load()
+        x_end = int(iw * x_max_ratio)
+        # 연속된 회색 가로줄(버튼) 높이 구간 탐색
+        bar_rows = []
+        for y in range(int(ih * 0.15), int(ih * 0.95), 2):
+            hits = 0
+            xs = []
+            for x in range(int(iw * 0.02), x_end, 4):
+                r, g, b = px[x, y]
+                if abs(r - 243) <= 5 and abs(g - 244) <= 5 and abs(b - 245) <= 5:
+                    hits += 1
+                    xs.append(x)
+            if hits >= int((x_end * 0.55) / 4):
+                bar_rows.append((y, min(xs), max(xs)))
+        if not bar_rows:
+            return None
+        # 가장 긴 연속 세로 블록(버튼 본체) 선택 — 16px 이상(Retina 기준 ~32px+)
+        blocks = []
+        cur = [bar_rows[0]]
+        for item in bar_rows[1:]:
+            if item[0] - cur[-1][0] <= 4:
+                cur.append(item)
+            else:
+                blocks.append(cur)
+                cur = [item]
+        blocks.append(cur)
+        best = max(blocks, key=len)
+        if len(best) < 6:
+            return None
+        mid_y = (best[0][0] + best[-1][0]) / 2
+        mid_x = (best[len(best) // 2][1] + best[len(best) // 2][2]) / 2
+        return (int(mid_x / sx), int(mid_y / sy))
+    except Exception as e:
+        log(f"submit 바 자동 탐색 실패: {e}")
+        return None
+
+
 def post_one(pg, coords, title, body, board=None, photo=None):
     # 새 탭/엉뚱한 창(뚱이)에 열리지 않도록 앱만 활성화하고 고정 당근 탭을 직접 클릭
     subprocess.run(["open", "-a", "Google Chrome"])
@@ -265,16 +310,29 @@ def post_one(pg, coords, title, body, board=None, photo=None):
         attach_photo(pg, coords, photo)
         click(pg, coords, "body_input")
     paste(pg, clean_body(body))
-    # 스크롤 내려서 등록 버튼 위치로 (submit_btn 좌표는 스크롤 내린 상태 기준)
-    w, h = pg.size()
-    pg.moveTo(w // 2, h // 2, duration=random.uniform(0.4, 0.7))
-    pause(0.5, 1.0)
-    for _ in range(random.randint(3, 5)):
-        pg.scroll(-random.randint(400, 700))
-        pause(0.8, 1.4)
-    log("등록 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
-    click(pg, coords, "submit_btn")
-    pause(2.0, 2.5)
+    # 본문 길이와 무관하게 회색 '글쓰기' 버튼(#F3F4F5)을 화면에 불러와 자동 탐색 후 클릭
+    pause(0.8, 1.2)
+    clipboard_copy("글쓰기")
+    pg.hotkey("command", "f")
+    pause(0.3, 0.5)
+    pg.hotkey("command", "v")
+    pause(0.4, 0.6)
+    pg.press("enter")
+    pause(0.6, 0.9)
+    pg.press("escape")
+    pause(0.6, 1.0)
+    log("등록(회색 '글쓰기') 버튼 클릭 — 이 글은 딱 1회만 제출합니다.")
+    pos = find_submit_bar(pg)
+    if pos:
+        log(f"회색 '글쓰기' 버튼 자동 탐색 성공: {pos}")
+        pg.moveTo(pos[0], pos[1], duration=random.uniform(0.4, 0.8))
+        pause(0.3, 0.6)
+        pg.click()
+        pause(2.0, 2.5)
+    else:
+        log("자동 탐색 실패 → 저장된 submit_btn 좌표로 대체 클릭")
+        click(pg, coords, "submit_btn")
+        pause(2.0, 2.5)
 
 
 # ---------- 명령 ----------
