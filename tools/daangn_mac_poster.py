@@ -576,6 +576,9 @@ def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
     pause(0.8, 1.2)
     snap_daangn_window_left()
     pause(2.0, 2.8)  # 카페 홈 로딩 대기
+    # 이전 실행에서 Safari 찾기 바가 남아 있으면 화면이 ~30px 밀리므로 항상 닫기
+    run_t(["osascript", "-e", 'tell application "System Events" to key code 53'])
+    pause(0.2, 0.3)
     cur_url = get_safari_daangn_url()
     if "cafe.daangn.com/sungwang-sosigt" not in cur_url:
         log(f"카페 URL 아님(로그인 풀림/잠금 의심): '{cur_url}' — 게시 중단")
@@ -589,6 +592,8 @@ def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
         pause(0.8, 1.2)
     click(pg, coords, board_key)
     pause(0.8, 1.2)
+    pg.scroll(2000)  # 게시판 선택 중 밀림 방지
+    pause(0.2, 0.3)
     click(pg, coords, "title_input")
     pause(0.3, 0.5)
     paste(pg, title)
