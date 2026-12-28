@@ -266,16 +266,16 @@ def attach_photo(pg, coords, photo):
     pg.mouseUp(x=px, y=py, button="left")
     log(f"photo_btn 실제 클릭(180ms 누름): ({px}, {py})")
     pause(2.0, 2.8)  # Safari 파일 열기 시트 완전 오픈 대기
-    # 한글 IME 100% 무시: Cmd+Shift+G (key code 5), Cmd+V (key code 9)
+    # 한글 IME 100% 무시: Cmd+Shift+G (key code 5), Cmd+V (key code 9), Return (key code 36)
     subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
     pause(0.9, 1.3)
     clipboard_copy(str(photo))
     subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 9 using command down'])
     pause(0.6, 0.9)
-    pg.press("enter")                    # 경로 확정
-    pause(1.0, 1.6)
-    pg.press("enter")                    # 파일 선택 확정
-    pause(1.8, 2.5)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'])  # 경로 확정
+    pause(1.0, 1.5)
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'])  # 파일 선택 확정
+    pause(3.0, 4.0)  # 사진 업로드 완료 대기
 
 
 def clean_body(body):
