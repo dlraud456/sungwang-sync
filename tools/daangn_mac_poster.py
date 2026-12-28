@@ -220,7 +220,9 @@ def click(pg, coords, key, required=True):
     x, y = coords[key]
     pg.moveTo(x, y, duration=random.uniform(0.4, 0.8))
     pause(0.3, 0.6)
-    pg.click()
+    pg.mouseDown(x, y)
+    time.sleep(0.18)
+    pg.mouseUp(x, y)
     pause()
     return True
 
