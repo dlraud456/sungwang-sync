@@ -597,23 +597,19 @@ def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
     click(pg, coords, "title_input")
     pause(0.3, 0.5)
     paste(pg, title)
-    # 1) 창이 밀리기 전에 본문부터 확실하게 붙여넣기
-    click(pg, coords, "body_input")
-    paste(pg, clean_body(body))
-    # 2) 커서를 본문 맨 위(Cmd+Up)로 올려 빈 줄 하나 만든 뒤, 맨 위에 썸네일 첨부
-    #    → 파일 열기 창이 크롬 창을 오른쪽으로 밀어도 본문은 이미 완벽하게 들어가 있음!
+    # 1) 본문 입력 전(빈 에디터, photo_btn 좌표가 1px도 안 밀린 상태)에 맨 위 썸네일부터 첨부!
     if photo:
-        pause(0.4, 0.6)
-        pg.hotkey("command", "up")
-        pause(0.3, 0.5)
-        pg.press("enter")
-        pause(0.2, 0.3)
-        pg.press("up")
-        pause(0.3, 0.5)
-        pg.scroll(2000)  # 본문 입력 중 화면이 밀려도 photo_btn 위치를 항상 맨 위 기준으로 복구
-        pause(0.5, 0.8)
         attach_photo(pg, coords, photo)
-        pause(2.0, 2.5)
+        pause(1.0, 1.5)
+        # 사진 아래 새 줄로 이동해 본문 붙여넣기 (물리 Down + Return)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
+        pause(0.3, 0.4)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'])
+        pause(0.3, 0.5)
+        paste(pg, clean_body(body))
+    else:
+        click(pg, coords, "body_input")
+        paste(pg, clean_body(body))
     # 회색 버튼 대신 Cmd+F '글쓰기'의 Safari 노란 하이라이트(#FFE600~#FFFF55) 정중앙을 180ms 클릭
     pause(0.8, 1.2)
     before_url = get_safari_daangn_url()
