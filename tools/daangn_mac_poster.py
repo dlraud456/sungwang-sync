@@ -594,16 +594,21 @@ def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
     pause(0.8, 1.2)
     pg.scroll(2000)  # 게시판 선택 중 밀림 방지
     pause(0.2, 0.3)
-    click(pg, coords, "title_input")
-    pause(0.3, 0.5)
-    paste(pg, title)
-    # 1) 본문 입력 전(빈 에디터, photo_btn 좌표가 1px도 안 밀린 상태)에 맨 위 썸네일부터 첨부!
+    # 1) 제목·본문이 둘 다 비어 있을 때(좌표가 절대 안 밀리는 고정 화면!) 썸네일부터 첨부
     if photo:
         attach_photo(pg, coords, photo)
         pause(1.0, 1.5)
-        # 사진 아래 새 줄로 이동해 본문 붙여넣기 (물리 Down + Return)
+    # 2) 제목 칸은 사진 위에 있으므로 사진 유무·줄 수와 무관하게 위치 고정
+    click(pg, coords, "title_input")
+    pause(0.3, 0.5)
+    paste(pg, title)
+    # 3) 본문 입력
+    if photo:
+        # 제목 끝에서 사진 아래 새 줄로 이동해 본문 붙여넣기 (물리 Down + Down + Return)
         subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
-        pause(0.3, 0.4)
+        pause(0.25, 0.35)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
+        pause(0.25, 0.35)
         subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'])
         pause(0.3, 0.5)
         paste(pg, clean_body(body))
