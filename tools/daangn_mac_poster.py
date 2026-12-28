@@ -213,6 +213,9 @@ def due_drafts(repo, all_due=False):
     for p in load_today_drafts(repo):
         if p.get("id") in done:
             continue
+        rs = p.get("review_status")
+        if rs is not None and rs != "ready":
+            continue
         try:
             sched = datetime.fromisoformat(str(p["scheduled_time"]))
         except ValueError:
