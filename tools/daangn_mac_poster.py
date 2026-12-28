@@ -620,30 +620,27 @@ def _post_one_inner(pg, coords, title, body, board_key, photo=None, draft_id=Non
     dy = 0 if board_key in NON_LV2_BOARDS else int(coords.get("lv2_offset_y", 0))
     if dy:
         log(f"Lv.2 게시판 배너 보정 적용: dy=+{dy}px ({board_key})")
-    # 1) 제목·본문이 둘 다 비어 있을 때(좌표가 절대 안 밀리는 고정 화면!) 썸네일부터 첨부
-    if photo:
-        attach_photo(pg, coords, photo, dy=dy)
-        pause(1.0, 1.5)
-    # 2) 제목 칸은 사진 위에 있으므로 사진 유무·줄 수와 무관하게 위치 고정
+    # 1) 파일 열기 창이 Safari 창을 오른쪽으로 밀기 전에 제목·본문부터 완벽하게 입력!
+    #    (lv2_offset_y 보정 덕분에 Lv.2 게시판 배너가 있어도 1px 오차 없음)
     click(pg, coords, "title_input", dy=dy)
     pause(0.3, 0.5)
     paste(pg, title)
-    # 3) 본문 입력
+    click(pg, coords, "body_input", dy=dy)
+    pause(0.2, 0.3)
+    paste(pg, clean_body(body))
+    # 2) 커서를 본문 맨 위(Cmd+Up)로 올려 빈 줄 하나 만든 뒤, 맨 위에 썸네일 첨부
     if photo:
-        # 제목 끝에서 Tab으로 본문 진입 → Down×3 → Right×1 → Return×1 (사진 아래 첫 줄 안전 착지)
-        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 48'])
-        pause(0.25, 0.35)
-        for _ in range(3):
-            subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
-            pause(0.15, 0.25)
-        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 124'])
-        pause(0.15, 0.25)
+        pause(0.4, 0.6)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 126 using command down'])
+        pause(0.3, 0.4)
         subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'])
+        pause(0.2, 0.3)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 126'])
         pause(0.3, 0.5)
-        paste(pg, clean_body(body))
-    else:
-        click(pg, coords, "body_input", dy=dy)
-        paste(pg, clean_body(body))
+        pg.scroll(2000)
+        pause(0.4, 0.6)
+        attach_photo(pg, coords, photo, dy=dy)
+        pause(1.5, 2.0)
     # 회색 버튼 대신 Cmd+F '글쓰기'의 Safari 노란 하이라이트(#FFE600~#FFFF55) 정중앙을 180ms 클릭
     pause(0.8, 1.2)
     before_url = get_safari_daangn_url()
