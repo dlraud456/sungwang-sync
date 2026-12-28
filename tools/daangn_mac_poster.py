@@ -59,6 +59,8 @@ BOARDS = {
     "마트·할인·생활혜택": "board_mart",
     "동네 축제·행사·체험": "board_festival",
 }
+# Lv.2 등급 안내 배너가 안 뜨는 일반 게시판 (필독공지·가입인사 포함, 나머지 게시판은 배너 높이만큼 +lv2_offset_y)
+NON_LV2_BOARDS = {"board_news", "board_alba"}
 BOARD_ALIASES = {
     "동네 축제·영화·신규오픈": "board_festival",
 }
@@ -221,13 +223,14 @@ def due_drafts(repo, all_due=False):
 
 
 # ---------- 화면 동작 ----------
-def click(pg, coords, key, required=True):
+def click(pg, coords, key, required=True, dy=0):
     if key not in coords:
         if required:
             log(f"좌표 없음: {key} → calibrate 다시 실행")
             sys.exit(1)
         return False
     x, y = coords[key]
+    y = int(y) + int(dy)
     pg.moveTo(x, y, duration=random.uniform(0.4, 0.8))
     pause(0.3, 0.6)
     pg.mouseDown(x, y)
@@ -259,7 +262,7 @@ def auto_scroll(pg):
     pause(1.0, 1.6)
 
 
-def attach_photo(pg, coords, photo):
+def attach_photo(pg, coords, photo, dy=0):
     photo = Path(photo).expanduser()
     if not photo.exists():
         log(f"사진 파일 없음, 첨부 건너뜀: {photo}")
@@ -269,12 +272,13 @@ def attach_photo(pg, coords, photo):
         log("photo_btn 좌표 없음, 첨부 건너뜀")
         return
     px, py = coords["photo_btn"]
+    py = int(py) + int(dy)
     pg.moveTo(px, py, duration=random.uniform(0.4, 0.7))
     pause(0.3, 0.5)
     pg.mouseDown(x=px, y=py, button="left")
     time.sleep(0.18)
     pg.mouseUp(x=px, y=py, button="left")
-    log(f"photo_btn 실제 클릭(180ms 누름): ({px}, {py})")
+    log(f"photo_btn 실제 클릭(180ms 누름, dy={dy}): ({px}, {py})")
     pause(2.0, 2.8)  # Safari 파일 열기 시트 완전 오픈 대기
     # 한글 IME 100% 무시: Cmd+Shift+G (key code 5), Cmd+V (key code 9), Return (key code 36)
     subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 5 using {command down, shift down}'])
@@ -612,12 +616,16 @@ def _post_one_inner(pg, coords, title, body, board_key, photo=None, draft_id=Non
     pause(0.8, 1.2)
     pg.scroll(2000)  # 게시판 선택 중 밀림 방지
     pause(0.2, 0.3)
+    # Lv.2 제한 게시판은 상단 '[Lv.2] 성실 멤버' 배너 높이(+lv2_offset_y) 자동 보정
+    dy = 0 if board_key in NON_LV2_BOARDS else int(coords.get("lv2_offset_y", 0))
+    if dy:
+        log(f"Lv.2 게시판 배너 보정 적용: dy=+{dy}px ({board_key})")
     # 1) 제목·본문이 둘 다 비어 있을 때(좌표가 절대 안 밀리는 고정 화면!) 썸네일부터 첨부
     if photo:
-        attach_photo(pg, coords, photo)
+        attach_photo(pg, coords, photo, dy=dy)
         pause(1.0, 1.5)
     # 2) 제목 칸은 사진 위에 있으므로 사진 유무·줄 수와 무관하게 위치 고정
-    click(pg, coords, "title_input")
+    click(pg, coords, "title_input", dy=dy)
     pause(0.3, 0.5)
     paste(pg, title)
     # 3) 본문 입력
@@ -634,7 +642,7 @@ def _post_one_inner(pg, coords, title, body, board_key, photo=None, draft_id=Non
         pause(0.3, 0.5)
         paste(pg, clean_body(body))
     else:
-        click(pg, coords, "body_input")
+        click(pg, coords, "body_input", dy=dy)
         paste(pg, clean_body(body))
     # 회색 버튼 대신 Cmd+F '글쓰기'의 Safari 노란 하이라이트(#FFE600~#FFFF55) 정중앙을 180ms 클릭
     pause(0.8, 1.2)
