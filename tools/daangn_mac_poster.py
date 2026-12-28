@@ -674,6 +674,13 @@ def _post_one_inner(pg, coords, title, body, board_key, photo=None, draft_id=Non
             ok = True
             break
     log(f"URL 확인: {before_url} → {after_url} (성공={ok})")
+    # 게시 후 크롬 창을 맨 위로 (사용자 작업 화면 복원)
+    try:
+        subprocess.run(
+            ["osascript", "-e", 'tell application "Google Chrome" to activate'],
+            timeout=10, capture_output=True)
+    except Exception:
+        pass
     return ok
 
 
