@@ -189,9 +189,19 @@ def mark_posted(draft_id):
     ids = posted_ids()
     ids.add(draft_id)
     tmp = POSTED_PATH.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(sorted(ids), ensure_ascii=False, indent=2),
-                   encoding="utf-8")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(json.dumps(sorted(ids), ensure_ascii=False, indent=2))
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, POSTED_PATH)
+
+
+def close_find_bar():
+    """Safari 찾기 바 30px 밀림 원천 차단: 물리 Esc(key code 53) 2회."""
+    for _ in range(2):
+        run_t(["osascript", "-e", 'tell application "System Events" to key code 53'],
+              capture_output=True, text=True, timeout=5)
+        time.sleep(0.15)
 
 
 def due_drafts(repo, all_due=False):
@@ -576,9 +586,17 @@ def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
     pause(0.8, 1.2)
     snap_daangn_window_left()
     pause(2.0, 2.8)  # 카페 홈 로딩 대기
-    # 이전 실행에서 Safari 찾기 바가 남아 있으면 화면이 ~30px 밀리므로 항상 닫기
-    run_t(["osascript", "-e", 'tell application "System Events" to key code 53'])
+    # 이전 실행에서 Safari 찾기 바가 남아 있으면 화면이 ~30px 밀리므로 시작 시 Esc 2회 닫기
+    close_find_bar()
     pause(0.2, 0.3)
+    try:
+        return _post_one_inner(pg, coords, title, body, board_key, photo, draft_id)
+    finally:
+        # 성공·실패·예외 무관하게 항상 찾기 바 정리
+        close_find_bar()
+
+
+def _post_one_inner(pg, coords, title, body, board_key, photo=None, draft_id=None):
     cur_url = get_safari_daangn_url()
     if "cafe.daangn.com/sungwang-sosigt" not in cur_url:
         log(f"카페 URL 아님(로그인 풀림/잠금 의심): '{cur_url}' — 게시 중단")
@@ -604,11 +622,14 @@ def post_one(pg, coords, title, body, board=None, photo=None, draft_id=None):
     paste(pg, title)
     # 3) 본문 입력
     if photo:
-        # 제목 끝에서 사진 아래 새 줄로 이동해 본문 붙여넣기 (물리 Down + Down + Return)
-        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
+        # 제목 끝에서 Tab으로 본문 진입 → Down×3 → Right×1 → Return×1 (사진 아래 첫 줄 안전 착지)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 48'])
         pause(0.25, 0.35)
-        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
-        pause(0.25, 0.35)
+        for _ in range(3):
+            subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 125'])
+            pause(0.15, 0.25)
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 124'])
+        pause(0.15, 0.25)
         subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'])
         pause(0.3, 0.5)
         paste(pg, clean_body(body))
@@ -782,12 +803,29 @@ def post(args):
         release_lock()
 
 
+def run_daemon(args):
+    """Terminal TCC 상속 상주 루프 (08:00~20:00, 10분 간격 1건씩)."""
+    log("데몬 시작 (Terminal TCC 상속 모드, 08:00~20:00 / 10분 간격)")
+    while True:
+        try:
+            args.auto = True
+            args.yes = True
+            post(args)
+        except BaseException as e:
+            if isinstance(e, KeyboardInterrupt):
+                log("데몬 종료 (KeyboardInterrupt)")
+                raise
+            log(f"데몬 회차 예외(다음 루프 계속): {e}")
+        time.sleep(600)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["check", "calibrate", "list", "post"])
     ap.add_argument("--repo", default=None, help="sungwang-sync 경로")
     ap.add_argument("--auto", action="store_true", help="오늘 due 초안 자동 게시")
     ap.add_argument("--all-due", action="store_true", help="due 전부 (기본 1건)")
+    ap.add_argument("--daemon", action="store_true", help="Terminal 상주 루프 (10분 간격)")
     ap.add_argument("--id", default=None, help="특정 draft id 게시")
     ap.add_argument("--test", action="store_true", help="내장 테스트 글")
     ap.add_argument("--photo", default=None)
@@ -801,5 +839,7 @@ if __name__ == "__main__":
         calibrate()
     elif a.cmd == "list":
         list_drafts(repo_root(a.repo))
+    elif a.daemon:
+        run_daemon(a)
     else:
         post(a)
