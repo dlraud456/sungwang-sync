@@ -223,12 +223,19 @@ def due_drafts(repo, all_due=False):
 
 
 # ---------- 화면 동작 ----------
+def focus_safari():
+    """오른쪽 Chrome(뚱이)이 중간에 덮어도 클릭 직전에 Safari를 맨 앞으로 복귀."""
+    run_t(["osascript", "-e", 'tell application "Safari" to activate'],
+          capture_output=True, text=True, timeout=5)
+
+
 def click(pg, coords, key, required=True, dy=0):
     if key not in coords:
         if required:
             log(f"좌표 없음: {key} → calibrate 다시 실행")
             sys.exit(1)
         return False
+    focus_safari()
     x, y = coords[key]
     y = int(y) + int(dy)
     pg.moveTo(x, y, duration=random.uniform(0.4, 0.8))
@@ -273,6 +280,7 @@ def attach_photo(pg, coords, photo, dy=0):
         return
     px, py = coords["photo_btn"]
     py = int(py) + int(dy)
+    focus_safari()
     pg.moveTo(px, py, duration=random.uniform(0.4, 0.7))
     pause(0.3, 0.5)
     pg.mouseDown(x=px, y=py, button="left")
