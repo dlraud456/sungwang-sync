@@ -277,11 +277,10 @@ def attach_photo(pg, coords, photo):
 
 
 def clean_body(body):
-    """내부용 줄 제거: 카드 후보, 전단 없음 안내, 가입인사 유도 내부 메모."""
+    """내부용 줄 제거: 카드 후보, 전단 없음 안내. 가입인사 필수 줄은 남긴다."""
     lines = [ln for ln in body.splitlines()
              if not ln.strip().startswith("카드 후보")
-             and "전단 없음" not in ln
-             and "가입인사 1번이면 바로 열립니다" not in ln]
+             and "전단 없음" not in ln]
     return "\n".join(lines).strip()
 
 
