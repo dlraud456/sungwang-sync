@@ -9538,8 +9538,10 @@
    "published": null,
    "official_link": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12249&bbsId=12249&nttSn=1801341570",
    "source": "광양교육지원청 채용 공고",
-   "images": [],
-   "review_status": "pending_review"
+   "images": [
+      "images/thumbnails/2026-12-29/2026-12-29-701.png"
+    ],
+   "review_status": "ready"
   }
  ],
  "updated_at": "2026-12-29T08:36:00+09:00",
