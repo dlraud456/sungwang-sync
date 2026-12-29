@@ -841,10 +841,18 @@ def post(args):
                     log(f"썸네일 파일 없음 — 게시 중단: {cand}")
                     continue
                 photo = str(cand)
-            try:
-                ok = post_one(pg, coords, p["title"], p["body"],
-                              board=p.get("board"), photo=photo, draft_id=p.get("id"))
-            except SystemExit:
+            ok = False
+            for attempt in range(3):
+                try:
+                    ok = post_one(pg, coords, p["title"], p["body"],
+                                  board=p.get("board"), photo=photo, draft_id=p.get("id"))
+                except SystemExit:
+                    ok = False
+                if ok:
+                    break
+                log(f"게시 실패 — 재시도 {attempt + 1}/3: {p.get('id')}")
+                pause(5, 10)
+            if not ok:
                 n = record_fail(p.get("id"))
                 log(f"게시 실패 {n}회 — 다음 글로 넘어감: {p.get('id')}")
                 continue
