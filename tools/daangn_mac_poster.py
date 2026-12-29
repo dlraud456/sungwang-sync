@@ -48,6 +48,7 @@ CAFE_URL = "https://cafe.daangn.com/sungwang-sosigt"
 COORDS_PATH = Path.home() / ".daangn_mac_coords.json"
 POSTED_PATH = Path.home() / ".daangn_mac_posted.json"
 LOCK_PATH = Path.home() / ".daangn_mac_poster.lock"
+FAIL_PATH = Path.home() / ".daangn_mac_fails.json"
 LOG_PATH = Path.home() / ".daangn_mac_poster.log"
 
 # 게시판 이름 → 좌표 키. posts JSON의 board 값과 맞춘다.
@@ -215,12 +216,26 @@ def close_find_bar():
         time.sleep(0.15)
 
 
+def fail_counts():
+    try:
+        return json.loads(FAIL_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def record_fail(draft_id):
+    d = fail_counts(); d[draft_id] = d.get(draft_id, 0) + 1
+    FAIL_PATH.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    return d[draft_id]
+
+
 def due_drafts(repo, all_due=False):
     now = datetime.now().astimezone()
     done = posted_ids(repo)
+    fails = fail_counts()
     out = []
     for p in load_today_drafts(repo):
-        if p.get("id") in done:
+        if p.get("id") in done or fails.get(p.get("id"), 0) >= 3:
             continue
         rs = p.get("review_status")
         if rs is not None and rs != "ready":
@@ -825,8 +840,13 @@ def post(args):
                     log(f"썸네일 파일 없음 — 게시 중단: {cand}")
                     continue
                 photo = str(cand)
-            ok = post_one(pg, coords, p["title"], p["body"],
-                          board=p.get("board"), photo=photo, draft_id=p.get("id"))
+            try:
+                ok = post_one(pg, coords, p["title"], p["body"],
+                              board=p.get("board"), photo=photo, draft_id=p.get("id"))
+            except SystemExit:
+                n = record_fail(p.get("id"))
+                log(f"게시 실패 {n}회 — 다음 글로 넘어감: {p.get('id')}")
+                continue
             if ok:
                 log(f"게시 확인 완료: {p.get('id')}")
             else:
