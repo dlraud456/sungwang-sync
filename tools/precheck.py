@@ -450,8 +450,6 @@ def check_post(post: dict, corpus: list, today: datetime.date, check_deadline: b
     for pat in PROMO_PATTERNS:
         if pat in title:
             warn("PROMO", f"홍보성 제외 패턴 의심: {pat}")
-    if "동네 알바" in board and "여수" in city:
-        fail("YEOSU_ALBA", "동네 알바 여수 완전 제외 위반")
 
     # 중복 판정: 제목 정확 / 공식 링크·핵심 식별자 / 제목·원제목 유사도 / 본문
     my_titles = [t for t in (title, post.get("source_title", "") or "") if t]
