@@ -332,7 +332,8 @@ def clean_body(body):
     lines = [ln for ln in body.splitlines()
              if not ln.strip().startswith("카드 후보")
              and "전단 없음" not in ln]
-    return "\n".join(lines).strip()
+    text = "\n".join(lines).strip()
+    return "\n".join("\u200b" if not ln.strip() else ln for ln in text.splitlines())
 
 
 def get_safari_daangn_url():
