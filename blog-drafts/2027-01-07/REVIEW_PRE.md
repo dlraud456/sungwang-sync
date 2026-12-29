@@ -22,3 +22,8 @@ PASS
 - 검수 일시: 2026-12-29 05:28 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
 - 핵심 지적:
   1. 없음
+
+### 2027-01-07/02-education-expense-credit.md (`8fdafec`)
+- 검수 일시: 2026-12-29 09:26 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
