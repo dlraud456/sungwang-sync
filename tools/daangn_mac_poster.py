@@ -64,6 +64,7 @@ BOARDS = {
 NON_LV2_BOARDS = {"board_news", "board_alba"}
 BOARD_ALIASES = {
     "동네 축제·영화·신규오픈": "board_festival",
+    "동네 수다방": "board_news",
     "💼 공공일자리·교육": "board_jobs",
     "🏭 대기업·공기업": "board_corp",
     "💰 지원금·복지": "board_support",
