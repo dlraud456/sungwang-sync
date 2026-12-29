@@ -9532,11 +9532,20 @@
    "official_link": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492776",
    "source": "보건복지부",
    "images": [
-    "images/thumbnails/2026-12-30/2026-12-30-702.png"
+    "images/thumbnails/2026-12-30/2026-12-30-702.png",
+    "images/20261230_special_1.png",
+    "images/20261230_special_2.png"
    ],
-   "review_status": "pending_review"
+   "image_placement": [
+    {"image": "2026-12-30-702.png", "note": "본문 맨 위 썸네일", "slot": "top"},
+    {"image": "20261230_special_1.png", "note": "혜택 항목 뒤 구간별 금액", "slot": "middle"},
+    {"image": "20261230_special_2.png", "note": "신청 항목 앞 부부·소급·신청", "slot": "middle"}
+   ],
+   "priority": true,
+   "priority_reason": "수요일 [전국 혜택·순광 맞춤] 특별편 확정본 — 2026-12-30 12:18 게시 예정, precheck FAIL 0·WARN 0, 인포그래픽 2장 검수 완료",
+   "review_status": "ready"
   }
  ],
- "updated_at": "2026-12-29T10:00:00+09:00",
+ "updated_at": "2026-12-29T15:00:00+09:00",
  "version": "final"
 }
