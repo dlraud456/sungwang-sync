@@ -9567,7 +9567,9 @@
    ],
    "city": "순천·광양·여수",
    "id": "2026-12-29-704",
-   "images": [],
+   "images": [
+    "images/thumbnails/2026-12-29/2026-12-29-704.png"
+   ],
    "official_link": "",
    "published": null,
    "review_status": "ready",
