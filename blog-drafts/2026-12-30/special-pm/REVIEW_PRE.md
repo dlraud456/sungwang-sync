@@ -19,3 +19,13 @@ PASS
 - 핵심 지적:
   1. 없음 (§6-3 동어반복 문장 삭제·§6-2 '부담' 3회→2회 반영 확인)
 - 린터 --strict 0건
+
+### special-pm/publish-log.md (`d2b40cf`)
+- 검수 일시: 2026-12-31 05:24 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **REVISE**
+- 핵심 지적:
+  1. 부록 21항: 본문 분량이 공백·마크다운 기호 제외 735자로, 절대 기준인 2,000자에 미달함 (부족분 1,265자, §10-1 즉시 REVISE 사유).
+
+### special-pm/special-national-pension-rate-10.md (`62c701f`)
+- 검수 일시: 2026-12-31 05:24 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
