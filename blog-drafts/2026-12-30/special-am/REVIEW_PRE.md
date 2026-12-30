@@ -22,3 +22,8 @@ PASS
 - 핵심 지적:
   1. 없음 (§6-2 소득 반복 해소·부록 21 상한 반복 문장 삭제 반영 확인)
 - 린터 --strict 0건
+
+### special-am/special-job-seeking-allowance-65.md (`0f9e176`)
+- 검수 일시: 2026-12-30 11:25 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
+- 핵심 지적:
+  1. 없음
