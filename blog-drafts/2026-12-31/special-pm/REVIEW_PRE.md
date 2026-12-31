@@ -5,3 +5,5 @@ REVISE
 
 ---
 재검수(수정 반영 후): PASS
+
+2차 revise 5건 수정 후 재검수: PASS
