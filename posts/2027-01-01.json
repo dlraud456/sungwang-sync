@@ -9907,7 +9907,9 @@
       ],
       "city": "순천·광양",
       "id": "2027-01-01-730",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-730.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
@@ -9925,7 +9927,9 @@
       ],
       "city": "근교",
       "id": "2027-01-01-731",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-731.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
@@ -9937,7 +9941,9 @@
       "board": "공공일자리·교육",
       "city": "순천",
       "id": "2027-01-01-732",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-732.png"
+      ],
       "official_link": "https://job.dding.co.kr/p/308200/",
       "published": null,
       "review_status": "ready",
@@ -9950,7 +9956,9 @@
       "board": "공공일자리·교육",
       "city": "광양",
       "id": "2027-01-01-733",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-733.png"
+      ],
       "official_link": "https://gwangyang.go.kr/saeol/gosi.es?mid=a11005020000&act=view&type_code=&seq=63267&nPage=1",
       "published": null,
       "review_status": "ready",
@@ -9963,7 +9971,9 @@
       "board": "공공일자리·교육",
       "city": "순천",
       "id": "2027-01-01-734",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-734.png"
+      ],
       "official_link": "https://job.dding.co.kr/p/308467/",
       "published": null,
       "review_status": "ready",
@@ -9976,7 +9986,9 @@
       "board": "동네 알바·단기",
       "city": "순천",
       "id": "2027-01-01-735",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-735.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
@@ -9989,7 +10001,9 @@
       "board": "동네 알바·단기",
       "city": "광양",
       "id": "2027-01-01-736",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-736.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
@@ -10002,7 +10016,9 @@
       "board": "동네 알바·단기",
       "city": "여수",
       "id": "2027-01-01-737",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-737.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
@@ -10015,10 +10031,12 @@
       "board": "마트·할인·생활혜택",
       "city": "순천",
       "id": "2027-01-01-738",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-738.png"
+      ],
       "official_link": "",
       "published": null,
-      "review_status": "ready",
+      "review_status": "pending_review",
       "scheduled_time": "2027-01-01T12:29:00+09:00",
       "source": "순천광양축협·파머스마켓·남정점 공식 채널",
       "title": "[순천/하나로마트] 한우등심 11,900원·리챔 8,980원 외 (01/06 마감)",
@@ -10028,7 +10046,9 @@
       "board": "마트·할인·생활혜택",
       "city": "광양",
       "id": "2027-01-01-739",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-739.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
@@ -10041,7 +10061,9 @@
       "board": "지원금·복지",
       "city": "순천·광양·여수",
       "id": "2027-01-01-740",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-740.png"
+      ],
       "official_link": "https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21553",
       "published": null,
       "review_status": "ready",
@@ -10054,7 +10076,9 @@
       "board": "지원금·복지",
       "city": "순천·광양·여수",
       "id": "2027-01-01-741",
-      "images": [],
+      "images": [
+        "images/thumbnails/2027-01-01/2027-01-01-741.png"
+      ],
       "official_link": "",
       "published": null,
       "review_status": "ready",
