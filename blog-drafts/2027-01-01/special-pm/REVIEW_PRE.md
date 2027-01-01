@@ -16,3 +16,8 @@ PASS
 - 검수 일시: 2027-01-01 17:25 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **PASS**
 - 핵심 지적:
   1. 없음
+
+### special-pm/publish-log.md (`b4c1691`)
+- 검수 일시: 2027-01-01 19:25 KST · 검수자: Gemini API (`gemini-3.5-flash`) · 판정: **REVISE**
+- 핵심 지적:
+  1. 부록 21항·§10-1: 본문 공백 및 마크다운 기호 제외 분량이 520자로 기준치(2,000자 이상)에 1,480자 미달함 (즉시 REVISE 사유).
