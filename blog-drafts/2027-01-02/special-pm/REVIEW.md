@@ -1,6 +1,6 @@
 # 2027-01-02 블로그 공개 전 검수 결과 — 검수 통과 (저녁 특별편 · 2차 최종 재검수: pass)
 
-- **검수 일시**: 2027-01-02 17:23~17:36 (KST) — 2차 최종 **재검수**(고구마). 검수 착수 시 원격 HEAD `93ba487`(`git pull --ff-only` → `f15e2d4..93ba487` fast-forward, 로컬 = 원격). 검수 도중 `15f1954`(Gemini API 1차 사전 검수 PASS 기록을 `REVIEW_PRE.md`에 +5줄, 원고·이미지·factcheck 무변경)가 도착해 `git pull --ff-only`로 반영 → 최종 기준 `15f1954`
+- **검수 일시**: 2027-01-02 17:23~17:31 (KST) — 2차 최종 **재검수**(고구마). 검수 착수 시 원격 HEAD `93ba487`(`git pull --ff-only` → `f15e2d4..93ba487` fast-forward, 로컬 = 원격). 검수 도중 `15f1954`(Gemini API 1차 사전 검수 PASS 기록을 `REVIEW_PRE.md`에 +5줄, 원고·이미지·factcheck 무변경)가 도착해 `git pull --ff-only`로 반영 → 최종 기준 `15f1954`
 - **기준 문서**: `blog-drafts/GUIDE.md` (커밋 `a28170a`, md5 `927cc41f2664346b2889f7b4213f8e10`, 572행 — §0~§13 및 `## 부록. 사용자 검수 지적 모음` 1~26항 전문 열람) · 린터 `tools/lint_blog_style.py` (커밋 `82e939c`, md5 `1e4493abe8520b6c67c410063f7f1951`)
 - **검수자**: 고구마
 - **대상**: `special-emergency-first-30man.md` (139행, 6,418 bytes, md5 `23b48d32f764b6d9166a851eb508bb3b`, 커밋 `93ba487` — `15f1954`에서 무변경) · `factcheck.md` (25행, 3,005 bytes, md5 `d4bd03081e0fa7373840a50b4897d454`, `3573efb` 이후 무변경) · `images/` 4장(`special-pm-thumb.png` 1080×1080 35,461 bytes md5 `7575a491d91eb10cb64195b5328a0331` · `special-pm-body1.png` 1200×675 46,518 bytes md5 `f27069bb2f20d78343c5987fd9b76c94` · `special-pm-body2.png` 1200×675 51,301 bytes md5 `47f0b0c243586a8d7c9097ca053556e2` · `special-pm-body3.png` 1200×675 44,758 bytes md5 `db546bf58286711f9bed23cd71bfeedc` — 4장 모두 직전 검수 시점과 md5 동일) · `REVIEW_PRE.md` (`15f1954`, 13행, 755 bytes, md5 `f6e37680b8bd2fdea3f872f673b8d38d`, 첫 줄 `PASS` — 1차 전용 문서이므로 수정·생성·삭제하지 않았다)
@@ -15,7 +15,7 @@
 ## 2단계 검수 게이트 상태
 
 - 1차 자동 검수: `REVIEW_PRE.md` 첫 줄 **`PASS`** — `15f1954`(2027-01-02 17:25 KST Gemini API `gemini-3.5-flash`, 대상 `93ba487`, 판정 PASS, 핵심 지적 없음) + 같은 파일 하단 `93ba487` 16:10 KST 재검수 PASS 기록(분량 2,124자·린터 --strict 0건). `REVIEW_PRE.md`는 수정·생성·삭제하지 않았다(md5 `f6e37680…` 그대로, 검수 도중 `15f1954` 추가분은 그대로 반영)
-- 2차 최종 검수 이력: 15:52~16:05 KST **`revise`**(`f15e2d4`, 합산 5건 — §2~§7 3 + 부록 2) → 수정 `93ba487` → **17:23~17:36 KST 2차 재검수 `pass`**(이번, 합산 1건, §9 위반 0건)
+- 2차 최종 검수 이력: 15:52~16:05 KST **`revise`**(`f15e2d4`, 합산 5건 — §2~§7 3 + 부록 2) → 수정 `93ba487` → **17:23~17:31 KST 2차 재검수 `pass`**(이번, 합산 1건, §9 위반 0건)
 - **게이트 결과**: **통과** — `똘이`·익(@checkin) 측 예약·발행 단계로 진행 가능
 - `state/pending.json`: **없음**(`scheduled-actions/📝-매일-오후-6시-30분-블로그-익일-후보-전달·예약/state/`에는 `last_commit.txt`만 존재 — 삭제할 파일 없음)
 
