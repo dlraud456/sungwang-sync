@@ -10284,7 +10284,9 @@
    "board": "지원금·복지",
    "city": "순천·광양·여수",
    "id": "2027-01-02-754",
-   "images": [],
+   "images": [
+    "images/thumbnails/2027-01-02/2027-01-02-754.png"
+   ],
    "official_link": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492689",
    "published": null,
    "review_status": "ready",
